@@ -1,131 +1,81 @@
 import Link from '@/components/Link'
-import Panel from '@/components/Panel'
-import Button from '@/components/Button'
 import CalEmbed from '@/components/CalEmbed'
-import { Dot } from '@/components/StatusDot'
-import SectionHeader from '@/components/SectionHeader'
 import siteMetadata from '@/data/siteMetadata'
 import { genPageMetadata } from 'app/seo'
+import { CARD, PageHead, TEXT_LINK, WRAP } from '@/components/ui'
+
+// Neutral on purpose (brief, #5): an intro call anyone can book. Nothing here
+// says what the call is "for" beyond a conversation.
 
 export const metadata = genPageMetadata({
-  title: 'Book a Call',
+  title: 'Book a call',
   description:
-    'Book a call with Ahmed Mannai — for founders who need a technical builder to ship a product, and for teams whose systems are breaking under real load.',
+    'Book a 20-minute intro call with Ahmed Mannai, a product engineer and founder who builds the app and the infrastructure behind it.',
 })
 
-const SPEC: { label: string; value: string; signal?: boolean }[] = [
-  { label: 'Format', value: 'Video call' },
-  { label: 'Duration', value: '30 min' },
-  { label: 'Focus', value: '0→1 builds · systems under load' },
-  { label: 'Response', value: '< 24h', signal: true },
+const good = [
+  [
+    'You are building a product',
+    'and want a second pair of eyes on the app, the backend or the launch.',
+  ],
+  ['You need an engineer who owns it end to end', 'from the first screen to the cloud bill.'],
+  ['You want to compare notes', 'on Flutter, Supabase, App Review, or building in public.'],
 ]
 
 export default function Book() {
   const calLink = siteMetadata.calLink
 
   return (
-    <>
-      {/* ─── Breadcrumb ───────────────────────────────────────── */}
-      <div className="flex items-center justify-between gap-4 border-b border-panel-line px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-text-tertiary dark:border-panel-dark-line dark:text-text-inverse-tertiary md:px-10">
-        <span className="flex items-center gap-2">
-          <Link href="/" className="focus-ring press hover:text-signal">
-            Index
-          </Link>
-          <span aria-hidden="true">/</span>
-          <span className="text-text-primary dark:text-text-inverse">Book a call</span>
-        </span>
-        <span className="flex items-center gap-2">
-          <Dot status="live" />
-          Open for calls
-        </span>
-      </div>
+    <div className={`${WRAP} pb-[72px] md:pb-[112px]`}>
+      <PageHead
+        title="Let's talk for 20 minutes."
+        sub="A video call. Tell me what you're building and I'll tell you honestly whether I can help."
+      />
 
-      {/* ─── Title + specification ───────────────────────────── */}
-      <section className="grid grid-cols-1 border-b border-panel-line dark:border-panel-dark-line md:grid-cols-[1fr_420px]">
-        <div className="px-5 py-12 md:px-10 md:py-16">
-          <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-text-tertiary dark:text-text-inverse-tertiary">
-            <span className="text-signal">$</span> book --call
-          </p>
-
-          <h1
-            className="mt-7 font-display font-bold leading-[0.95] tracking-[-0.04em] text-text-primary dark:text-text-inverse"
-            style={{ fontSize: 'clamp(2.5rem, 5.5vw, 3.5rem)' }}
-          >
-            Book a <span className="text-signal">call.</span>
-          </h1>
-
-          <p className="mt-8 max-w-[56ch] text-base leading-[1.7] text-text-secondary dark:text-text-inverse-secondary">
-            If you're a founder trying to get a product from zero to shipped, or trying to figure
-            out why your existing system falls over under real traffic, this is for you. I spend
-            most calls doing one of two things: helping teams ship a first version fast, or finding
-            and fixing the specific thing that's costing them users, uptime, or money at scale. Book
-            30 minutes below — tell me what you're building or what's breaking, and I'll tell you
-            honestly whether I can help.
-          </p>
-
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Button href="#schedule" variant="primary">
-              Schedule a call
-            </Button>
-            <Button href={`mailto:${siteMetadata.email}`} variant="secondary">
-              Email instead
-            </Button>
-          </div>
-        </div>
-
-        <div className="border-t border-panel-line px-5 py-10 dark:border-panel-dark-line md:border-l md:border-t-0 md:px-8">
-          <Panel label="Specification" indicator>
-            {SPEC.map((row) => (
-              <div
-                key={row.label}
-                className="flex items-center justify-between gap-4 border-b border-panel-line px-4.5 py-3.5 font-mono text-[11px] uppercase tracking-[0.1em] last:border-b-0 dark:border-panel-dark-line"
-              >
-                <span className="text-text-tertiary dark:text-text-inverse-tertiary">
-                  {row.label}
-                </span>
-                <span
-                  className={`text-right ${
-                    row.signal ? 'text-signal' : 'text-text-primary dark:text-text-inverse'
-                  }`}
-                >
-                  {row.value}
-                </span>
-              </div>
+      <div className="grid grid-cols-1 items-start gap-x-14 gap-y-10 md:grid-cols-[320px_minmax(0,1fr)]">
+        <div>
+          <h2 className="text-[15px] font-semibold text-soft">A good reason to book</h2>
+          <ul className="mt-3 border-t border-line">
+            {good.map(([title, rest]) => (
+              <li key={title} className="border-b border-line py-4">
+                <b className="font-display text-[19px] font-semibold tracking-[-0.01em] text-ink">
+                  {title}
+                </b>{' '}
+                <span className="text-body">{rest}</span>
+              </li>
             ))}
-          </Panel>
+          </ul>
+          <p className="mt-6 text-[15px] text-soft">
+            Rather write?{' '}
+            <Link href={`mailto:${siteMetadata.email}`} className={`${TEXT_LINK} min-h-0`}>
+              Email me
+            </Link>{' '}
+            and I&rsquo;ll answer within a day.
+          </p>
         </div>
-      </section>
 
-      {/* ─── Schedule ─────────────────────────────────────────── */}
-      <section id="schedule" className="scroll-mt-4 px-5 py-10 md:px-10 md:py-12">
-        <SectionHeader numeral="01" title="Schedule" meta={calLink ? 'Cal.com' : 'Manual'} />
-
-        <div className="mt-8">
+        <div id="schedule" className={`${CARD} scroll-mt-24 overflow-hidden`}>
           {calLink ? (
-            <>
-              <Panel>
-                <CalEmbed calLink={calLink} />
-              </Panel>
-              <p className="mt-4 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-text-tertiary dark:text-text-inverse-tertiary">
-                No sales deck. Just a conversation about what you're building.
-              </p>
-            </>
+            <CalEmbed calLink={calLink} />
           ) : (
-            <Panel className="p-8 text-center">
-              <p className="text-base leading-[1.7] text-text-secondary dark:text-text-inverse-secondary">
-                Online booking is being set up right now. In the meantime, email me directly at{' '}
-                <Link
-                  href={`mailto:${siteMetadata.email}`}
-                  className="focus-ring press font-semibold text-signal underline underline-offset-4"
-                >
-                  {siteMetadata.email}
-                </Link>{' '}
-                and I'll get back to you within a day.
+            <div className="px-6 py-10 md:px-10 md:py-14">
+              <h2 className="font-display text-[26px] font-semibold tracking-[-0.02em] text-ink">
+                The calendar isn&rsquo;t connected yet.
+              </h2>
+              <p className="mt-3 max-w-[48ch] text-body">
+                Email me with two or three times that suit you and I&rsquo;ll confirm one within a
+                day.
               </p>
-            </Panel>
+              <Link
+                href={`mailto:${siteMetadata.email}?subject=Intro%20call`}
+                className={`${TEXT_LINK} mt-3`}
+              >
+                {siteMetadata.email}
+              </Link>
+            </div>
           )}
         </div>
-      </section>
-    </>
+      </div>
+    </div>
   )
 }

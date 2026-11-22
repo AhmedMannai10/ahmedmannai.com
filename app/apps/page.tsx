@@ -1,42 +1,69 @@
-import appsData from '@/data/appsData'
-import AppsIndex from '@/components/AppsIndex'
-import SectionHeader from '@/components/SectionHeader'
+import Link from '@/components/Link'
 import { genPageMetadata } from 'app/seo'
+import { projects } from '@/data/workData'
+import { CloseBand, PageHead, StatusPill, TEXT_LINK, WRAP } from '@/components/ui'
 
 export const metadata = genPageMetadata({
-  title: 'Apps',
+  title: 'Work',
   description:
-    'Every unit on the workbench, in the field or in between — SportzMe, TanTap and SkillScan. Each keeps its serial number for good.',
+    'Everything Ahmed Mannai has built, each with its real status: live, on sale, building or shelved.',
 })
 
-export default function Apps() {
+export default function Work() {
   return (
     <>
-      {/* ─── Intro ────────────────────────────────────────────── */}
-      <section className="grid grid-cols-1 border-b border-panel-line dark:border-panel-dark-line md:grid-cols-[1fr_320px]">
-        <div className="px-5 py-14 md:px-10 md:py-20">
-          <p className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.24em] text-text-tertiary dark:text-text-inverse-tertiary">
-            <span aria-hidden="true" className="h-px w-10 bg-signal" />
-            Index · All units
-          </p>
-          <h1
-            className="mt-7 font-display font-bold leading-[0.96] tracking-[-0.04em] text-text-primary dark:text-text-inverse"
-            style={{ fontSize: 'clamp(2.75rem, 6vw, 3.625rem)' }}
-          >
-            The apps
-          </h1>
-          <p className="mt-6 max-w-[52ch] text-base leading-[1.65] text-text-secondary dark:text-text-inverse-secondary">
-            Everything on the workbench, in the field or in between. Each unit keeps its serial
-            number for good — nothing gets renumbered when something new arrives.
-          </p>
-        </div>
-        <div className="border-t border-panel-line px-5 py-8 dark:border-panel-dark-line md:border-l md:border-t-0 md:px-8 md:py-10">
-          <SectionHeader numeral="01" title="Units" meta={`${appsData.length} total`} />
-        </div>
-      </section>
+      <div className={WRAP}>
+        <PageHead
+          title="Everything I built."
+          sub="Live, on sale, still building or shelved. Each one says which."
+        />
 
-      {/* ─── Filter + unit rows ───────────────────────────────── */}
-      <AppsIndex apps={appsData} />
+        <ul className="border-t border-line">
+          {projects.map((p) => (
+            <li
+              key={p.name}
+              className="grid grid-cols-1 gap-x-10 gap-y-3 border-b border-line py-7 md:grid-cols-[minmax(0,1fr)_280px] md:py-9"
+            >
+              <div>
+                <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
+                  <h2 className="font-display text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink md:text-[30px]">
+                    {p.name}
+                  </h2>
+                  <StatusPill status={p.status} label={p.statusLabel} />
+                </div>
+                <p className="mt-2.5 max-w-[58ch] text-body">{p.line}</p>
+                {p.href && (
+                  <Link href={p.href} className={`${TEXT_LINK} mt-1.5`}>
+                    {p.linkLabel}
+                  </Link>
+                )}
+              </div>
+              <dl className="grid content-start gap-1.5 text-[15px] md:pt-2">
+                <div className="flex gap-3">
+                  <dt className="w-14 shrink-0 text-faint">Kind</dt>
+                  <dd className="text-soft">{p.kind}</dd>
+                </div>
+                <div className="flex gap-3">
+                  <dt className="w-14 shrink-0 text-faint">When</dt>
+                  <dd className="text-soft">{p.when}</dd>
+                </div>
+                {p.stack && (
+                  <div className="flex gap-3">
+                    <dt className="w-14 shrink-0 text-faint">Stack</dt>
+                    <dd className="text-soft">{p.stack}</dd>
+                  </div>
+                )}
+              </dl>
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-7 max-w-[60ch] text-[15px] text-soft">
+          10+ mobile apps built in five years, 5 of them shipped. Client work is listed without the
+          client&rsquo;s name.
+        </p>
+      </div>
+      <CloseBand section="work" />
     </>
   )
 }

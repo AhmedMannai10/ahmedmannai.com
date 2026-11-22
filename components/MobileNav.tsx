@@ -23,7 +23,7 @@ const MobileNav = () => {
       <button
         aria-label="Toggle Menu"
         onClick={onToggleNav}
-        className="focus-ring press-fill flex h-11 w-11 items-center justify-center text-text-primary dark:text-text-inverse sm:hidden"
+        className="focus-ring flex h-11 w-11 items-center justify-center rounded-full text-ink md:hidden"
       >
         <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
           <rect x="3" y="4" width="14" height="1.5" />
@@ -33,7 +33,7 @@ const MobileNav = () => {
       </button>
 
       <Transition appear show={navShow} as={Fragment}>
-        <Dialog as="div" className="relative z-50 sm:hidden" onClose={onToggleNav}>
+        <Dialog as="div" className="relative z-50 md:hidden" onClose={onToggleNav}>
           <Transition.Child
             as={Fragment}
             enter="ease-out duration-200"
@@ -43,15 +43,13 @@ const MobileNav = () => {
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <Dialog.Panel className="fixed inset-0 flex flex-col bg-panel-base dark:bg-panel-dark-base">
-              <div className="flex items-center justify-between border-b border-panel-line px-5 dark:border-panel-dark-line">
-                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-text-tertiary dark:text-text-inverse-tertiary">
-                  Menu
-                </span>
+            <Dialog.Panel className="fixed inset-0 flex flex-col bg-mist">
+              <div className="flex h-[60px] items-center justify-between border-b border-ink/[0.07] px-5">
+                <span className="font-display text-[17px] font-semibold text-ink">Menu</span>
                 <button
                   onClick={onToggleNav}
                   aria-label="Close menu"
-                  className="focus-ring press-fill flex h-11 w-11 items-center justify-center text-text-primary dark:text-text-inverse"
+                  className="focus-ring flex h-11 w-11 items-center justify-center rounded-full text-ink"
                 >
                   <svg
                     width="16"
@@ -65,17 +63,17 @@ const MobileNav = () => {
                 </button>
               </div>
 
-              <nav className="flex flex-col">
+              <nav className="flex flex-col px-5 pt-2">
                 {headerNavLinks.map((link) => (
                   <NavLink
                     key={link.title}
                     href={link.href}
                     onClick={onToggleNav}
-                    className="focus-ring press-fill flex min-h-[56px] items-center justify-between border-b border-panel-line px-5 font-mono text-lg uppercase tracking-[0.14em] text-text-primary hover:text-signal dark:border-panel-dark-line dark:text-text-inverse"
-                    activeClassName="bg-panel-sub dark:bg-panel-dark-sub"
+                    className="focus-ring flex min-h-[60px] items-center justify-between border-b border-line font-display text-2xl font-semibold tracking-[-0.01em] text-ink"
+                    activeClassName="text-green"
                   >
                     {link.title}
-                    <span aria-hidden="true" className="font-mono text-sm text-text-tertiary">
+                    <span aria-hidden="true" className="text-base text-faint">
                       →
                     </span>
                   </NavLink>

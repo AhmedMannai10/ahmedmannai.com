@@ -59,7 +59,7 @@ export default function CalEmbed({ calLink }: { calLink: string }) {
     Cal('inline', {
       elementOrSelector: '#cal-inline-embed',
       calLink,
-      config: { theme: 'auto' },
+      config: { theme: 'light' },
     })
     Cal('on', {
       action: 'bookingSuccessful',

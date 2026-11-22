@@ -12,64 +12,37 @@ command in this project is `npm run …`.
 `globals.css` and no CSS custom properties for color — only the three `next/font`
 variables. Change a color by editing the Tailwind theme.
 
-## Design system — instrument panel
+## Design system: the green set (Nov 2026)
 
-Spec: `docs/handoff/`. Direction 1C, light default.
+Brief and decisions: `~/Projects/marketing/site/BRIEF.md`. Approved mocks:
+`~/Projects/marketing/site/directions/final.html` (home) and `page-case-skillscan.html`.
+**The design is frozen until June 2027. Content changes only.**
 
-- **One accent: `#FF4D00`** (`signal`). Status indicators, section numerals, the
-  primary button, one hairline rule, hover states. Never a section background,
-  never a gradient, never a glow or shadow.
-- **Zero border radius.** No `rounded-*` except the status indicator dots, which the
-  spec draws as circles. No `shadow-*`, no `backdrop-blur`, no `hover:scale`.
-- Surfaces are defined by 1px hairline borders (`panel-line` / `panel-dark-line`).
-- Sibling groups use `flex`/`grid` + `gap`, never per-item margins.
-- Body text ≥ 15px, mobile hit targets ≥ 44px.
-- Type: `font-display` Space Grotesk (headings, numerals), `font-mono` JetBrains Mono
-  (labels, data, status, dates), `font-sans` IBM Plex Sans (paragraphs).
+- Light only. Mist ground `#EEF1EC`, never pure white. Flat muted forest `#202E28` with cream
+  `#FAF4E8` for the stages (work tiles, case-study stages, the closing band). No saturated emerald.
+- One accent, `green` `#2E5E4A`, for links, focus rings and hand marks. Status dots
+  (live, sale, building, shelved) carry their own colours because they mean something.
+- Type: `font-display` Bricolage Grotesque (headings), `font-sans` Figtree (text),
+  `font-hand` Caveat (handwritten notes on forest, in `note` yellow). No all-caps labels,
+  no monospace outside code.
+- Soft corners: `rounded-tile` 28, `rounded-card` 20, `rounded-thumb` 14, pills for buttons.
+- A fine grain covers the page (`.grain` on body, `.stage` on forest surfaces).
+- Body text 17px, never under 15px. Tap targets at least 44px. Lines under about 62ch.
+- Shared pieces live in `components/ui.tsx` (WRAP, buttons, PageHead, Crumb, StatusPill,
+  CloseBand). The homepage (`app/Main.tsx`) carries its own copies of the same classes.
+- Every page except `/book` and `/tags` ends with `<CloseBand />`.
 
-### Interaction and motion
+### Honesty rules
 
-- Every `a` and `button` already eases its colour (base rule in `css/tailwind.css`).
-  Don't add `transition-colors` to them.
-- `hover:` only applies to real pointers (`hoverOnlyWhenSupported`), so on touch the
-  press state is the feedback. Anything tappable takes one of `.press` (text links),
-  `.press-fill` (cells, chips, outline buttons) or `.press-solid` (signal buttons).
-  Press is a colour change, never a scale — a scaled hairline goes soft.
-- `ease-out` and `ease-in-out` are replaced with stronger curves in the Tailwind theme.
-  Never `ease-in`, never `transition-all`, nothing over 300ms on UI.
-- Motion is `transform`/`opacity` only and sits behind `motion-safe:`. The home gauge
-  (`animate-rise`) is the one decorative animation; don't add a second.
-
-### Designed vs inherited routes
-
-Designed: `/`, `/apps`, `/apps/[slug]`, `/blog`, `/blog/[...slug]`, `/blog/page/[page]`,
-`/tags`, `/tags/[tag]`. These run edge-to-edge inside `SectionContainer` (1280px
-chassis with hairline sides) — no `ReadingContainer`.
-
-Inherited: `/videos`, `/about`. These are **not** redesigned — they pick up the new
-tokens, header, ship-log strip and footer only, and constrain their own column with
-`ReadingContainer`. Don't invent designs for them.
-
-### Writing routes
-
-- The index is a full-bleed list of `PostRow` — numeral rail, copy cell, readout
-  cell — with a scrollable topics strip above it. Same idiom as the `/apps` index.
-- A post is: breadcrumb strip → numeral + title + **Specification** panel → prose
-  beside a sidebar (**Contents** from `post.toc`, newsletter, source links) →
-  `01 The author` → `02 Comments` → prev/next strip.
-- Article prose is themed in the `typography` block of `tailwind.config.js`, not in
-  the layouts. Headings run `font-display`, each `h2` opens on a hairline (and the
-  `hr + h2` rule keeps posts that already separate sections with `---` to one line).
+- Status labels are true. Kawer/SportzMe never shipped. Only SkillScan has a case study.
+- No commit counts, no client or plant names, nothing about a job search.
+- "10+ apps built, 5 shipped" is never rounded up. Numbers come from
+  `~/Projects/marketing/knowledge/`, with their date.
 
 ## Content
 
-- `data/appsData.ts` is the single source for the apps. Hero readouts (`liveCount`,
-  `buildingCount`, `lastShip`, `currentFocus`) are **derived** — never hardcode them.
-  Serial numbers are permanent; nothing is renumbered when a unit is added.
-- `data/shipLog.ts` feeds the signature strip; its build number is derived from the
-  entry count.
-- A post belongs to an app's devlog when it carries a **tag equal to the app slug**
-  (`skillscan`, `tantap`, `sportzme`).
-- Writing **entry numbers** come from `lib/entries.ts` — a post's ordinal by date,
-  oldest at 01. Like the app serials they are permanent; publishing appends and
-  never renumbers. Derived, never hardcoded.
+- `data/homeData.ts`: homepage tiles, roles, skills, products, featured posts, portrait.
+- `data/workData.ts`: every project on `/apps`, and `hiddenFromWritingIndex` (posts that keep
+  their URL but leave the Writing index).
+- `data/videosData.ts`: videos, newest sorted first at render. Add each Sunday's video here.
+- `app/apps/skillscan/page.tsx`: the case study, copy inline.

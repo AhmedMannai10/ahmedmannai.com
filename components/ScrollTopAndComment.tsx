@@ -36,7 +36,7 @@ const ScrollTopAndComment = () => {
         <button
           aria-label="Scroll To Comment"
           onClick={handleScrollToComment}
-          className="focus-ring press-fill border border-panel-line bg-panel-base p-2.5 text-text-tertiary hover:border-signal hover:text-signal dark:border-panel-dark-line dark:bg-panel-dark-sub dark:text-text-inverse-tertiary"
+          className="focus-ring rounded-full border border-line-strong bg-mist-hi p-3 text-soft shadow-[0_10px_24px_-14px_rgba(18,32,26,.4)] hover:border-ink hover:text-ink"
         >
           <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
             <path
@@ -50,7 +50,7 @@ const ScrollTopAndComment = () => {
       <button
         aria-label="Scroll To Top"
         onClick={handleScrollTop}
-        className="focus-ring press-fill border border-panel-line bg-panel-base p-2.5 text-text-tertiary hover:border-signal hover:text-signal dark:border-panel-dark-line dark:bg-panel-dark-sub dark:text-text-inverse-tertiary"
+        className="focus-ring rounded-full border border-line-strong bg-mist-hi p-3 text-soft shadow-[0_10px_24px_-14px_rgba(18,32,26,.4)] hover:border-ink hover:text-ink"
       >
         <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
           <path

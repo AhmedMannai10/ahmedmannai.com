@@ -1,7 +1,6 @@
 import { MetadataRoute } from 'next'
 import { allBlogs } from 'contentlayer/generated'
 import siteMetadata from '@/data/siteMetadata'
-import appsData from '@/data/appsData'
 import { readFileSync } from 'fs'
 import { join } from 'path'
 
@@ -18,9 +17,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     }))
 
-  // App routes - individual unit pages
-  const projectRoutes = appsData.map((app) => ({
-    url: `${siteUrl}/apps/${app.slug}`,
+  // The one case study
+  const projectRoutes = ['skillscan'].map((slug) => ({
+    url: `${siteUrl}/apps/${slug}`,
     lastModified: new Date().toISOString().split('T')[0],
     changeFrequency: 'monthly' as const,
     priority: 0.8,

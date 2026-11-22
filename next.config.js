@@ -74,15 +74,18 @@ module.exports = () => {
         { source: '/projects', destination: '/apps', permanent: true },
         {
           source: '/projects/sportzme---find-sport-play-now',
-          destination: '/apps/sportzme',
+          destination: '/apps',
           permanent: true,
         },
         {
           source: '/projects/tantap---business-relationship-management',
-          destination: '/apps/tantap',
+          destination: '/apps',
           permanent: true,
         },
-        { source: '/projects/:slug', destination: '/apps/:slug', permanent: true },
+        { source: '/projects/:slug', destination: '/apps', permanent: true },
+        // Only SkillScan keeps a page of its own (Nov 2026).
+        { source: '/apps/sportzme', destination: '/apps', permanent: true },
+        { source: '/apps/tantap', destination: '/apps', permanent: true },
       ]
     },
     async rewrites() {

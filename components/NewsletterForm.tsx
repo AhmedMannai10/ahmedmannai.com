@@ -5,22 +5,42 @@ import posthog from '../lib/posthog-browser'
 
 type Status = 'idle' | 'sending' | 'done' | 'error'
 
+const TONES = {
+  light: {
+    label: 'text-soft',
+    input:
+      'border-line-strong bg-mist-hi text-ink placeholder-faint focus:border-green disabled:text-soft',
+    button: 'border-line-strong bg-mist-hi text-ink hover:border-ink',
+    error: 'text-[#9B2C2C]',
+  },
+  dark: {
+    label: 'text-cream-soft',
+    input:
+      'border-cream/[0.22] bg-cream/[0.06] text-cream placeholder-cream-faint focus:border-cream/60 disabled:text-cream-soft',
+    button: 'border-cream/[0.18] bg-cream/[0.08] text-cream hover:border-cream/50',
+    error: 'text-note',
+  },
+}
+
 /**
- * One field + one button sharing a single 1px border box — handoff 03 §9.
- * Posts to the existing /api/newsletter route (Loops).
+ * Email field and button, side by side, both pills. Posts to /api/newsletter
+ * (Loops). `tone="dark"` is for the forest closing band.
  */
 export default function NewsletterForm({
-  label = 'Get the ship log',
-  buttonLabel = 'Join',
+  label,
+  buttonLabel = 'Subscribe',
   section = 'newsletter',
+  tone = 'light',
 }: {
   label?: string
   buttonLabel?: string
   section?: string
+  tone?: keyof typeof TONES
 }) {
   const inputEl = useRef<HTMLInputElement>(null)
   const [status, setStatus] = useState<Status>('idle')
   const [message, setMessage] = useState('')
+  const t = TONES[tone]
 
   const subscribe = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -54,43 +74,36 @@ export default function NewsletterForm({
   }
 
   const subscribed = status === 'done'
+  const inputId = `newsletter-email-${section}`
 
   return (
     <div>
-      <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.22em] text-text-tertiary dark:text-text-inverse-tertiary">
-        {label}
-      </p>
-      <form
-        onSubmit={subscribe}
-        className="flex border border-panel-line transition-colors duration-150 has-[input:focus]:border-signal dark:border-panel-dark-line dark:has-[input:focus]:border-signal"
-      >
-        <label htmlFor="newsletter-email" className="flex-1">
+      {label && <p className={`mb-3 text-[15px] font-semibold ${t.label}`}>{label}</p>}
+      <form onSubmit={subscribe} className="flex max-w-[440px] gap-2.5">
+        <label htmlFor={inputId} className="min-w-0 flex-1">
           <span className="sr-only">Email address</span>
           <input
             ref={inputEl}
-            id="newsletter-email"
+            id={inputId}
             name="email"
             type="email"
             autoComplete="email"
             required
             disabled={subscribed}
-            placeholder={subscribed ? "You're on the list." : 'you@domain.com'}
-            className="h-11 w-full border-0 bg-transparent px-3.5 font-sans text-base text-text-primary placeholder-text-tertiary focus:outline-none focus:ring-0 dark:text-text-inverse dark:placeholder-text-inverse-tertiary md:text-[15px]"
+            placeholder={subscribed ? "You're on the list." : 'you@example.com'}
+            className={`h-12 w-full rounded-full border px-5 text-[17px] focus:outline-none focus:ring-0 ${t.input}`}
           />
         </label>
         <button
           type="submit"
           disabled={subscribed || status === 'sending'}
-          className="focus-ring press-solid h-11 shrink-0 border-l border-signal bg-signal px-5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-panel-dark-base hover:bg-signal-hover disabled:cursor-default"
+          className={`focus-ring h-12 shrink-0 rounded-full border px-6 text-[17px] font-medium active:scale-[0.97] disabled:cursor-default motion-safe:transition-transform ${t.button}`}
         >
           {subscribed ? 'Done' : status === 'sending' ? 'Sending' : buttonLabel}
         </button>
       </form>
       {status === 'error' && (
-        <p
-          role="alert"
-          className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-signal"
-        >
+        <p role="alert" className={`mt-2 text-[15px] ${t.error}`}>
           {message}
         </p>
       )}

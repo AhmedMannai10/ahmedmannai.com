@@ -1,67 +1,104 @@
-import ReadingContainer from '@/components/ReadingContainer'
+import Image from 'next/image'
+import { CSSProperties } from 'react'
 import Link from '@/components/Link'
-import VideoCard from '@/components/VideoCard'
-import { Youtube } from '@/components/social-icons/icons'
+import { genPageMetadata } from 'app/seo'
 import siteMetadata from '@/data/siteMetadata'
 import { videosData } from '@/data/videosData'
-import { genPageMetadata } from 'app/seo'
+import { BTN_QUIET, CloseBand, PageHead, SECTION, WRAP, H2, fmtDay } from '@/components/ui'
 
 export const metadata = genPageMetadata({
   title: 'Videos',
-  description: 'Build-in-public videos from Ahmed Mannai.',
+  description:
+    'A new video every Sunday: what Ahmed Mannai built that week, with the real numbers.',
 })
 
-const sortedVideos = [...videosData].sort(
-  (a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt)
-)
+const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`
 
 export default function Videos() {
-  return (
-    <ReadingContainer>
-      <div className="relative overflow-hidden">
-        <div className="pb-12 pt-16">
-          <p className="mb-3 font-mono text-xs text-stone">
-            <span className="text-signal dark:text-signal-dark">$</span> videos --list
-          </p>
-          <h1
-            className="font-display font-semibold leading-tight tracking-tight text-ink dark:text-bone"
-            style={{ fontSize: 'clamp(2.5rem, 7vw, 5rem)' }}
-          >
-            Videos.
-          </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-stone">
-            Build-in-public videos: shipping features, fixing production incidents, load-testing
-            systems, and the actual work behind the posts on this site. Two up so far — more on the
-            way. Subscribe and you won't miss one.
-          </p>
-        </div>
+  const videos = [...videosData].sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt))
+  const [latest, ...rest] = videos
 
-        <div className="border-t border-stone/15 pb-20 pt-10">
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {sortedVideos.map((video) => (
-              <VideoCard key={video.youtubeId} {...video} />
+  return (
+    <>
+      <div className={WRAP}>
+        <PageHead
+          title="A new video every Sunday."
+          sub="What I built that week, with the real numbers. They open on YouTube."
+        >
+          <Link
+            href={siteMetadata.youtube ?? 'https://youtube.com/@ahmed-mannai'}
+            className={`${BTN_QUIET} mt-6`}
+          >
+            Subscribe on YouTube
+          </Link>
+        </PageHead>
+
+        {/* ─── Latest ───────────────────────────────────────────── */}
+        <Link
+          href={watch(latest.youtubeId)}
+          className="focus-ring group grid grid-cols-1 items-center gap-x-12 gap-y-5 rounded-card text-inherit md:grid-cols-[1.5fr_1fr]"
+        >
+          <div
+            className="halo rounded-card"
+            style={
+              {
+                '--halo': `url(https://img.youtube.com/vi/${latest.youtubeId}/mqdefault.jpg)`,
+                '--halo-inset': '22% 5% -10% 5%',
+                '--halo-opacity': '0.6',
+              } as CSSProperties
+            }
+          >
+            <Image
+              src={`https://img.youtube.com/vi/${latest.youtubeId}/maxresdefault.jpg`}
+              alt=""
+              width={1280}
+              height={720}
+              priority
+              sizes="(min-width: 768px) 680px, 100vw"
+              className="aspect-video w-full rounded-card object-cover shadow-[0_24px_44px_-24px_rgba(18,32,26,.35)]"
+            />
+          </div>
+          <div>
+            <p className="text-[15px] text-soft">Latest, {fmtDay(latest.publishedAt)}</p>
+            <h2 className="mt-2 font-display text-[28px] font-semibold leading-[1.12] tracking-[-0.025em] text-ink group-hover:text-green md:text-[36px]">
+              {latest.title}
+            </h2>
+            <p className="mt-3 max-w-[44ch] text-body">{latest.description}</p>
+            <span className="mt-4 inline-flex min-h-[44px] items-center font-medium text-green underline decoration-green/30 underline-offset-[5px] group-hover:decoration-green">
+              Watch on YouTube
+            </span>
+          </div>
+        </Link>
+
+        {/* ─── Earlier ──────────────────────────────────────────── */}
+        <section className={SECTION}>
+          <h2 className={H2}>Earlier videos</h2>
+          <div className="mt-8 grid grid-cols-1 gap-x-7 gap-y-10 sm:grid-cols-2">
+            {rest.map((v) => (
+              <Link
+                key={v.youtubeId}
+                href={watch(v.youtubeId)}
+                className="focus-ring group block rounded-card text-inherit"
+              >
+                <Image
+                  src={`https://img.youtube.com/vi/${v.youtubeId}/maxresdefault.jpg`}
+                  alt=""
+                  width={1280}
+                  height={720}
+                  sizes="(min-width: 640px) 550px, 100vw"
+                  className="aspect-video w-full rounded-card object-cover shadow-[0_24px_44px_-24px_rgba(18,32,26,.35)]"
+                />
+                <h3 className="mt-3.5 font-display text-[21px] font-semibold leading-[1.25] tracking-[-0.01em] text-ink group-hover:text-green">
+                  {v.title}
+                </h3>
+                <p className="mt-1 text-[15px] text-soft">{fmtDay(v.publishedAt)}</p>
+                <p className="mt-2 max-w-[52ch] text-body">{v.description}</p>
+              </Link>
             ))}
           </div>
-
-          <div className="mt-14 rounded-xl border border-stone/15 bg-paper p-8 text-center dark:border-stone/20 dark:bg-graphite">
-            <h2 className="mb-2 font-display text-xl font-semibold text-ink dark:text-bone sm:text-2xl">
-              More on the way.
-            </h2>
-            <p className="mx-auto mb-6 max-w-md text-sm text-stone">
-              Subscribe now — new videos land here and on YouTube at the same time.
-            </p>
-            <Link
-              href={siteMetadata.youtube || '#'}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="focus-ring press-solid inline-flex items-center gap-2 bg-signal px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.16em] text-panel-dark-base hover:bg-signal-hover"
-            >
-              <Youtube className="h-4 w-4 fill-current" />
-              Subscribe on YouTube
-            </Link>
-          </div>
-        </div>
+        </section>
       </div>
-    </ReadingContainer>
+      <CloseBand section="videos" />
+    </>
   )
 }

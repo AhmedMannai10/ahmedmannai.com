@@ -3,10 +3,9 @@ import 'pliny/search/algolia.css'
 import 'remark-github-blockquote-alert/alert.css'
 import { Analytics } from '@vercel/analytics/react'
 
-import { IBM_Plex_Sans, Space_Grotesk, JetBrains_Mono } from 'next/font/google'
+import { Bricolage_Grotesque, Figtree, Caveat, JetBrains_Mono } from 'next/font/google'
 import { SearchProvider, SearchConfig } from 'pliny/search'
 import Header from '@/components/Header'
-import SectionContainer from '@/components/SectionContainer'
 import Footer from '@/components/Footer'
 import siteMetadata from '@/data/siteMetadata'
 import { ThemeProviders } from './theme-providers'
@@ -14,18 +13,27 @@ import { Metadata } from 'next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import PostHogInit from '@/components/PostHogInit'
 
-const plexSans = IBM_Plex_Sans({
+// Variable, with the optical-size axis: big headlines tighten, small ones open up.
+const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  axes: ['opsz'],
   display: 'swap',
-  variable: '--font-plex-sans',
+  variable: '--font-bricolage',
 })
 
-const spaceGrotesk = Space_Grotesk({
+const figtree = Figtree({
   subsets: ['latin'],
-  weight: ['400', '500', '700'],
+  weight: ['400', '500', '600'],
   display: 'swap',
-  variable: '--font-space-grotesk',
+  variable: '--font-figtree',
+})
+
+// Stand-in for Ahmed's handwriting on the hand-drawn notes.
+const caveat = Caveat({
+  subsets: ['latin'],
+  weight: ['600'],
+  display: 'swap',
+  variable: '--font-caveat',
 })
 
 const jetbrainsMono = JetBrains_Mono({
@@ -94,7 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang={siteMetadata.language}
-      className={`${plexSans.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} motion-safe:scroll-smooth`}
+      className={`${bricolage.variable} ${figtree.variable} ${caveat.variable} ${jetbrainsMono.variable} motion-safe:scroll-smooth`}
       suppressHydrationWarning
     >
       <link rel="icon" type="image/svg+xml" href={`${basePath}/static/favicons/favicon.svg`} />
@@ -119,13 +127,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <link
         rel="mask-icon"
         href={`${basePath}/static/favicons/safari-pinned-tab.svg`}
-        color="#FF4D00"
+        color="#202E28"
       />
-      <meta name="msapplication-TileColor" content="#0E0F10" />
-      <meta name="theme-color" media="(prefers-color-scheme: light)" content="#EDEAE3" />
-      <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E0F10" />
+      <meta name="msapplication-TileColor" content="#202E28" />
+      <meta name="theme-color" content="#EEF1EC" />
       <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
-      <body className="bg-panel-base pl-[calc(100vw-100%)] text-text-primary antialiased dark:bg-panel-dark-base dark:text-text-inverse">
+      <body className="grain bg-mist font-sans text-[17px] leading-[1.55] text-body antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -195,15 +202,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Analytics />
         <SpeedInsights />
         <ThemeProviders>
-          <SectionContainer>
-            <div className="flex min-h-screen flex-col justify-between font-sans">
-              <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
-                <Header />
-                <main className="mb-auto">{children}</main>
-              </SearchProvider>
-              <Footer />
-            </div>
-          </SectionContainer>
+          {/* Full-bleed shell. The reading routes put themselves back inside the
+              1280 chassis with their own layout.tsx (SectionContainer). */}
+          <div className="flex min-h-screen flex-col justify-between">
+            <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
+              <Header />
+              <main className="mb-auto">{children}</main>
+            </SearchProvider>
+            <Footer />
+          </div>
         </ThemeProviders>
       </body>
     </html>

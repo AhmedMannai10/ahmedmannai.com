@@ -2,26 +2,25 @@ import Link from './Link'
 import siteMetadata from '@/data/siteMetadata'
 
 const SOCIALS = [
-  { label: 'GitHub', href: siteMetadata.github },
-  { label: 'X', href: siteMetadata.x },
   { label: 'YouTube', href: siteMetadata.youtube },
+  { label: 'X', href: siteMetadata.x },
   { label: 'LinkedIn', href: siteMetadata.linkedin },
-  { label: 'Instagram', href: siteMetadata.instagram },
+  { label: 'GitHub', href: siteMetadata.github },
 ].filter((s) => s.href)
 
 export default function Footer() {
   return (
-    <footer className="border-t border-panel-line dark:border-panel-dark-line">
-      <div className="flex flex-col gap-4 px-5 py-4.5 font-mono text-[11px] uppercase tracking-[0.14em] text-text-tertiary dark:text-text-inverse-tertiary sm:flex-row sm:items-center sm:justify-between md:px-10">
+    <footer className="pb-12 pt-9">
+      <div className="mx-auto flex max-w-wrap flex-wrap items-center justify-between gap-4 px-5 text-[15px] text-soft md:px-6">
         <span>
-          {siteMetadata.author} · Ser. no. 01 · © {new Date().getFullYear()}
+          © {new Date().getFullYear()} {siteMetadata.author}
         </span>
-        <nav className="flex flex-wrap gap-5.5">
+        <nav aria-label="Elsewhere" className="flex flex-wrap gap-1">
           {SOCIALS.map((social) => (
             <Link
               key={social.label}
               href={social.href}
-              className="focus-ring press inline-flex min-h-[44px] items-center hover:text-signal sm:min-h-0"
+              className="focus-ring rounded-lg px-2.5 py-3 hover:text-ink"
             >
               {social.label}
             </Link>

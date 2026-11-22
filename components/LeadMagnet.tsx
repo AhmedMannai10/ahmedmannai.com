@@ -76,108 +76,87 @@ export default function LeadMagnet({
   const delivered = status === 'done'
 
   return (
-    <div className="my-10 border border-panel-line dark:border-panel-dark-line">
-      <div className="flex items-center justify-between border-b border-panel-line px-4.5 py-2.5 dark:border-panel-dark-line">
-        <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-text-tertiary dark:text-text-inverse-tertiary">
-          {label}
-        </span>
-        <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-text-tertiary dark:text-text-inverse-tertiary">
-          {fileMeta}
-        </span>
-      </div>
+    <div className="not-prose my-10 rounded-card border border-ink/[0.08] bg-mist-hi p-6 shadow-[0_1px_2px_rgba(18,32,26,.04),0_14px_30px_-22px_rgba(18,32,26,.18)] md:p-7">
+      <p className="flex flex-wrap items-baseline justify-between gap-x-4 text-[15px] text-soft">
+        <span>{label}</span>
+        <span>{fileMeta}</span>
+      </p>
+      <p className="mt-2 font-display text-[22px] font-semibold leading-[1.2] tracking-[-0.015em] text-ink">
+        {title}
+      </p>
 
-      <div className="px-4.5 py-5">
-        <p className="font-display text-[19px] font-medium leading-snug text-text-primary dark:text-text-inverse">
-          {title}
-        </p>
+      {blurb && <p className="mt-2 text-body">{blurb}</p>}
 
-        {blurb && (
-          <p className="mt-2 font-sans text-[15px] leading-relaxed text-text-secondary dark:text-text-inverse-secondary">
-            {blurb}
-          </p>
-        )}
-
-        {bullets.length > 0 && (
-          <ul className="mt-4 flex flex-col gap-2">
-            {bullets.map((b) => (
-              <li
-                key={b}
-                className="flex gap-3 font-sans text-[15px] leading-relaxed text-text-secondary dark:text-text-inverse-secondary"
-              >
-                <span
-                  aria-hidden="true"
-                  className="mt-[9px] h-[7px] w-[7px] shrink-0 rounded-full bg-signal"
-                />
-                <span>{b}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {!delivered ? (
-          <form
-            onSubmit={subscribe}
-            className="mt-5 flex border border-panel-line transition-colors duration-150 has-[input:focus]:border-signal dark:border-panel-dark-line dark:has-[input:focus]:border-signal"
-          >
-            <label htmlFor={fieldId} className="flex-1">
-              <span className="sr-only">Email address</span>
-              <input
-                ref={inputEl}
-                id={fieldId}
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                placeholder="you@domain.com"
-                className="h-11 w-full border-0 bg-transparent px-3.5 font-sans text-base text-text-primary placeholder-text-tertiary focus:outline-none focus:ring-0 dark:text-text-inverse dark:placeholder-text-inverse-tertiary md:text-[15px]"
+      {bullets.length > 0 && (
+        <ul className="mt-4 flex flex-col gap-2">
+          {bullets.map((b) => (
+            <li key={b} className="flex gap-3 text-body">
+              <span
+                aria-hidden="true"
+                className="mt-[0.62em] h-[6px] w-[6px] shrink-0 rounded-full bg-green"
               />
-            </label>
-            <button
-              type="submit"
-              disabled={status === 'sending'}
-              className="focus-ring press-solid h-11 shrink-0 border-l border-signal bg-signal px-5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-panel-dark-base hover:bg-signal-hover disabled:cursor-default"
-            >
-              {status === 'sending' ? 'Sending' : buttonLabel}
-            </button>
-          </form>
-        ) : (
-          <a
-            href={fileUrl}
-            download
-            className="focus-ring press-solid mt-5 flex h-11 items-center justify-center border border-signal bg-signal px-5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-panel-dark-base hover:bg-signal-hover"
-          >
-            Download the checklist
-          </a>
-        )}
+              <span>{b}</span>
+            </li>
+          ))}
+        </ul>
+      )}
 
-        {status === 'error' && (
-          <p
-            role="alert"
-            className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-signal"
+      {!delivered ? (
+        <form onSubmit={subscribe} className="mt-5 flex flex-col gap-2 sm:flex-row">
+          <label htmlFor={fieldId} className="flex-1">
+            <span className="sr-only">Email address</span>
+            <input
+              ref={inputEl}
+              id={fieldId}
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              placeholder="you@example.com"
+              className="h-12 w-full rounded-full border border-line-strong bg-mist px-5 text-base text-ink placeholder-faint focus:border-green focus:outline-none focus:ring-0"
+            />
+          </label>
+          <button
+            type="submit"
+            disabled={status === 'sending'}
+            className="focus-ring h-12 shrink-0 rounded-full bg-forest px-6 text-[16px] font-medium text-cream hover:bg-forest-hi disabled:cursor-default"
           >
-            {message}
-          </p>
-        )}
+            {status === 'sending' ? 'Sending' : buttonLabel}
+          </button>
+        </form>
+      ) : (
+        <a
+          href={fileUrl}
+          download
+          className="focus-ring mt-5 inline-flex h-12 items-center justify-center rounded-full bg-forest px-6 text-[16px] font-medium text-cream hover:bg-forest-hi hover:text-cream"
+        >
+          Download the checklist
+        </a>
+      )}
 
-        <p className="mt-3 font-sans text-[13px] leading-relaxed text-text-tertiary dark:text-text-inverse-tertiary">
-          {delivered ? (
-            <>You&rsquo;re on the list — the file is above, and nothing else is gated.</>
-          ) : (
-            <>
-              One email when I ship something. No sequence, no drip, unsubscribe in one click. Or
-              skip the box —{' '}
-              <a
-                href={fileUrl}
-                download
-                className="press underline underline-offset-2 hover:text-signal"
-              >
-                the file is right here
-              </a>
-              .
-            </>
-          )}
+      {status === 'error' && (
+        <p role="alert" className="mt-2 text-[15px] text-[#9B2C2C]">
+          {message}
         </p>
-      </div>
+      )}
+
+      <p className="mt-3 text-[15px] text-soft">
+        {delivered ? (
+          <>You&rsquo;re on the list. The file is above, and nothing else is gated.</>
+        ) : (
+          <>
+            One email each Sunday, unsubscribe in one click. Or skip the box:{' '}
+            <a
+              href={fileUrl}
+              download
+              className="text-green underline underline-offset-2 hover:text-green-hover"
+            >
+              the file is right here
+            </a>
+            .
+          </>
+        )}
+      </p>
     </div>
   )
 }

@@ -7,6 +7,20 @@ export interface Video {
 
 export const videosData: Video[] = [
   {
+    title: 'My App Failed: 3 Months of Building, 0 Paying Users',
+    youtubeId: 'r4FWame3Gzw',
+    description:
+      'The SkillScan story: three months of building, zero paying users, and what I am changing about how I ship.',
+    publishedAt: '2026-11-20',
+  },
+  {
+    title: 'Flutter USB Serial Tutorial: Talk to Arduino and ESP32',
+    youtubeId: 'oKLAJb3WQrk',
+    description:
+      'Talking to an Arduino or an ESP32 over USB serial from a Flutter app: the plugin, the permissions, and the bytes.',
+    publishedAt: '2026-10-16',
+  },
+  {
     title: 'How to read and write through a serial port with Flutter',
     youtubeId: '4WiH9pf2ULQ',
     description:

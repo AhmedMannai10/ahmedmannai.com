@@ -2,9 +2,9 @@
 const { fontFamily } = require('tailwindcss/defaultTheme')
 const colors = require('tailwindcss/colors')
 
-// Prose runs the same three faces as the rest of the panel: grotesk headings,
-// mono for engraved labels and table heads, Plex Sans for paragraphs.
-const displayFont = 'var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif'
+// Prose runs the site's faces: Bricolage Grotesque headings, Figtree paragraphs,
+// mono only where the old reading pages still use it for table heads.
+const displayFont = 'var(--font-bricolage), ui-sans-serif, system-ui, sans-serif'
 const monoFont = 'var(--font-jetbrains-mono), ui-monospace, monospace'
 
 /** @type {import("tailwindcss/types").Config } */
@@ -32,36 +32,81 @@ module.exports = {
         14: '3.5rem',
       },
       fontFamily: {
-        sans: ['var(--font-plex-sans)', ...fontFamily.sans],
-        display: ['var(--font-space-grotesk)', ...fontFamily.sans],
+        sans: ['var(--font-figtree)', ...fontFamily.sans],
+        display: ['var(--font-bricolage)', ...fontFamily.sans],
         mono: ['var(--font-jetbrains-mono)', ...fontFamily.mono],
+        // Stand-in for Ahmed's own handwriting until it is traced as SVG.
+        hand: ['var(--font-caveat)', 'cursive'],
       },
       spacing: {
         4.5: '1.125rem',
         5.5: '1.375rem',
       },
+      maxWidth: {
+        wrap: '1168px', // 1120 content + 2 × 24 gutter
+      },
+      borderRadius: {
+        tile: '28px',
+        card: '20px',
+        thumb: '14px',
+      },
       colors: {
-        // ── Single accent. Status dots, one hairline rule, primary button, hover.
-        // Never a section background, never a gradient, never a glow.
-        signal: {
-          DEFAULT: '#FF4D00',
-          hover: '#FF6A29',
-          press: '#E64500', // the same accent, held down
-          dark: '#FF4D00', // same accent in both themes
+        // ── The green set (picked Nov 21, 2026). Flat muted green with cream on
+        // the stages, a mist ground everywhere else, never pure white, never a
+        // saturated emerald.
+        forest: {
+          DEFAULT: '#202E28', // tiles, closing band, primary button
+          hi: '#2C3E36', // primary button hover
+          deep: '#121B17', // phone bezels on the green
         },
-        accent: {
-          DEFAULT: '#FF4D00',
-          hover: '#FF6A29',
-          dark: '#FF4D00',
-          'dark-hover': '#FF7238',
+        cream: {
+          DEFAULT: '#FAF4E8', // type and buttons on forest
+          soft: '#B9C2B8', // body copy on forest
+          faint: '#93A096', // placeholders on forest
+        },
+        mist: {
+          DEFAULT: '#EEF1EC', // page ground
+          hi: '#F7F8F5', // cards, fields, the portrait ring
+        },
+        green: {
+          DEFAULT: '#2E5E4A', // links, hand marks, focus ring
+          hover: '#1F4435',
+        },
+        note: '#F3D777', // handwritten notes on forest
+        ink: '#12201A',
+        body: '#2E3B35',
+        soft: '#52605A',
+        faint: '#7A877F',
+        line: {
+          DEFAULT: '#DCE2DB',
+          strong: '#C2CBC3',
+        },
+        status: {
+          live: '#1E9E5A',
+          sale: '#2F6FEB',
+          building: '#C98A12',
+          shelved: '#8A948F',
         },
 
-        // ── Instrument panel — light theme (default)
+        // ── Legacy names, remapped onto the green set so the reading pages
+        // (blog, apps, videos, about) pick it up before they are redesigned.
+        signal: {
+          DEFAULT: '#2E5E4A',
+          hover: '#1F4435',
+          press: '#1A3A2D',
+          dark: '#2E5E4A',
+        },
+        accent: {
+          DEFAULT: '#2E5E4A',
+          hover: '#1F4435',
+          dark: '#2E5E4A',
+          'dark-hover': '#1F4435',
+        },
         panel: {
-          base: '#EDEAE3',
-          sub: '#E5E1D8',
-          line: '#C9C5BB',
-          soft: '#DCD8CE',
+          base: '#EEF1EC',
+          sub: '#E6EBE5',
+          line: '#DCE2DB',
+          soft: '#E2E7E1',
         },
         // ── Instrument panel — dark theme
         'panel-dark': {
@@ -73,9 +118,9 @@ module.exports = {
         },
 
         text: {
-          primary: '#16181B',
-          secondary: '#4A4740',
-          tertiary: '#6B675F',
+          primary: '#12201A',
+          secondary: '#52605A',
+          tertiary: '#616D66',
           inverse: '#ECEAE4',
           'inverse-secondary': '#9C9891',
           'inverse-tertiary': '#6F6C67',
@@ -84,11 +129,10 @@ module.exports = {
 
         // ── Retained: referenced by pliny components and the not-yet-redesigned
         // reading pages (blog, videos, about). Remapped onto the new palette.
-        paper: '#EDEAE3',
+        paper: '#EEF1EC',
         graphite: '#0E0F10',
-        ink: '#16181B',
         bone: '#ECEAE4',
-        stone: '#8B877E',
+        stone: '#7A877F',
         primary: {
           50: '#FAFAFA',
           100: '#F5F5F5',
@@ -102,9 +146,9 @@ module.exports = {
           900: '#0E0F10',
         },
         bg: {
-          base: '#EDEAE3',
-          subtle: '#E5E1D8',
-          muted: '#DCD8CE',
+          base: '#EEF1EC',
+          subtle: '#E6EBE5',
+          muted: '#E2E7E1',
         },
         dark: {
           base: '#0E0F10',
@@ -112,8 +156,8 @@ module.exports = {
           muted: '#16181A',
         },
         border: {
-          light: '#DCD8CE',
-          DEFAULT: '#C9C5BB',
+          light: '#E2E7E1',
+          DEFAULT: '#DCE2DB',
           dark: '#26282A',
           'dark-subtle': '#3A3C3E',
         },

@@ -5,10 +5,13 @@ import { genPageMetadata } from 'app/seo'
 
 const POSTS_PER_PAGE = 5
 
-export const metadata = genPageMetadata({ title: 'Blog' })
+export const metadata = genPageMetadata({
+  title: 'Writing',
+  description:
+    'Notes from shipping mobile apps and running the cloud behind them: App Store review, Terraform, Flutter and hardware.',
+})
 
-const DESCRIPTION =
-  'Devlogs, infrastructure notes and the occasional plan I am holding myself to. Everything I learn building the apps, written down while it is still fresh.'
+const DESCRIPTION = 'The things I had to learn the hard way.'
 
 export default function BlogPage() {
   const posts = allCoreContent(sortPosts(allBlogs))

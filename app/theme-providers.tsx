@@ -1,18 +1,12 @@
 'use client'
 
 import { ThemeProvider } from 'next-themes'
-import siteMetadata from '@/data/siteMetadata'
 
+// The site is light only (brief, Nov 2026). The provider stays so pliny's
+// components that read the theme keep working, but the theme is forced.
 export function ThemeProviders({ children }: { children: React.ReactNode }) {
   return (
-    <ThemeProvider
-      attribute="class"
-      defaultTheme={siteMetadata.theme}
-      enableColorScheme={false}
-      // Links and controls ease their colour; everything else snaps. Without
-      // this a theme change shows the two out of step.
-      disableTransitionOnChange
-    >
+    <ThemeProvider attribute="class" forcedTheme="light" enableColorScheme={false}>
       {children}
     </ThemeProvider>
   )
