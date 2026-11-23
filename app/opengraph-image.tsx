@@ -1,10 +1,26 @@
 import { ImageResponse } from 'next/og'
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 
-export const alt = 'Ahmed Mannai — Software & DevOps Engineer'
+// Home link-preview card, in the green set: forest ground, cream type.
+// next/og reads TTF/OTF only, so the fonts are the static cuts in assets/fonts.
+export const alt = 'Ahmed Mannai. Product engineer and founder.'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
+const FOREST = '#202E28'
+const CREAM = '#FAF4E8'
+const CREAM_SOFT = '#B9C2B8'
+const CREAM_FAINT = '#93A096'
+
 export default async function Image() {
+  const fonts = join(process.cwd(), 'assets/fonts')
+  const [bricolage, figtree, figtreeMedium] = await Promise.all([
+    readFile(join(fonts, 'BricolageGrotesque-SemiBold.ttf')),
+    readFile(join(fonts, 'Figtree-Regular.ttf')),
+    readFile(join(fonts, 'Figtree-Medium.ttf')),
+  ])
+
   return new ImageResponse(
     <div
       style={{
@@ -12,90 +28,57 @@ export default async function Image() {
         height: '100%',
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'flex-end',
-        padding: '80px',
-        backgroundColor: '#080808',
-        position: 'relative',
-        overflow: 'hidden',
+        justifyContent: 'space-between',
+        padding: '88px 96px 80px',
+        backgroundColor: FOREST,
+        fontFamily: 'Figtree',
       }}
     >
-      {/* Signal glow — top left */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '-120px',
-          left: '-120px',
-          width: '750px',
-          height: '550px',
-          borderRadius: '50%',
-          background:
-            'radial-gradient(ellipse, rgba(14,107,87,0.45) 0%, rgba(20,184,150,0.2) 45%, transparent 70%)',
-          filter: 'blur(90px)',
-        }}
-      />
-      {/* Secondary glow — bottom right */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: '-80px',
-          right: '-80px',
-          width: '500px',
-          height: '400px',
-          borderRadius: '50%',
-          background: 'radial-gradient(ellipse, rgba(20,184,150,0.22) 0%, transparent 70%)',
-          filter: 'blur(80px)',
-        }}
-      />
-
-      {/* Content */}
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '0px',
-          position: 'relative',
-          zIndex: 1,
-        }}
-      >
-        {/* Name */}
+      <div style={{ display: 'flex', flexDirection: 'column' }}>
         <div
           style={{
-            fontSize: '88px',
-            fontWeight: 700,
-            color: '#ffffff',
-            letterSpacing: '-0.04em',
-            lineHeight: 1.0,
-            marginBottom: '24px',
+            fontFamily: 'Bricolage Grotesque',
+            fontSize: 112,
+            fontWeight: 600,
+            color: CREAM,
+            letterSpacing: '-3.4px',
+            lineHeight: 1,
           }}
         >
           Ahmed Mannai
         </div>
-
-        {/* Role */}
         <div
           style={{
-            fontSize: '30px',
+            marginTop: 36,
+            fontSize: 44,
             fontWeight: 500,
-            color: '#9ca3af',
-            letterSpacing: '-0.01em',
-            marginBottom: '32px',
+            color: CREAM,
+            lineHeight: 1.2,
           }}
         >
-          Software & DevOps Engineer
+          Product engineer and founder.
         </div>
-
-        {/* URL */}
         <div
           style={{
-            fontSize: '20px',
-            color: '#4b5563',
-            letterSpacing: '0.02em',
+            marginTop: 14,
+            fontSize: 36,
+            color: CREAM_SOFT,
+            lineHeight: 1.3,
+            maxWidth: 820,
           }}
         >
-          ahmedmannai.com
+          I build the app and the infrastructure behind it.
         </div>
       </div>
+      <div style={{ fontSize: 26, color: CREAM_FAINT }}>ahmedmannai.com</div>
     </div>,
-    { ...size }
+    {
+      ...size,
+      fonts: [
+        { name: 'Bricolage Grotesque', data: bricolage, weight: 600, style: 'normal' },
+        { name: 'Figtree', data: figtree, weight: 400, style: 'normal' },
+        { name: 'Figtree', data: figtreeMedium, weight: 500, style: 'normal' },
+      ],
+    }
   )
 }

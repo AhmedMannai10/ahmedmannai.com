@@ -3,12 +3,37 @@ import { NextRequest } from 'next/server'
 
 export const runtime = 'edge'
 
+// Page link-preview card, in the green set: mist ground, ink title.
+// next/og reads TTF/OTF only, so the fonts are the static cuts in assets/fonts,
+// bundled with the route (no fetch to Google at request time).
+const MIST = '#EEF1EC'
+const INK = '#12201A'
+const SOFT = '#52605A'
+const GREEN = '#2E5E4A'
+const LINE = '#DCE2DB'
+
+const bricolageData = fetch(
+  new URL('../../../assets/fonts/BricolageGrotesque-SemiBold.ttf', import.meta.url)
+).then((res) => res.arrayBuffer())
+const figtreeData = fetch(
+  new URL('../../../assets/fonts/Figtree-Regular.ttf', import.meta.url)
+).then((res) => res.arrayBuffer())
+const figtreeMediumData = fetch(
+  new URL('../../../assets/fonts/Figtree-Medium.ttf', import.meta.url)
+).then((res) => res.arrayBuffer())
+
 export async function GET(req: NextRequest) {
   const { searchParams } = req.nextUrl
-  const title = searchParams.get('title') ?? 'Ahmed Mannai'
-  const date = searchParams.get('date') ?? ''
+  const title = (searchParams.get('title') ?? 'Ahmed Mannai').slice(0, 140)
+  const date = (searchParams.get('date') ?? '').slice(0, 40)
 
-  const titleSize = title.length > 60 ? '48px' : title.length > 40 ? '58px' : '68px'
+  const titleSize = title.length > 60 ? 60 : title.length > 36 ? 72 : 84
+
+  const [bricolage, figtree, figtreeMedium] = await Promise.all([
+    bricolageData,
+    figtreeData,
+    figtreeMediumData,
+  ])
 
   return new ImageResponse(
     <div
@@ -18,93 +43,64 @@ export async function GET(req: NextRequest) {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        padding: '72px 80px',
-        backgroundColor: '#080808',
-        position: 'relative',
-        overflow: 'hidden',
+        padding: '80px 96px',
+        backgroundColor: MIST,
+        fontFamily: 'Figtree',
       }}
     >
-      {/* Signal glow — top right */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '-100px',
-          right: '-100px',
-          width: '650px',
-          height: '500px',
-          borderRadius: '50%',
-          background:
-            'radial-gradient(ellipse, rgba(14,107,87,0.4) 0%, rgba(20,184,150,0.18) 45%, transparent 70%)',
-          filter: 'blur(90px)',
-        }}
-      />
-      {/* Secondary glow — bottom left */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: '-60px',
-          left: '-60px',
-          width: '450px',
-          height: '350px',
-          borderRadius: '50%',
-          background: 'radial-gradient(ellipse, rgba(20,184,150,0.18) 0%, transparent 70%)',
-          filter: 'blur(70px)',
-        }}
-      />
-
-      {/* Top row — author + date */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '12px',
-          position: 'relative',
-          zIndex: 1,
-        }}
-      >
-        <div style={{ fontSize: '20px', color: '#6b7280', fontWeight: 500 }}>Ahmed Mannai</div>
+      <div style={{ display: 'flex', alignItems: 'center', fontSize: 28, color: SOFT }}>
+        <div style={{ fontWeight: 500, color: INK }}>Ahmed Mannai</div>
         {date && (
-          <>
+          <div style={{ display: 'flex', alignItems: 'center' }}>
             <div
               style={{
-                width: '4px',
-                height: '4px',
-                borderRadius: '50%',
-                backgroundColor: '#374151',
+                width: 6,
+                height: 6,
+                margin: '0 16px',
+                borderRadius: 9999,
+                backgroundColor: SOFT,
               }}
             />
-            <div style={{ fontSize: '20px', color: '#6b7280' }}>{date}</div>
-          </>
+            <div>{date}</div>
+          </div>
         )}
       </div>
 
-      {/* Bottom — title + URL */}
+      <div
+        style={{
+          fontFamily: 'Bricolage Grotesque',
+          fontSize: titleSize,
+          fontWeight: 600,
+          color: INK,
+          letterSpacing: `${-0.03 * titleSize}px`,
+          lineHeight: 1.06,
+          maxWidth: 1000,
+        }}
+      >
+        {title}
+      </div>
+
       <div
         style={{
           display: 'flex',
-          flexDirection: 'column',
-          gap: '20px',
-          position: 'relative',
-          zIndex: 1,
+          paddingTop: 28,
+          borderTop: `2px solid ${LINE}`,
+          fontSize: 26,
+          fontWeight: 500,
+          color: GREEN,
         }}
       >
-        <div
-          style={{
-            fontSize: titleSize,
-            fontWeight: 700,
-            color: '#ffffff',
-            letterSpacing: '-0.03em',
-            lineHeight: 1.15,
-            maxWidth: '960px',
-          }}
-        >
-          {title}
-        </div>
-        <div style={{ fontSize: '20px', color: '#4b5563', letterSpacing: '0.02em' }}>
-          ahmedmannai.com
-        </div>
+        ahmedmannai.com
       </div>
     </div>,
-    { width: 1200, height: 630 }
+    {
+      width: 1200,
+      height: 630,
+      fonts: [
+        { name: 'Bricolage Grotesque', data: bricolage, weight: 600, style: 'normal' },
+        { name: 'Figtree', data: figtree, weight: 400, style: 'normal' },
+        { name: 'Figtree', data: figtreeMedium, weight: 500, style: 'normal' },
+      ],
+    }
   )
 }
