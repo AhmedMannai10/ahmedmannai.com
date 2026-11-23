@@ -1,10 +1,8 @@
 import 'css/tailwind.css'
-import 'pliny/search/algolia.css'
 import 'remark-github-blockquote-alert/alert.css'
 import { Analytics } from '@vercel/analytics/react'
 
 import { Bricolage_Grotesque, Figtree, Caveat, JetBrains_Mono } from 'next/font/google'
-import { SearchProvider, SearchConfig } from 'pliny/search'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import siteMetadata from '@/data/siteMetadata'
@@ -190,14 +188,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 '@type': 'Person',
                 name: siteMetadata.author,
               },
-              potentialAction: {
-                '@type': 'SearchAction',
-                target: {
-                  '@type': 'EntryPoint',
-                  urlTemplate: `${siteMetadata.siteUrl}/search?q={search_term_string}`,
-                },
-                'query-input': 'required name=search_term_string',
-              },
             }),
           }}
         />
@@ -208,10 +198,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {/* Full-bleed shell. The reading routes put themselves back inside the
               1280 chassis with their own layout.tsx (SectionContainer). */}
           <div className="flex min-h-screen flex-col justify-between">
-            <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
-              <Header />
-              <main className="mb-auto">{children}</main>
-            </SearchProvider>
+            <Header />
+            <main className="mb-auto">{children}</main>
             <Footer />
           </div>
         </ThemeProviders>
