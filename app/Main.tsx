@@ -16,6 +16,7 @@ import {
   products,
   featuredPostSlugs,
   portrait,
+  portraitGlow,
   type CaseStudy,
 } from '@/data/homeData'
 
@@ -218,7 +219,7 @@ export default function Home({ posts }) {
 
           <div
             className="halo mx-auto h-[188px] w-[188px] rounded-[50px] shadow-[0_0_0_1px_rgba(20,32,27,.14),0_0_0_8px_#F7F8F5,0_0_0_9px_rgba(20,32,27,.08),0_34px_64px_-22px_rgba(20,32,27,.45)] md:h-[304px] md:w-[304px] md:rounded-[76px]"
-            style={{ '--halo': `url(${portrait})` } as CSSProperties}
+            style={{ '--halo': `url(${portraitGlow})` } as CSSProperties}
           >
             <Image
               src={portrait}

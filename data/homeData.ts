@@ -213,3 +213,6 @@ export const featuredPostSlugs = [
 ]
 
 export const portrait = `${IMG}/portrait.jpg`
+// 64px, pre-blurred copy for the glow behind the portrait (.halo). The CSS blur
+// hides the size, and it is under 1 KB instead of the 290 KB original.
+export const portraitGlow = `${IMG}/portrait-glow.jpg`

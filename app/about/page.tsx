@@ -3,7 +3,7 @@ import { CSSProperties } from 'react'
 import Link from '@/components/Link'
 import { genPageMetadata } from 'app/seo'
 import siteMetadata from '@/data/siteMetadata'
-import { portrait, roles, skills } from '@/data/homeData'
+import { portrait, portraitGlow, roles, skills } from '@/data/homeData'
 import { BTN_PRIMARY, CloseBand, H2, SECTION, TEXT_LINK, WRAP } from '@/components/ui'
 
 export const metadata = genPageMetadata({
@@ -59,7 +59,7 @@ export default function About() {
 
           <div
             className="halo relative order-first mx-auto aspect-square w-[220px] rounded-[58px] shadow-[0_0_0_1px_rgba(20,32,27,.14),0_0_0_8px_#F7F8F5,0_0_0_9px_rgba(20,32,27,.08),0_34px_64px_-22px_rgba(20,32,27,.45)] md:order-none md:mt-3 md:w-full md:rounded-[84px]"
-            style={{ '--halo': `url(${portrait})` } as CSSProperties}
+            style={{ '--halo': `url(${portraitGlow})` } as CSSProperties}
           >
             <Image
               src={portrait}
