@@ -4,8 +4,12 @@ import Main from './Main'
 import { Metadata } from 'next'
 import siteMetadata from '@/data/siteMetadata'
 
+// The homepage title skips the `%s | Ahmed Mannai` template; siteMetadata.title
+// stays the bare name because it feeds that template, the OG site name and the feed.
+const homeTitle = 'Ahmed Mannai, product engineer and founder'
+
 export const metadata: Metadata = {
-  title: siteMetadata.title,
+  title: { absolute: homeTitle },
   description: siteMetadata.description,
   keywords: siteMetadata.keywords || [],
   robots: {
@@ -20,7 +24,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: siteMetadata.title,
+    title: homeTitle,
     description: siteMetadata.description,
     url: siteMetadata.siteUrl,
     siteName: siteMetadata.title,
@@ -30,7 +34,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: siteMetadata.title,
+    title: homeTitle,
     description: siteMetadata.description,
     images: [`${siteMetadata.siteUrl}/opengraph-image`],
     creator: siteMetadata.x ? `@${siteMetadata.x.split('/').pop()}` : undefined,

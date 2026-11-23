@@ -140,7 +140,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               '@context': 'https://schema.org',
               '@type': 'Person',
               name: siteMetadata.authorInfo?.name || siteMetadata.author,
-              jobTitle: siteMetadata.authorInfo?.jobTitle || 'Software Engineer',
+              jobTitle: siteMetadata.authorInfo?.jobTitle || 'Product engineer and founder',
               description: siteMetadata.description,
               worksFor: {
                 '@type': 'Organization',
@@ -150,13 +150,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               image: siteMetadata.authorInfo?.image || siteMetadata.siteLogo,
               url: siteMetadata.siteUrl,
               knowsAbout: [
-                'Software Engineering',
-                'DevOps',
-                'Web Development',
-                'Mobile Development',
-                'TypeScript',
-                'React',
-                'Next.js',
+                'Flutter',
+                'Supabase',
+                'PostgreSQL',
+                'Terraform',
+                'Google Cloud Platform',
+                'Microsoft Azure',
+                'Amazon Web Services',
+                'App Store review',
+                'Pose estimation',
+                'Retrieval-augmented generation',
               ],
               sameAs:
                 siteMetadata.authorInfo?.sameAs ||
