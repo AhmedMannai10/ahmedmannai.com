@@ -1,5 +1,4 @@
 import 'css/tailwind.css'
-import 'remark-github-blockquote-alert/alert.css'
 import { Analytics } from '@vercel/analytics/react'
 
 import { Bricolage_Grotesque, Figtree, Caveat, JetBrains_Mono } from 'next/font/google'
