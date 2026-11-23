@@ -40,16 +40,16 @@ export default function Work() {
               </div>
               <dl className="grid content-start gap-1.5 text-[15px] md:pt-2">
                 <div className="flex gap-3">
-                  <dt className="w-14 shrink-0 text-faint">Kind</dt>
+                  <dt className="w-14 shrink-0 text-soft">Kind</dt>
                   <dd className="text-soft">{p.kind}</dd>
                 </div>
                 <div className="flex gap-3">
-                  <dt className="w-14 shrink-0 text-faint">When</dt>
+                  <dt className="w-14 shrink-0 text-soft">When</dt>
                   <dd className="text-soft">{p.when}</dd>
                 </div>
                 {p.stack && (
                   <div className="flex gap-3">
-                    <dt className="w-14 shrink-0 text-faint">Stack</dt>
+                    <dt className="w-14 shrink-0 text-soft">Stack</dt>
                     <dd className="text-soft">{p.stack}</dd>
                   </div>
                 )}
