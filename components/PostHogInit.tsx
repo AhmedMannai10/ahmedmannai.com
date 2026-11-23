@@ -10,6 +10,8 @@ export default function PostHogInit() {
       ui_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
       defaults: '2026-05-30',
       capture_exceptions: true,
+      // No surveys on the site. Skips loading surveys.js (about 49 KB) on first view.
+      disable_surveys: true,
       debug: process.env.NODE_ENV === 'development',
     })
   }, [])
