@@ -1,6 +1,7 @@
-// Brief nav: Work · Experience · Videos · Writing · About, then "Book a call".
+// Brief nav + Free hub for Stage 0 kits and interactive tools.
 const headerNavLinks = [
   { href: '/apps', title: 'Work' },
+  { href: '/free', title: 'Free' },
   { href: '/#experience', title: 'Experience' },
   { href: '/videos', title: 'Videos' },
   { href: '/blog', title: 'Writing' },

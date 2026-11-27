@@ -36,6 +36,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }))
 
+  // Free tools and kits
+  const freeRoutes = [
+    'free',
+    'free/cloud-scorecard',
+    'free/app-store-checklist',
+    'free/keyless-cicd',
+    'free/postgres-backup',
+    'free/supabase-rls-paywall',
+    'free/flutter-hardware',
+  ].map((route) => ({
+    url: `${siteUrl}/${route}`,
+    lastModified: new Date().toISOString().split('T')[0],
+    changeFrequency: 'monthly' as const,
+    priority: route === 'free' ? 0.9 : 0.8,
+  }))
+
   // Main routes
   const routes = [
     { route: '', priority: 1.0, changeFrequency: 'weekly' as const },
@@ -52,5 +68,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority,
   }))
 
-  return [...routes, ...blogRoutes, ...projectRoutes, ...tagRoutes]
+  return [...routes, ...freeRoutes, ...blogRoutes, ...projectRoutes, ...tagRoutes]
 }

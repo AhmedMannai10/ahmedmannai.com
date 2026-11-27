@@ -390,6 +390,17 @@ export default function Home({ posts }) {
               </div>
             ))}
           </div>
+          <p className="mt-6 text-center text-base text-soft">
+            Also free: cloud security scorecard, keyless CI/CD, Postgres backups and Flutter review
+            kits.{' '}
+            <Link
+              href="/free"
+              onClick={track('products_free_tools', '/free', 'products')}
+              className="focus-ring inline-block py-3 text-green hover:text-green-hover"
+            >
+              Browse free tools
+            </Link>
+          </p>
         </section>
 
         {/* ─── Videos ───────────────────────────────────────────── */}

@@ -22,6 +22,8 @@ export default function LeadMagnet({
   fileUrl,
   fileMeta = 'PDF',
   buttonLabel = 'Send it',
+  downloadLabel = 'Download the checklist',
+  helpNote,
   section = 'lead-magnet',
 }: {
   label?: string
@@ -31,6 +33,8 @@ export default function LeadMagnet({
   fileUrl: string
   fileMeta?: string
   buttonLabel?: string
+  downloadLabel?: string
+  helpNote?: string
   section?: string
 }) {
   const inputEl = useRef<HTMLInputElement>(null)
@@ -128,9 +132,10 @@ export default function LeadMagnet({
         <a
           href={fileUrl}
           download
+          onClick={() => posthog.capture('lead_magnet_downloaded', { section, asset: fileUrl })}
           className="focus-ring mt-5 inline-flex h-12 items-center justify-center rounded-full bg-forest px-6 text-[16px] font-medium text-cream hover:bg-forest-hi hover:text-cream"
         >
-          Download the checklist
+          {downloadLabel}
         </a>
       )}
 
@@ -142,18 +147,24 @@ export default function LeadMagnet({
 
       <p className="mt-3 text-[15px] text-soft">
         {delivered ? (
-          <>You&rsquo;re on the list. The file is above, and nothing else is gated.</>
+          <>
+            You&rsquo;re on the list. The file is above, and nothing else is gated.
+            {helpNote ? ` ${helpNote}` : ''}
+          </>
         ) : (
           <>
             One email each Sunday, unsubscribe in one click. Or skip the box:{' '}
             <a
               href={fileUrl}
               download
+              onClick={() =>
+                posthog.capture('lead_magnet_direct_download', { section, asset: fileUrl })
+              }
               className="text-green underline underline-offset-2 hover:text-green-hover"
             >
               the file is right here
             </a>
-            .
+            .{helpNote ? ` ${helpNote}` : ''}
           </>
         )}
       </p>
