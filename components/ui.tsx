@@ -96,30 +96,41 @@ export function StatusPill({
   )
 }
 
-/** The forest closing band: the Sunday email beside the intro call. */
+/** The forest closing band: the Sunday email beside the intro call + teardown bridge. */
 export function CloseBand({ section }: { section: string }) {
   return (
     <section className="stage mt-[72px] bg-forest py-14 md:mt-[112px] md:py-20">
       <div className={`${WRAP} grid grid-cols-1 gap-11 md:grid-cols-2 md:gap-14`}>
         <div>
-          <h2 className="font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.02em] text-cream md:text-[36px]">
+          <p className="text-[14px] font-semibold text-note">Sunday dispatch</p>
+          <h2 className="mt-2 font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.02em] text-cream md:text-[36px]">
             One email each Sunday.
           </h2>
           <p className="mb-[22px] mt-2.5 max-w-[36ch] text-cream-soft">
-            The new video and the numbers behind it.
+            The new video, the real numbers behind what shipped, and any new kit I release.
           </p>
           <NewsletterForm tone="dark" section={`${section}_close`} />
         </div>
-        <div>
-          <h2 className="font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.02em] text-cream md:text-[36px]">
-            Or talk to me.
+        <div className="md:border-l md:border-cream/[0.12] md:pl-14">
+          <p className="text-[14px] font-semibold text-note">Work together</p>
+          <h2 className="mt-2 font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.02em] text-cream md:text-[36px]">
+            Or talk to me directly.
           </h2>
-          <p className="mb-[22px] mt-2.5 max-w-[36ch] text-cream-soft">
-            Building a product, or need an engineer who owns the app and the cloud? Twenty minutes.
+          <p className="mb-[22px] mt-2.5 max-w-[38ch] text-cream-soft">
+            Building a product, or need an engineer who owns both the app and the cloud? Twenty
+            minutes, straight answers.
           </p>
-          <Link href="/book" className={BTN_CREAM}>
-            Book a 20-minute intro call
-          </Link>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/book" className={BTN_CREAM}>
+              Book a 20-minute intro call
+            </Link>
+            <Link
+              href="/free/teardown"
+              className="focus-ring inline-flex min-h-[44px] items-center text-[15px] font-medium text-cream underline decoration-cream/40 underline-offset-[5px] hover:text-cream hover:decoration-cream"
+            >
+              Or claim a free teardown →
+            </Link>
+          </div>
         </div>
       </div>
     </section>

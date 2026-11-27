@@ -1,31 +1,116 @@
+import BrandMark from './BrandMark'
 import Link from './Link'
 import siteMetadata from '@/data/siteMetadata'
+
+const EXPLORE = [
+  { label: 'Services', href: '/#services' },
+  { label: 'All work', href: '/apps' },
+  { label: 'Free tools & kits', href: '/free' },
+  { label: 'Free 10-min teardown', href: '/free/teardown' },
+  { label: 'Sunday videos', href: '/videos' },
+  { label: 'Writing', href: '/blog' },
+  { label: 'About', href: '/about' },
+]
+
+const PRODUCTS = [
+  { label: 'SkillScan case study', href: '/apps/skillscan' },
+  { label: 'TanBase ($79)', href: 'https://www.tanfust.com/store/boilerplates/tanbase-mobile' },
+  { label: 'Tannya', href: 'https://tannya.app' },
+  { label: 'Cloud security scorecard', href: '/free/cloud-scorecard' },
+  { label: 'App Store checklist', href: '/free/app-store-checklist' },
+  { label: 'Book a 20-min call', href: '/book' },
+]
 
 const SOCIALS = [
   { label: 'YouTube', href: siteMetadata.youtube },
   { label: 'X', href: siteMetadata.x },
   { label: 'LinkedIn', href: siteMetadata.linkedin },
   { label: 'GitHub', href: siteMetadata.github },
+  { label: 'Email', href: `mailto:${siteMetadata.email}` },
 ].filter((s) => s.href)
 
 export default function Footer() {
   return (
-    <footer className="pb-12 pt-9">
-      <div className="mx-auto flex max-w-wrap flex-wrap items-center justify-between gap-4 px-5 text-[15px] text-soft md:px-6">
-        <span>
-          © {new Date().getFullYear()} {siteMetadata.author}
-        </span>
-        <nav aria-label="Elsewhere" className="flex flex-wrap gap-1">
-          {SOCIALS.map((social) => (
+    <footer className="border-t border-line bg-mist-hi/70 pb-12 pt-14 md:pt-16">
+      <div className="mx-auto max-w-wrap px-5 md:px-6">
+        <div className="grid grid-cols-1 gap-10 pb-12 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))] md:gap-8">
+          {/* Brand anchor */}
+          <div>
             <Link
-              key={social.label}
-              href={social.href}
-              className="focus-ring rounded-lg px-2.5 py-3 hover:text-ink"
+              href="/"
+              className="focus-ring inline-flex items-center gap-3 rounded-xl font-display text-[19px] font-semibold tracking-[-0.015em] text-ink"
             >
-              {social.label}
+              <BrandMark size={34} />
+              <span>{siteMetadata.author}</span>
             </Link>
-          ))}
-        </nav>
+            <p className="mt-4 max-w-[34ch] text-[16px] leading-[1.55] text-soft">
+              Product engineer and founder. I build the app and the cloud infrastructure behind it —
+              and film the real numbers every Sunday.
+            </p>
+            <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-line-strong bg-mist px-3.5 py-1.5 text-[14px] font-medium text-ink">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-status-live" />
+              Building Tannya · 5 free teardowns/mo
+            </p>
+          </div>
+
+          {/* Explore */}
+          <div>
+            <h2 className="text-[15px] font-semibold text-ink">Explore</h2>
+            <ul className="mt-3 space-y-1">
+              {EXPLORE.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="focus-ring inline-flex min-h-[38px] items-center text-[15px] text-soft hover:text-green"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Products & Tools */}
+          <div>
+            <h2 className="text-[15px] font-semibold text-ink">Products &amp; tools</h2>
+            <ul className="mt-3 space-y-1">
+              {PRODUCTS.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="focus-ring inline-flex min-h-[38px] items-center text-[15px] text-soft hover:text-green"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Elsewhere */}
+          <div>
+            <h2 className="text-[15px] font-semibold text-ink">Elsewhere</h2>
+            <ul className="mt-3 space-y-1">
+              {SOCIALS.map((social) => (
+                <li key={social.label}>
+                  <Link
+                    href={social.href}
+                    className="focus-ring inline-flex min-h-[38px] items-center text-[15px] text-soft hover:text-green"
+                  >
+                    {social.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-7 text-[15px] text-soft">
+          <span>
+            © {new Date().getFullYear()} {siteMetadata.author}
+          </span>
+          <span>Real statuses. Real numbers. No fluff.</span>
+        </div>
       </div>
     </footer>
   )

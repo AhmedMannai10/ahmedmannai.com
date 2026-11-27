@@ -1,8 +1,8 @@
-// Brief nav + Free hub for Stage 0 kits and interactive tools.
+// Dual-funnel navigation: services + work + free tools + content + story.
 const headerNavLinks = [
+  { href: '/#services', title: 'Services' },
   { href: '/apps', title: 'Work' },
-  { href: '/free', title: 'Free' },
-  { href: '/#experience', title: 'Experience' },
+  { href: '/free', title: 'Free tools' },
   { href: '/videos', title: 'Videos' },
   { href: '/blog', title: 'Writing' },
   { href: '/about', title: 'About' },

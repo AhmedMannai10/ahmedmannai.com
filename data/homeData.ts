@@ -1,6 +1,6 @@
-// Homepage content (redesign brief, marketing/site/BRIEF.md). Every number here
-// comes from marketing/knowledge/ME.md; none is written from memory. Status
-// labels must stay true: SportzMe/Kawer never shipped.
+// Homepage content. Every number here comes from verified history in the repo
+// and knowledge notes; none is invented or rounded up. Status labels stay true:
+// Kawer/SportzMe never shipped, and only SkillScan has a full case study.
 
 export type Status = 'live' | 'sale' | 'building' | 'shelved'
 
@@ -15,14 +15,80 @@ export type Proof = { value: string; ring?: string; label: string }
 
 export const proof: Proof[] = [
   { value: '10+ built,', ring: '5 shipped', label: 'mobile apps in five years' },
+  { value: '+58% users', label: "on a Swiss retailer's Black Friday checkout" },
+  { value: '50% fewer crashes', label: 'cut on a live consumer mobile app' },
   { value: '3 clouds', label: 'GCP, Azure and AWS in production' },
-  { value: '58% more users', label: "on a retailer's Black Friday checkout" },
+]
+
+export type ServiceOffer = {
+  id: string
+  audience: string
+  title: string
+  tag: string
+  summary: string
+  deliverables: string[]
+  ctaLabel: string
+  ctaHref: string
+  featured?: boolean
+  note?: string[]
+}
+
+export const services: ServiceOffer[] = [
+  {
+    id: 'build',
+    audience: 'For founders & startups',
+    title: '0 → 1 product build',
+    tag: 'Flutter · Supabase · Launch',
+    summary:
+      'Take a mobile product from an empty repo to App Store approval — built by the same engineer who owns the backend and cloud.',
+    deliverables: [
+      'End-to-end Flutter iOS & Android app',
+      'Supabase, Postgres RLS & server-verified paywalls',
+      'App Store submission and review navigation',
+    ],
+    ctaLabel: 'Discuss a build',
+    ctaHref: '/book?topic=build',
+  },
+  {
+    id: 'cloud',
+    audience: 'For teams already live',
+    title: 'Cloud & performance hardening',
+    tag: 'AWS, GCP & Azure · Terraform',
+    summary:
+      'Stop losing users to slow checkouts, crashing apps, fragile deploys, or creeping cloud bills before your next traffic spike.',
+    deliverables: [
+      'Keyless OIDC CI/CD and reproducible Terraform',
+      "Automated Postgres backups with a dead-man's switch",
+      'Load testing, crash reduction & real-user monitoring',
+    ],
+    ctaLabel: 'Harden your stack',
+    ctaHref: '/book?topic=cloud',
+  },
+  {
+    id: 'teardown',
+    audience: 'Zero-call starting point',
+    title: 'Free 10-minute Loom teardown',
+    tag: '5 spots a month · Free',
+    summary:
+      "Not ready to jump on a call? Send your AWS/GCP setup or Flutter app and I'll record a 10-minute walkthrough with the top three fixes.",
+    deliverables: [
+      'Custom 10-minute Loom reviewing your real setup',
+      'Concrete 48-hour fix order vs. what can wait',
+      'No pitch, no calendar invite required',
+    ],
+    ctaLabel: 'Claim a free spot',
+    ctaHref: '#teardown',
+    featured: true,
+    note: ['5 spots a month.', 'no pitch.'],
+  },
 ]
 
 type Pic =
   | { kind: 'screens'; images: { src: string; alt: string; width: number; height: number }[] }
   | { kind: 'icon'; src: string; alt: string }
   | { kind: 'wide'; src: string; alt: string; width: number; height: number }
+  | { kind: 'kit'; icon: string; alt: string; price: string; modules: string[] }
+  | { kind: 'system'; stack: string; modules: { label: string; detail: string }[] }
 
 export type CaseStudy = {
   name: string
@@ -31,6 +97,8 @@ export type CaseStudy = {
   line: string
   href?: string // no href: the tile has no link
   linkLabel?: string // defaults to "Read the case study"
+  secondaryHref?: string
+  secondaryLabel?: string
   size: 'big' | 'small' | 'half'
   note?: string[] // handwritten, one entry per line
   pic: Pic
@@ -38,17 +106,21 @@ export type CaseStudy = {
 
 const IMG = '/static/images/home'
 
-// Only SkillScan has a case study (decided Nov 21). TanBase links to its landing page
-// on tanfust.com, Tannya to tannya.app, and Kawer has no link.
+// Only SkillScan has a full case study. TanBase links to its store page on
+// tanfust.com, Tannya to tannya.app, and client work carries no client or plant name.
 export const caseStudies: CaseStudy[] = [
   {
     name: 'SkillScan',
     status: 'live',
     statusLabel: 'Live on the App Store',
-    line: 'AI that judges a planche hold by the gymnastics rulebook, down to the second.',
+    line: 'AI that judges a planche hold by the FIG gymnastics rulebook, down to the second.',
     href: '/apps/skillscan',
+    linkLabel: 'Read the case study',
+    secondaryHref:
+      'https://apps.apple.com/app/apple-store/id6798774491?pt=129245981&ct=ahmedmannai&mt=8',
+    secondaryLabel: 'App Store',
     size: 'big',
-    note: ['rejected twice.', 'live since Sep 4.'],
+    note: ['4 App Store reviews.', 'live since Sep 4.'],
     pic: {
       kind: 'screens',
       images: [
@@ -60,47 +132,66 @@ export const caseStudies: CaseStudy[] = [
   {
     name: 'TanBase',
     status: 'sale',
-    statusLabel: 'On sale, $79',
-    line: "The Flutter and Supabase starter kit I wish I'd had ten apps ago.",
-    href: 'https://www.tanfust.com/store/boilerplates/tanbase',
-    linkLabel: 'See it on tanfust.com',
+    statusLabel: 'On sale · $79',
+    line: "The Flutter & Supabase starter kit I wish I'd had ten apps ago — auth, RLS paywalls, push and three languages done.",
+    href: 'https://www.tanfust.com/store/boilerplates/tanbase-mobile',
+    linkLabel: 'Buy for $79 on tanfust.com',
     size: 'small',
     pic: {
-      kind: 'screens',
-      images: [
-        { src: `${IMG}/tanbase-home.png`, alt: 'TanBase home screen', width: 507, height: 1100 },
+      kind: 'kit',
+      icon: `${IMG}/tanbase-icon.png`,
+      alt: 'TanBase app icon',
+      price: '$79',
+      modules: [
+        'Auth + OAuth flows ready',
+        'Server-verified RevenueCat + RLS',
+        'Push notifications & 3 languages',
+        'Extracted from 10 Flutter apps',
       ],
     },
   },
   {
     name: 'Tannya',
     status: 'building',
-    statusLabel: 'Building',
-    line: 'AI that finds clothes from local brands. Co-founded with Wassim.',
+    statusLabel: 'Building now',
+    line: 'AI that finds clothes from local brands. Co-founded with Wassim and shipped in public.',
     href: 'https://tannya.app',
     linkLabel: 'See it on tannya.app',
     size: 'half',
+    note: ['building now', 'with Wassim.'],
     pic: { kind: 'icon', src: `${IMG}/tannya.png`, alt: 'Tannya app icon' },
   },
   {
-    name: 'Kawer',
-    status: 'shelved',
-    statusLabel: 'Shelved',
-    line: 'Five months on a pickup-football app.',
+    name: 'Factory production system',
+    status: 'live',
+    statusLabel: 'Live · Client work',
+    line: "A plant manager's Excel workbook turned into a live web app — real production data from week one.",
+    href: '/apps',
+    linkLabel: 'See all client & product work',
     size: 'half',
-    note: ['never shipped.', 'its plumbing', 'became TanBase.'],
+    note: ['real factory data', 'from week one.'],
     pic: {
-      kind: 'wide',
-      src: `${IMG}/kawer.png`,
-      alt: 'Kawer landing page',
-      width: 1400,
-      height: 654,
+      kind: 'system',
+      stack: 'Next.js · Postgres · Drizzle',
+      modules: [
+        { label: 'Shift entry', detail: 'Replaced manual spreadsheets' },
+        { label: 'Yield & materials', detail: 'Live floor visibility' },
+        { label: 'Production planning', detail: 'Daily run scheduling' },
+        { label: 'Excel export', detail: 'Zero disruption to reporting' },
+      ],
     },
   },
 ]
 
 export const alsoBuilt =
-  'Lamplight, a factory production app, ShipBlock, a USB serial plugin, a video editor.'
+  'Kawer (shelved — its plumbing became TanBase), Lamplight, ShipBlock, a maintained USB serial plugin for Flutter, and editkit.'
+
+export const featuredFreeSlugs = [
+  'cloud-scorecard',
+  'app-store-checklist',
+  'keyless-cicd',
+  'supabase-rls-paywall',
+]
 
 export type Role = { when: string; title: string; org: string; outcomes: string[]; now?: boolean }
 
@@ -178,7 +269,7 @@ export type Product = {
   cta?: { label: string; href: string }
 }
 
-// TanBase Mobile is the Flutter cut sold at $79 (tanfust.com, checked Nov 21, 2026).
+// Retained for compatibility; homepage now unifies products into the flagship showcase.
 export const products: Product[] = [
   {
     name: 'TanBase',

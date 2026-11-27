@@ -3,6 +3,8 @@
 import { Dialog, Transition } from '@headlessui/react'
 import { Fragment, useState } from 'react'
 import posthog from '../lib/posthog-browser'
+import BrandMark from './BrandMark'
+import Link from './Link'
 import NavLink from './NavLink'
 import headerNavLinks from '@/data/headerNavLinks'
 
@@ -26,9 +28,9 @@ const MobileNav = () => {
         className="focus-ring flex h-11 w-11 items-center justify-center rounded-full text-ink md:hidden"
       >
         <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-          <rect x="3" y="4" width="14" height="1.5" />
-          <rect x="3" y="9.25" width="14" height="1.5" />
-          <rect x="3" y="14.5" width="14" height="1.5" />
+          <rect x="3" y="4" width="14" height="1.5" rx="0.75" />
+          <rect x="3" y="9.25" width="14" height="1.5" rx="0.75" />
+          <rect x="3" y="14.5" width="14" height="1.5" rx="0.75" />
         </svg>
       </button>
 
@@ -44,8 +46,11 @@ const MobileNav = () => {
             leaveTo="opacity-0"
           >
             <Dialog.Panel className="fixed inset-0 flex flex-col bg-mist">
-              <div className="flex h-[60px] items-center justify-between border-b border-ink/[0.07] px-5">
-                <span className="font-display text-[17px] font-semibold text-ink">Menu</span>
+              <div className="flex h-[66px] items-center justify-between border-b border-ink/[0.08] px-5">
+                <span className="inline-flex items-center gap-2.5 font-display text-[17px] font-semibold text-ink">
+                  <BrandMark size={28} />
+                  Ahmed Mannai
+                </span>
                 <button
                   onClick={onToggleNav}
                   aria-label="Close menu"
@@ -63,7 +68,7 @@ const MobileNav = () => {
                 </button>
               </div>
 
-              <nav className="flex flex-col px-5 pt-2">
+              <nav className="flex flex-1 flex-col px-5 pt-2">
                 {headerNavLinks.map((link) => (
                   <NavLink
                     key={link.title}
@@ -78,6 +83,23 @@ const MobileNav = () => {
                     </span>
                   </NavLink>
                 ))}
+
+                <div className="mt-8 flex flex-col gap-3">
+                  <Link
+                    href="/book"
+                    onClick={onToggleNav}
+                    className="focus-ring inline-flex min-h-[48px] items-center justify-center rounded-full bg-forest px-6 text-[17px] font-medium text-cream"
+                  >
+                    Book a 20-minute intro call
+                  </Link>
+                  <Link
+                    href="/free/teardown"
+                    onClick={onToggleNav}
+                    className="focus-ring inline-flex min-h-[48px] items-center justify-center rounded-full border border-line-strong bg-mist-hi px-6 text-[16px] font-semibold text-green"
+                  >
+                    Claim a free 10-min teardown
+                  </Link>
+                </div>
               </nav>
             </Dialog.Panel>
           </Transition.Child>

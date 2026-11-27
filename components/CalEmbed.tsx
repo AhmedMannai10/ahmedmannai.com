@@ -72,7 +72,7 @@ export default function CalEmbed({ calLink }: { calLink: string }) {
   return (
     <div
       id="cal-inline-embed"
-      style={{ width: '100%', height: '800px', overflow: 'scroll' }}
+      className="relative z-0 min-h-[560px] w-full overflow-auto"
       aria-label="Book a call with Ahmed Mannai"
     />
   )

@@ -117,7 +117,7 @@ export default function TeardownBanner({
               id={noteId}
               name="details"
               type="text"
-              placeholder="Optional: link or 1-line note (AWS bill, repo, Flutter app...)"
+              placeholder="Optional: link or short note (AWS, repo, app)"
               className="h-11 w-full rounded-full border border-cream/[0.14] bg-cream/[0.04] px-5 text-[15px] text-cream placeholder-cream-faint focus:border-cream/50 focus:outline-none focus:ring-0"
             />
           </label>
