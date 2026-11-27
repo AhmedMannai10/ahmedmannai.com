@@ -1,11 +1,9 @@
 'use client'
 
-import { useMemo, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useMemo, useRef, useState } from 'react'
 import posthog from '../../lib/posthog-browser'
 import Link from '@/components/Link'
 import { BTN_PRIMARY, BTN_QUIET, CARD } from '@/components/ui'
-import { SCORECARD_STORAGE_KEY } from '@/components/free/TeardownForm'
 
 type Answer = 'pass' | 'fix' | 'unsure'
 type Group = 'cost' | 'security' | 'reliability'
@@ -171,9 +169,13 @@ const CHECKS: CheckItem[] = [
 const MAX_SCORE = CHECKS.reduce((sum, c) => sum + c.weight, 0)
 
 export default function CloudScorecard() {
-  const router = useRouter()
+  const emailRef = useRef<HTMLInputElement>(null)
   const [answers, setAnswers] = useState<Record<string, Answer>>({})
   const [copied, setCopied] = useState(false)
+  const [teardownStatus, setTeardownStatus] = useState<'idle' | 'sending' | 'done' | 'error'>(
+    'idle'
+  )
+  const [teardownError, setTeardownError] = useState('')
 
   const answeredCount = Object.keys(answers).length
   const totalCount = CHECKS.length
@@ -284,17 +286,41 @@ export default function CloudScorecard() {
     }
   }
 
-  const openTeardownWithReport = () => {
-    try {
-      sessionStorage.setItem(SCORECARD_STORAGE_KEY, buildMarkdown())
-    } catch {
-      // Ignore storage restrictions
-    }
+  const requestScorecardTeardown = async (e: React.FormEvent) => {
+    e.preventDefault()
+    const email = emailRef.current?.value.trim()
+    if (!email || teardownStatus === 'sending') return
+
+    setTeardownStatus('sending')
+    setTeardownError('')
     posthog.capture('cloud_scorecard_teardown_clicked', {
       score,
       flagged_count: flagged.length,
     })
-    router.push('/free/teardown?track=cloud&from=scorecard')
+
+    try {
+      const res = await fetch('/api/teardown', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email,
+          track: 'cloud',
+          source: 'cloud_scorecard',
+          details: buildMarkdown(),
+        }),
+      })
+      const data = await res.json()
+      if (!res.ok || data.error) {
+        setTeardownStatus('error')
+        setTeardownError(data.error || 'That address looks wrong. Try again.')
+        return
+      }
+      if (emailRef.current) emailRef.current.value = ''
+      setTeardownStatus('done')
+    } catch {
+      setTeardownStatus('error')
+      setTeardownError('Something broke on my end. Try again in a minute.')
+    }
   }
 
   return (
@@ -481,17 +507,57 @@ export default function CloudScorecard() {
             </div>
           )}
 
-          <div className="mt-7 flex flex-wrap items-center gap-4 border-t border-line pt-6">
-            <button type="button" onClick={copyMarkdown} className={BTN_PRIMARY}>
-              {copied ? 'Copied to clipboard' : 'Copy Markdown fix list'}
-            </button>
-            <button
-              type="button"
-              onClick={openTeardownWithReport}
-              className="focus-ring inline-flex min-h-[44px] items-center font-medium text-green underline decoration-green/30 underline-offset-[5px] hover:text-green-hover"
-            >
-              Send me your list for a free 10-min teardown
-            </button>
+          <div className="mt-7 space-y-5 border-t border-line pt-6">
+            <div>
+              <p className="text-[15px] font-semibold text-ink">
+                Want a free 10-minute Loom walking through these exact fixes?
+              </p>
+              <p className="mt-1 text-[15px] text-soft">
+                Enter your email. Your flagged list above gets attached automatically.
+              </p>
+              {teardownStatus === 'done' ? (
+                <p className="mt-3 text-[16px] font-semibold text-green">
+                  Got your scorecard. I will email you within 24 hours.
+                </p>
+              ) : (
+                <form
+                  onSubmit={requestScorecardTeardown}
+                  className="mt-3 flex max-w-[460px] flex-col gap-2.5 sm:flex-row"
+                >
+                  <label htmlFor="scorecard-teardown-email" className="min-w-0 flex-1">
+                    <span className="sr-only">Email address</span>
+                    <input
+                      ref={emailRef}
+                      id="scorecard-teardown-email"
+                      name="email"
+                      type="email"
+                      required
+                      autoComplete="email"
+                      placeholder="you@company.com"
+                      className="h-12 w-full rounded-full border border-line-strong bg-mist px-5 text-[16px] text-ink placeholder-faint focus:border-green focus:outline-none focus:ring-0"
+                    />
+                  </label>
+                  <button
+                    type="submit"
+                    disabled={teardownStatus === 'sending'}
+                    className={`${BTN_PRIMARY} shrink-0 disabled:cursor-default disabled:opacity-75`}
+                  >
+                    {teardownStatus === 'sending' ? 'Sending...' : 'Send me a Loom'}
+                  </button>
+                </form>
+              )}
+              {teardownStatus === 'error' && (
+                <p role="alert" className="mt-2 text-[15px] text-[#9B2C2C]">
+                  {teardownError}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <button type="button" onClick={copyMarkdown} className={BTN_QUIET}>
+                {copied ? 'Copied to clipboard' : 'Copy Markdown fix list'}
+              </button>
+            </div>
           </div>
         </section>
       )}

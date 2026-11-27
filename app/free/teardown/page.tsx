@@ -1,12 +1,11 @@
-import { Suspense } from 'react'
 import { genPageMetadata } from 'app/seo'
-import { CARD, CloseBand, Crumb, PageHead, READ, WRAP } from '@/components/ui'
+import { CloseBand, Crumb, PageHead, READ, WRAP } from '@/components/ui'
 import TeardownForm from '@/components/free/TeardownForm'
 
 export const metadata = genPageMetadata({
   title: 'Request a free 10-minute teardown',
   description:
-    'Send your sanitized AWS/GCP summary, Terraform setup, or Flutter app before App Store review. Five free 10-minute Loom teardowns a month, no pitch.',
+    'Enter your email to claim one of five free 10-minute Loom teardowns a month for your AWS/GCP setup or Flutter app. No pitch.',
 })
 
 const WHAT_YOU_GET = [
@@ -32,17 +31,11 @@ export default function FreeTeardownPage() {
           <Crumb parent="Free" href="/free" here="Free teardown" />
           <PageHead
             title="Free 10-minute teardown."
-            sub="Five spots a month. Send me your sanitized cloud setup or Flutter app before review, and I will record a short Loom with the top three fixes."
+            sub="Five spots a month. Drop your email and I will reach out within 24 hours to grab your cloud setup or Flutter app and record a short Loom with the top three fixes."
           />
 
           <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-[minmax(0,1fr)_280px]">
-            <Suspense
-              fallback={
-                <div className={`${CARD} p-8 text-soft`}>Loading teardown request form...</div>
-              }
-            >
-              <TeardownForm />
-            </Suspense>
+            <TeardownForm />
 
             <aside>
               <h2 className="text-[15px] font-semibold text-soft">What you get back</h2>
@@ -56,10 +49,6 @@ export default function FreeTeardownPage() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-5 text-[15px] text-soft">
-                Never paste live credentials, private keys, or customer data. Architecture notes,
-                sanitized cost breakdowns, or TestFlight links are plenty.
-              </p>
             </aside>
           </div>
         </div>

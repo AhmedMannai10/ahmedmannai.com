@@ -15,17 +15,15 @@ export async function POST(req: NextRequest) {
 
     const email = typeof body?.email === 'string' ? body.email.trim() : ''
     const track = typeof body?.track === 'string' && TRACKS.has(body.track) ? body.track : 'cloud'
+    const source =
+      typeof body?.source === 'string' && body.source.trim()
+        ? body.source.trim().slice(0, 64)
+        : 'free_teardown'
     const url = typeof body?.url === 'string' ? body.url.trim().slice(0, 240) : ''
     const details = typeof body?.details === 'string' ? body.details.trim().slice(0, 2000) : ''
 
     if (!EMAIL_RE.test(email)) {
       return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 })
-    }
-    if (details.length < 10) {
-      return NextResponse.json(
-        { error: 'Add a sentence or two about what you want me to look at.' },
-        { status: 400 }
-      )
     }
 
     const posthog = PostHogClient()
@@ -36,9 +34,10 @@ export async function POST(req: NextRequest) {
       properties: {
         email,
         track,
+        source,
         url: url || undefined,
         details_length: details.length,
-        details_preview: details.slice(0, 800),
+        details_preview: details ? details.slice(0, 800) : undefined,
       },
     })
 
@@ -51,7 +50,7 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    // Ensure contact exists in Loops and tag source as free_teardown.
+    // Ensure contact exists in Loops and store source + optional note on the contact.
     await fetch('https://app.loops.so/api/v1/contacts/update', {
       method: 'PUT',
       headers: {
@@ -62,8 +61,29 @@ export async function POST(req: NextRequest) {
         email,
         subscribed: true,
         source: 'free_teardown',
+        ...(details ? { teardownNote: details.slice(0, 500) } : {}),
       }),
     })
+
+    // Optional instant notification webhook (e.g. Discord / Slack / n8n URL in Vercel env)
+    const webhookUrl = process.env.TEARDOWN_WEBHOOK_URL
+    if (webhookUrl) {
+      const text = [
+        `New free teardown request (${track}, from ${source})`,
+        `Email: ${email}`,
+        url ? `Link: ${url}` : null,
+        details ? `Note: ${details.slice(0, 1200)}` : null,
+      ]
+        .filter(Boolean)
+        .join('\n')
+      await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ content: text, text, email, track, source, url, details }),
+      }).catch(() => {
+        // Best-effort notification; Loops + PostHog still capture the request.
+      })
+    }
 
     // Fire a Loops event carrying the teardown request fields so a Loop can
     // notify you and send an automatic acknowledgement.
@@ -78,8 +98,9 @@ export async function POST(req: NextRequest) {
         eventName: 'teardown_requested',
         eventProperties: {
           track,
+          source,
           url: url || 'none',
-          details: details.slice(0, 500),
+          details: details ? details.slice(0, 500) : 'email-only request',
         },
       }),
     })
