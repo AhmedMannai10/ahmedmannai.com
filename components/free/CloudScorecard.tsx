@@ -1,10 +1,11 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import posthog from '../../lib/posthog-browser'
 import Link from '@/components/Link'
 import { BTN_PRIMARY, BTN_QUIET, CARD } from '@/components/ui'
-import { TEARDOWN_MAILTO } from '@/data/freeData'
+import { SCORECARD_STORAGE_KEY } from '@/components/free/TeardownForm'
 
 type Answer = 'pass' | 'fix' | 'unsure'
 type Group = 'cost' | 'security' | 'reliability'
@@ -170,6 +171,7 @@ const CHECKS: CheckItem[] = [
 const MAX_SCORE = CHECKS.reduce((sum, c) => sum + c.weight, 0)
 
 export default function CloudScorecard() {
+  const router = useRouter()
   const [answers, setAnswers] = useState<Record<string, Answer>>({})
   const [copied, setCopied] = useState(false)
 
@@ -243,7 +245,7 @@ export default function CloudScorecard() {
     }
   }, [answeredCount, flagged, score, totalCount])
 
-  const copyMarkdown = async () => {
+  const buildMarkdown = () => {
     const lines = [
       `# Cloud Readiness Scorecard (${score}/100)`,
       `Answered: ${answeredCount}/${totalCount} checks`,
@@ -264,9 +266,12 @@ export default function CloudScorecard() {
       lines.push('')
     }
     lines.push('Source: https://ahmedmannai.com/free/cloud-scorecard')
+    return lines.join('\n')
+  }
 
+  const copyMarkdown = async () => {
     try {
-      await navigator.clipboard.writeText(lines.join('\n'))
+      await navigator.clipboard.writeText(buildMarkdown())
       setCopied(true)
       posthog.capture('cloud_scorecard_copied', {
         score,
@@ -277,6 +282,19 @@ export default function CloudScorecard() {
     } catch {
       // Ignore clipboard failures
     }
+  }
+
+  const openTeardownWithReport = () => {
+    try {
+      sessionStorage.setItem(SCORECARD_STORAGE_KEY, buildMarkdown())
+    } catch {
+      // Ignore storage restrictions
+    }
+    posthog.capture('cloud_scorecard_teardown_clicked', {
+      score,
+      flagged_count: flagged.length,
+    })
+    router.push('/free/teardown?track=cloud&from=scorecard')
   }
 
   return (
@@ -467,18 +485,13 @@ export default function CloudScorecard() {
             <button type="button" onClick={copyMarkdown} className={BTN_PRIMARY}>
               {copied ? 'Copied to clipboard' : 'Copy Markdown fix list'}
             </button>
-            <a
-              href={TEARDOWN_MAILTO}
-              onClick={() =>
-                posthog.capture('cloud_scorecard_teardown_clicked', {
-                  score,
-                  flagged_count: flagged.length,
-                })
-              }
+            <button
+              type="button"
+              onClick={openTeardownWithReport}
               className="focus-ring inline-flex min-h-[44px] items-center font-medium text-green underline decoration-green/30 underline-offset-[5px] hover:text-green-hover"
             >
               Send me your list for a free 10-min teardown
-            </a>
+            </button>
           </div>
         </section>
       )}

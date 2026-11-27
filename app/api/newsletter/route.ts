@@ -13,7 +13,10 @@ async function handler(req: NextRequest) {
 
     try {
       const body = await req.json()
-      const email = body?.email
+      const email = typeof body?.email === 'string' ? body.email.trim() : ''
+      const rawSource = typeof body?.source === 'string' ? body.source.trim() : ''
+      const source = rawSource ? rawSource.slice(0, 64) : 'website'
+      const asset = typeof body?.asset === 'string' ? body.asset.trim().slice(0, 128) : undefined
       const posthog = PostHogClient()
       const distinctId = email ? `newsletter:${email}` : 'newsletter:anonymous'
 
@@ -22,6 +25,8 @@ async function handler(req: NextRequest) {
         event: 'newsletter_subscription_requested',
         properties: {
           provider: 'loops',
+          source,
+          asset,
           request_path: req.nextUrl.pathname,
         },
       })
@@ -57,7 +62,7 @@ async function handler(req: NextRequest) {
         return NextResponse.json({ error: 'Loops API key not configured' }, { status: 500 })
       }
 
-      // Create contact in Loops.so
+      // Create contact in Loops.so with the specific source (e.g. free_keyless_cicd)
       const response = await fetch('https://app.loops.so/api/v1/contacts/create', {
         method: 'POST',
         headers: {
@@ -67,21 +72,44 @@ async function handler(req: NextRequest) {
         body: JSON.stringify({
           email: email,
           subscribed: true,
-          source: 'website',
+          source,
         }),
       })
 
       const data = await response.json()
 
+      const fireResourceEvent = async () => {
+        if (!asset) return
+        try {
+          await fetch('https://app.loops.so/api/v1/events/send', {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${apiKey}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              email,
+              eventName: 'resource_downloaded',
+              eventProperties: { source, asset },
+            }),
+          })
+        } catch {
+          // Best-effort event trigger; never block download delivery.
+        }
+      }
+
       if (!response.ok) {
-        // If contact already exists, that's okay - return success
+        // If contact already exists, that's okay - still fire resource event if applicable
         if (data.message?.includes('already exists') || response.status === 409) {
+          await fireResourceEvent()
           posthog.capture({
             distinctId,
             event: 'newsletter_subscription_completed',
             properties: {
               provider: 'loops',
               result: 'already_subscribed',
+              source,
+              asset,
               request_path: req.nextUrl.pathname,
             },
           })
@@ -95,6 +123,8 @@ async function handler(req: NextRequest) {
             provider: 'loops',
             failure_stage: 'provider_response',
             response_status: response.status,
+            source,
+            asset,
             request_path: req.nextUrl.pathname,
           },
         })
@@ -105,12 +135,15 @@ async function handler(req: NextRequest) {
         )
       }
 
+      await fireResourceEvent()
       posthog.capture({
         distinctId,
         event: 'newsletter_subscription_completed',
         properties: {
           provider: 'loops',
           result: 'subscribed',
+          source,
+          asset,
           request_path: req.nextUrl.pathname,
         },
       })

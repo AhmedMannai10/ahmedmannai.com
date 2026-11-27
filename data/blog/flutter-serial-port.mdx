@@ -6,6 +6,8 @@ draft: false
 summary: Learn how to send and receive data through a serial port using Flutter with the flutter_libserialport package.
 ---
 
+> **2026 update:** `flutter_libserialport` works on desktop, not on an unrooted Android phone over USB OTG. If you are connecting Flutter on Android to an Arduino or ESP32 over USB, WiFi or BLE, use the [free Flutter + Hardware Starter Kit](/free/flutter-hardware) — it has the updated Android 12–14 USB serial fork, the WiFi/BLE example repo, the decimal Vendor ID table, and the five-minute ESP32 debug table.
+
 Hello everyone! Don't you just hate when documentation is scarce and tutorial blog posts are almost non-existent for something you're working on? I've been there. I was working on a Flutter app pertinent to serial port communication and faced the same issue. But now that I've figured it out, you don't have to feel the frustration that comes with the lack of guidance.
 
 By the end of this blog post, you'll learn how to send and receive data through a serial port using Flutter. Let's dive in!
@@ -40,7 +42,7 @@ Now we'll need to create a serial port object, let's call it `portOne`. This obj
 SerialPort portOne = SerialPort('serial_port_three');
 ```
 
-![](https://cdn.videotap.com/BHeVRFY8XwelsfAUL1uq-210.39.png)The above code will create an object referenced to 'serial\_port\_three'
+![](https://cdn.videotap.com/BHeVRFY8XwelsfAUL1uq-210.39.png)The above code will create an object referenced to 'serial_port_three'
 
 After creating the object, it's best to use a try-catch block to handle any serial port errors. If an error occurs while reading or writing to/from the port, we simply print it to the console.
 
@@ -82,6 +84,6 @@ SerialPortReader reader = SerialPortReader(portOne);reader.stream.listen((data) 
 
 ![](https://cdn.videotap.com/bdTTxSIE1gOalSQIvLg4-480.89.png)If you've followed along correctly and everything goes without a hitch, you should be able to read data from the serial port successfully!
 
-> "*Don't be discouraged by what you don't know. That can be your greatest strength and ensure that you do things differently from everyone else.*" - Sara Blakely
+> "_Don't be discouraged by what you don't know. That can be your greatest strength and ensure that you do things differently from everyone else._" - Sara Blakely
 
 I hope you've found this tutorial useful. Remember, in technology, the best way to learn something new is by doing. Happy coding, and until next time, take care!

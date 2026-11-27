@@ -53,7 +53,7 @@ export default function NewsletterForm({
 
     try {
       const res = await fetch('/api/newsletter', {
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, source: section }),
         headers: { 'Content-Type': 'application/json' },
         method: 'POST',
       })

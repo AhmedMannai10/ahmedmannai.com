@@ -2,20 +2,23 @@
 
 import Link from '@/components/Link'
 import { BTN_CREAM } from '@/components/ui'
-import { TEARDOWN_MAILTO } from '@/data/freeData'
 import posthog from '../../lib/posthog-browser'
 
 export default function TeardownBanner({
   section,
+  track,
   heading = 'Want me to look at yours for free?',
   body = 'I do five free 10-minute Loom teardowns a month. Send me a sanitized AWS or GCP summary, a Terraform plan, or a Flutter app before App Store review. I will send back a short video with the top three fixes.',
   note = ['5 spots a month.', 'no pitch.'],
 }: {
   section: string
+  track?: 'cloud' | 'mobile' | 'both'
   heading?: string
   body?: string
   note?: string[]
 }) {
+  const href = track ? `/free/teardown?track=${track}` : '/free/teardown'
+
   return (
     <section className="stage relative mt-14 overflow-hidden rounded-tile border border-cream/[0.06] bg-forest px-6 py-9 shadow-[0_30px_60px_-32px_rgba(20,32,27,.55)] md:mt-20 md:px-10 md:py-12">
       {note && (
@@ -36,13 +39,13 @@ export default function TeardownBanner({
       </h2>
       <p className="mt-3 max-w-[54ch] text-cream-soft">{body}</p>
       <div className="mt-6 flex flex-wrap items-center gap-4">
-        <a
-          href={TEARDOWN_MAILTO}
-          onClick={() => posthog.capture('free_teardown_email_clicked', { section })}
+        <Link
+          href={href}
+          onClick={() => posthog.capture('free_teardown_cta_clicked', { section, track })}
           className={BTN_CREAM}
         >
           Request a free teardown
-        </a>
+        </Link>
         <Link
           href="/book"
           onClick={() => posthog.capture('free_teardown_book_clicked', { section })}

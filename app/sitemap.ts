@@ -39,6 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Free tools and kits
   const freeRoutes = [
     'free',
+    'free/teardown',
     'free/cloud-scorecard',
     'free/app-store-checklist',
     'free/keyless-cicd',

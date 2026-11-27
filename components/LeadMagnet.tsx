@@ -54,7 +54,7 @@ export default function LeadMagnet({
 
     try {
       const res = await fetch('/api/newsletter', {
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, source: section, asset: fileUrl }),
         headers: { 'Content-Type': 'application/json' },
         method: 'POST',
       })
