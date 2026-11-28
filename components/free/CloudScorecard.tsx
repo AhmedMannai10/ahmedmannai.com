@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import posthog from '../../lib/posthog-browser'
 import Link from '@/components/Link'
 import { BTN_PRIMARY, BTN_QUIET, CARD } from '@/components/ui'
@@ -170,12 +170,19 @@ const MAX_SCORE = CHECKS.reduce((sum, c) => sum + c.weight, 0)
 
 export default function CloudScorecard() {
   const emailRef = useRef<HTMLInputElement>(null)
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [answers, setAnswers] = useState<Record<string, Answer>>({})
   const [copied, setCopied] = useState(false)
   const [teardownStatus, setTeardownStatus] = useState<'idle' | 'sending' | 'done' | 'error'>(
     'idle'
   )
   const [teardownError, setTeardownError] = useState('')
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+    }
+  }, [])
 
   const answeredCount = Object.keys(answers).length
   const totalCount = CHECKS.length
@@ -280,7 +287,8 @@ export default function CloudScorecard() {
         flagged_count: flagged.length,
         unsure_count: unsure.length,
       })
-      setTimeout(() => setCopied(false), 2000)
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2000)
     } catch {
       // Ignore clipboard failures
     }
@@ -329,11 +337,11 @@ export default function CloudScorecard() {
       <div className={`${CARD} p-6 md:p-8`}>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div>
-            <p className="text-[15px] font-semibold text-soft">
+            <p className="text-[15px] font-semibold tabular-nums text-soft">
               {answeredCount} of {totalCount} checked
             </p>
             <div className="mt-1 flex items-baseline gap-3">
-              <span className="font-display text-[42px] font-semibold leading-none tracking-[-0.03em] text-ink md:text-[52px]">
+              <span className="font-display text-[42px] font-semibold tabular-nums leading-none tracking-[-0.03em] text-ink md:text-[52px]">
                 {score}
                 <span className="text-[22px] text-soft">/100</span>
               </span>
@@ -419,7 +427,7 @@ export default function CloudScorecard() {
                               type="button"
                               aria-pressed={active}
                               onClick={() => setAnswer(item.id, val)}
-                              className={`focus-ring min-h-[44px] rounded-full border px-4 text-[15px] font-medium active:scale-[0.97] motion-safe:transition-transform ${
+                              className={`focus-ring min-h-[44px] rounded-full border px-4 text-[15px] font-medium transition-[transform,background-color,border-color,color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] motion-safe:active:scale-[0.97] ${
                                 active
                                   ? activeClasses
                                   : 'border-line-strong bg-mist-hi text-ink hover:border-ink'
@@ -534,7 +542,7 @@ export default function CloudScorecard() {
                       required
                       autoComplete="email"
                       placeholder="you@company.com"
-                      className="h-12 w-full rounded-full border border-line-strong bg-mist px-5 text-[16px] text-ink placeholder-faint focus:border-green focus:outline-none focus:ring-0"
+                      className="h-12 w-full rounded-full border border-line-strong bg-mist px-5 text-[16px] text-ink placeholder-faint transition-colors duration-150 ease-out focus:border-green focus:outline-none focus:ring-0"
                     />
                   </label>
                   <button

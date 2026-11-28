@@ -1,4 +1,5 @@
 import BrandMark from './BrandMark'
+import { ArrowUpRight } from './Icons'
 import Link from './Link'
 import siteMetadata from '@/data/siteMetadata'
 
@@ -38,16 +39,15 @@ export default function Footer() {
           <div>
             <Link
               href="/"
-              className="focus-ring inline-flex items-center gap-3 rounded-xl font-display text-[19px] font-semibold tracking-[-0.015em] text-ink"
+              className="focus-ring inline-flex min-h-[44px] items-center gap-3 rounded-xl font-display text-[19px] font-semibold tracking-[-0.015em] text-ink transition-transform duration-150 ease-out [-webkit-tap-highlight-color:transparent] motion-safe:active:scale-[0.98]"
             >
-              <BrandMark size={34} />
+              <BrandMark size={34} className="shadow-[0_4px_12px_-4px_rgba(20,32,27,.45)]" />
               <span>{siteMetadata.author}</span>
             </Link>
-            <p className="mt-4 max-w-[34ch] text-[16px] leading-[1.55] text-soft">
-              Product engineer and founder. I build the app and the cloud infrastructure behind it —
-              and film the real numbers every Sunday.
+            <p className="mt-3 max-w-[28ch] text-[15px] leading-[1.5] text-soft">
+              Apps that ship. Cloud that holds. New video every Sunday.
             </p>
-            <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-line-strong bg-mist px-3.5 py-1.5 text-[14px] font-medium text-ink">
+            <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-line-strong bg-mist px-3.5 py-1.5 text-[14px] font-medium text-ink shadow-[inset_0_1px_0_rgba(255,255,255,.7)]">
               <span aria-hidden="true" className="h-2 w-2 rounded-full bg-status-live" />
               Building Tannya · 5 free teardowns/mo
             </p>
@@ -56,12 +56,12 @@ export default function Footer() {
           {/* Explore */}
           <div>
             <h2 className="text-[15px] font-semibold text-ink">Explore</h2>
-            <ul className="mt-3 space-y-1">
+            <ul className="mt-2 space-y-0.5">
               {EXPLORE.map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="focus-ring inline-flex min-h-[38px] items-center text-[15px] text-soft hover:text-green"
+                    className="focus-ring inline-flex min-h-[44px] items-center text-[15px] text-soft transition-colors duration-150 ease-out hover:text-green"
                   >
                     {item.label}
                   </Link>
@@ -73,34 +73,42 @@ export default function Footer() {
           {/* Products & Tools */}
           <div>
             <h2 className="text-[15px] font-semibold text-ink">Products &amp; tools</h2>
-            <ul className="mt-3 space-y-1">
-              {PRODUCTS.map((item) => (
-                <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    className="focus-ring inline-flex min-h-[38px] items-center text-[15px] text-soft hover:text-green"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+            <ul className="mt-2 space-y-0.5">
+              {PRODUCTS.map((item) => {
+                const isExternal = item.href.startsWith('http')
+                return (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      className="focus-ring inline-flex min-h-[44px] items-center gap-1 text-[15px] text-soft transition-colors duration-150 ease-out hover:text-green"
+                    >
+                      <span>{item.label}</span>
+                      {isExternal && <ArrowUpRight size={13} className="text-faint" />}
+                    </Link>
+                  </li>
+                )
+              })}
             </ul>
           </div>
 
           {/* Elsewhere */}
           <div>
             <h2 className="text-[15px] font-semibold text-ink">Elsewhere</h2>
-            <ul className="mt-3 space-y-1">
-              {SOCIALS.map((social) => (
-                <li key={social.label}>
-                  <Link
-                    href={social.href}
-                    className="focus-ring inline-flex min-h-[38px] items-center text-[15px] text-soft hover:text-green"
-                  >
-                    {social.label}
-                  </Link>
-                </li>
-              ))}
+            <ul className="mt-2 space-y-0.5">
+              {SOCIALS.map((social) => {
+                const isExternal = Boolean(social.href?.startsWith('http'))
+                return (
+                  <li key={social.label}>
+                    <Link
+                      href={social.href}
+                      className="focus-ring inline-flex min-h-[44px] items-center gap-1 text-[15px] text-soft transition-colors duration-150 ease-out hover:text-green"
+                    >
+                      <span>{social.label}</span>
+                      {isExternal && <ArrowUpRight size={13} className="text-faint" />}
+                    </Link>
+                  </li>
+                )
+              })}
             </ul>
           </div>
         </div>

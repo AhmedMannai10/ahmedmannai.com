@@ -7,7 +7,11 @@
 
 /* Code title styles */
 .remark-code-title {
-  @apply rounded-t bg-gray-700 px-5 py-3 font-mono text-sm font-bold text-gray-200 dark:bg-gray-800;
+  @apply rounded-t-thumb border border-b-0 border-line bg-mist px-5 py-2.5 font-mono text-[13px] font-medium text-soft;
+}
+
+.remark-code-title + div {
+  @apply mt-0;
 }
 
 .remark-code-title + div > pre {
@@ -244,8 +248,8 @@
 }
 
 .prose pre::-webkit-scrollbar-thumb {
-  background: theme('colors.panel.line');
-  border-radius: 0;
+  background: theme('colors.line.strong');
+  border-radius: 9999px;
 }
 
 .dark .prose pre::-webkit-scrollbar-thumb {

@@ -1,3 +1,4 @@
+import { ArrowRight } from '@/components/Icons'
 import Link from '@/components/Link'
 import { BTN_PRIMARY, TEXT_LINK, WRAP } from '@/components/ui'
 
@@ -10,12 +11,16 @@ export default function NotFound() {
       <p className="mx-auto mt-4 max-w-[40ch] text-[19px] text-soft">
         The link is old or mistyped. Everything I&rsquo;ve built is one click away.
       </p>
-      <div className="mt-8 flex flex-col items-center gap-1 sm:flex-row sm:justify-center sm:gap-6">
+      <div className="mt-8 flex flex-col items-center gap-2.5 sm:flex-row sm:justify-center sm:gap-6">
         <Link href="/" className={BTN_PRIMARY}>
           Go to the homepage
         </Link>
-        <Link href="/apps" className={`${TEXT_LINK} no-underline`}>
-          See the work
+        <Link href="/apps" className={`${TEXT_LINK} group gap-1.5`}>
+          <span>See the work</span>
+          <ArrowRight
+            size={14}
+            className="transition-transform duration-150 ease-out group-hover:translate-x-0.5"
+          />
         </Link>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { ArrowUpRight } from '@/components/Icons'
 import Link from '@/components/Link'
 import LeadMagnet from '@/components/LeadMagnet'
 import { genPageMetadata } from 'app/seo'
@@ -164,7 +165,7 @@ export default function SupabaseRlsPaywallPage() {
             <p className="max-w-[60ch] text-body">
               Keep the RevenueCat SDK in your mobile app so the paywall UI stays fast and offline
               friendly. Mirror every webhook event into a locked{' '}
-              <code className="rounded bg-[#E6EBE5] px-1.5 py-0.5 font-mono text-[14px]">
+              <code className="rounded bg-panel-sub px-1.5 py-0.5 font-mono text-[14px]">
                 public.entitlements
               </code>{' '}
               table so Postgres Row Level Security enforces paid access on every query.
@@ -193,7 +194,7 @@ export default function SupabaseRlsPaywallPage() {
           />
 
           <section className={`${CARD} mt-12 p-6 md:p-8`}>
-            <p className="text-[14px] font-semibold text-green">Extracted straight from TanBase</p>
+            <p className="text-[15px] font-medium text-green">Extracted straight from TanBase</p>
             <h2 className="mt-1.5 font-display text-[24px] font-semibold leading-[1.2] tracking-[-0.02em] text-ink md:text-[28px]">
               Need the full Flutter + Supabase plumbing?
             </h2>
@@ -203,9 +204,13 @@ export default function SupabaseRlsPaywallPage() {
             </p>
             <Link
               href="https://www.tanfust.com/store/boilerplates/tanbase"
-              className={`${BTN_QUIET} mt-5`}
+              className={`${BTN_QUIET} group mt-5 gap-1.5`}
             >
-              See TanBase on tanfust.com
+              <span>See TanBase on tanfust.com</span>
+              <ArrowUpRight
+                size={14}
+                className="transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
             </Link>
           </section>
         </div>

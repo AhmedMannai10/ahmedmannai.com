@@ -80,7 +80,7 @@ export default function LeadMagnet({
   const delivered = status === 'done'
 
   return (
-    <div className="not-prose my-10 rounded-card border border-ink/[0.08] bg-mist-hi p-6 shadow-[0_1px_2px_rgba(18,32,26,.04),0_14px_30px_-22px_rgba(18,32,26,.18)] md:p-7">
+    <div className="not-prose my-10 rounded-card border border-ink/[0.08] bg-mist-hi p-6 shadow-[inset_0_1px_0_rgba(255,255,255,.75),0_1px_2px_rgba(18,32,26,.04),0_14px_30px_-22px_rgba(18,32,26,.18)] md:p-7">
       <p className="flex flex-wrap items-baseline justify-between gap-x-4 text-[15px] text-soft">
         <span>{label}</span>
         <span>{fileMeta}</span>
@@ -117,13 +117,13 @@ export default function LeadMagnet({
               autoComplete="email"
               required
               placeholder="you@example.com"
-              className="h-12 w-full rounded-full border border-line-strong bg-mist px-5 text-base text-ink placeholder-faint focus:border-green focus:outline-none focus:ring-0"
+              className="h-12 w-full rounded-full border border-line-strong bg-mist px-5 text-base text-ink placeholder-faint transition-colors duration-150 ease-out focus:border-green focus:outline-none focus:ring-0"
             />
           </label>
           <button
             type="submit"
             disabled={status === 'sending'}
-            className="focus-ring h-12 shrink-0 rounded-full bg-forest px-6 text-[16px] font-medium text-cream hover:bg-forest-hi disabled:cursor-default"
+            className="focus-ring h-12 shrink-0 rounded-full bg-forest px-6 text-[16px] font-medium text-cream shadow-[inset_0_1px_0_rgba(255,255,255,.1),0_1px_2px_rgba(20,32,27,.4)] transition-[transform,background-color,color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] hover:bg-forest-hi disabled:cursor-default disabled:opacity-75 motion-safe:active:scale-[0.97]"
           >
             {status === 'sending' ? 'Sending' : buttonLabel}
           </button>
@@ -133,7 +133,7 @@ export default function LeadMagnet({
           href={fileUrl}
           download
           onClick={() => posthog.capture('lead_magnet_downloaded', { section, asset: fileUrl })}
-          className="focus-ring mt-5 inline-flex h-12 items-center justify-center rounded-full bg-forest px-6 text-[16px] font-medium text-cream hover:bg-forest-hi hover:text-cream"
+          className="focus-ring mt-5 inline-flex h-12 items-center justify-center rounded-full bg-forest px-6 text-[16px] font-medium text-cream shadow-[inset_0_1px_0_rgba(255,255,255,.1),0_1px_2px_rgba(20,32,27,.4)] transition-[transform,background-color,color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] hover:bg-forest-hi hover:text-cream motion-safe:active:scale-[0.97]"
         >
           {downloadLabel}
         </a>

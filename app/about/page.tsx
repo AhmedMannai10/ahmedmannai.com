@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { CSSProperties } from 'react'
+import { ArrowRight, ArrowUpRight } from '@/components/Icons'
 import Link from '@/components/Link'
 import { genPageMetadata } from 'app/seo'
 import siteMetadata from '@/data/siteMetadata'
@@ -28,7 +29,7 @@ export default function About() {
         {/* ─── Opening ──────────────────────────────────────────── */}
         <section className="grid grid-cols-1 items-start gap-9 pb-4 pt-10 md:grid-cols-[minmax(0,1fr)_340px] md:gap-16 md:pt-[72px]">
           <div>
-            <h1 className="max-w-[14ch] font-display text-[40px] font-semibold leading-[1.04] tracking-[-0.03em] text-ink md:text-[64px]">
+            <h1 className="max-w-[14ch] font-display text-[40px] font-semibold leading-[1.04] tracking-[-0.03em] text-ink [font-optical-sizing:auto] md:text-[64px]">
               I build the app and the cloud it lives on.
             </h1>
             <p className={`${P} md:mt-7`}>
@@ -47,18 +48,22 @@ export default function About() {
               publish a video about the week with the real numbers, including the ones that hurt.
             </p>
             <p className={P}>Away from the keyboard I&rsquo;m usually on a football pitch.</p>
-            <div className="mt-8 flex flex-col items-stretch gap-1 sm:flex-row sm:items-center sm:gap-6">
+            <div className="mt-8 flex flex-col items-stretch gap-2.5 sm:flex-row sm:items-center sm:gap-6">
               <Link href="/book" className={BTN_PRIMARY}>
                 Book a 20-minute intro call
               </Link>
-              <Link href="/apps" className={`${TEXT_LINK} justify-center no-underline`}>
-                See everything I built
+              <Link href="/apps" className={`${TEXT_LINK} group justify-center gap-1.5`}>
+                <span>See everything I built</span>
+                <ArrowRight
+                  size={14}
+                  className="transition-transform duration-150 ease-out group-hover:translate-x-0.5"
+                />
               </Link>
             </div>
           </div>
 
           <div
-            className="halo relative order-first mx-auto aspect-square w-[220px] rounded-[58px] shadow-[0_0_0_1px_rgba(20,32,27,.14),0_0_0_8px_#F7F8F5,0_0_0_9px_rgba(20,32,27,.08),0_34px_64px_-22px_rgba(20,32,27,.45)] md:order-none md:mt-3 md:w-full md:rounded-[84px]"
+            className="halo relative order-first mx-auto aspect-square w-[220px] rounded-[58px] shadow-[0_0_0_1px_rgba(20,32,27,.14),0_0_0_8px_#F7F8F5,0_0_0_9px_rgba(20,32,27,.08),0_34px_64px_-22px_rgba(20,32,27,.45)] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-ink/[0.07] md:order-none md:mt-3 md:w-full md:rounded-[84px]"
             style={{ '--halo': `url(${portraitGlow})` } as CSSProperties}
           >
             <Image
@@ -90,12 +95,12 @@ export default function About() {
                     <i
                       aria-hidden="true"
                       className={`absolute left-0 top-[5px] h-3.5 w-3.5 rounded-full border-2 ${
-                        r.now ? 'border-green bg-green' : 'border-[#B9C6BF] bg-mist'
+                        r.now ? 'border-green bg-green' : 'border-line-strong bg-mist'
                       }`}
                     />
                   </div>
                   <div className={last ? '' : 'pb-10'}>
-                    <p className="text-[15px] text-soft">{r.when}</p>
+                    <p className="text-[15px] tabular-nums text-soft">{r.when}</p>
                     <h3 className="mt-0.5 font-display text-2xl font-semibold tracking-[-0.01em] text-ink">
                       {r.title}
                     </h3>
@@ -147,10 +152,14 @@ export default function About() {
               <Link
                 key={label}
                 href={href}
-                className="focus-ring group flex items-baseline justify-between gap-6 border-b border-line py-5"
+                className="focus-ring group -mx-3 flex items-baseline justify-between gap-6 rounded-xl border-b border-line px-3 py-5 transition-colors duration-150 ease-out hover:bg-ink/[0.03]"
               >
-                <span className="font-display text-[21px] font-semibold tracking-[-0.01em] text-ink group-hover:text-green">
-                  {label}
+                <span className="inline-flex items-center gap-1.5 font-display text-[21px] font-semibold tracking-[-0.01em] text-ink transition-colors duration-150 ease-out group-hover:text-green">
+                  <span>{label}</span>
+                  <ArrowUpRight
+                    size={15}
+                    className="text-faint transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-green"
+                  />
                 </span>
                 <span className="text-right text-[15px] text-soft">{what}</span>
               </Link>

@@ -34,9 +34,10 @@ const ScrollTopAndComment = () => {
     >
       {siteMetadata.comments?.provider && (
         <button
+          type="button"
           aria-label="Scroll To Comment"
           onClick={handleScrollToComment}
-          className="focus-ring rounded-full border border-line-strong bg-mist-hi p-3 text-soft shadow-[0_10px_24px_-14px_rgba(18,32,26,.4)] hover:border-ink hover:text-ink"
+          className="focus-ring rounded-full border border-line-strong bg-mist-hi p-3 text-soft shadow-[inset_0_1px_0_rgba(255,255,255,.75),0_10px_24px_-14px_rgba(18,32,26,.4)] transition-[transform,border-color,color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] hover:border-ink hover:text-ink motion-safe:active:scale-[0.94]"
         >
           <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
             <path
@@ -48,9 +49,10 @@ const ScrollTopAndComment = () => {
         </button>
       )}
       <button
+        type="button"
         aria-label="Scroll To Top"
         onClick={handleScrollTop}
-        className="focus-ring rounded-full border border-line-strong bg-mist-hi p-3 text-soft shadow-[0_10px_24px_-14px_rgba(18,32,26,.4)] hover:border-ink hover:text-ink"
+        className="focus-ring rounded-full border border-line-strong bg-mist-hi p-3 text-soft shadow-[inset_0_1px_0_rgba(255,255,255,.75),0_10px_24px_-14px_rgba(18,32,26,.4)] transition-[transform,border-color,color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] hover:border-ink hover:text-ink motion-safe:active:scale-[0.94]"
       >
         <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
           <path

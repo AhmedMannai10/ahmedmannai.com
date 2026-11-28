@@ -1,3 +1,4 @@
+import { ArrowUpRight } from '@/components/Icons'
 import Link from '@/components/Link'
 import LeadMagnet from '@/components/LeadMagnet'
 import { genPageMetadata } from 'app/seo'
@@ -154,9 +155,7 @@ export default function AppStoreChecklistPage() {
           />
 
           <section className={`${CARD} mt-12 p-6 md:p-8`}>
-            <p className="text-[14px] font-semibold text-green">
-              Want the boring 80% already wired?
-            </p>
+            <p className="text-[15px] font-medium text-green">Want the boring 80% already wired?</p>
             <h2 className="mt-1.5 font-display text-[24px] font-semibold leading-[1.2] tracking-[-0.02em] text-ink md:text-[28px]">
               All of this ships inside TanBase.
             </h2>
@@ -167,9 +166,13 @@ export default function AppStoreChecklistPage() {
             </p>
             <Link
               href="https://www.tanfust.com/store/boilerplates/tanbase"
-              className={`${BTN_QUIET} mt-5`}
+              className={`${BTN_QUIET} group mt-5 gap-1.5`}
             >
-              See TanBase on tanfust.com
+              <span>See TanBase on tanfust.com</span>
+              <ArrowUpRight
+                size={14}
+                className="transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
             </Link>
           </section>
         </div>

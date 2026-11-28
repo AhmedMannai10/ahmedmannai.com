@@ -163,7 +163,7 @@ export default function KeylessCicdPage() {
               <li className="relative pl-5 before:absolute before:left-0 before:top-[0.65em] before:h-[6px] before:w-[6px] before:rounded-full before:bg-green before:content-['']">
                 <strong className="font-semibold text-ink">Gate enforced by the cloud:</strong> on
                 AWS, the prod role trusts only tokens from{' '}
-                <code className="rounded bg-[#E6EBE5] px-1.5 py-0.5 font-mono text-[14px]">
+                <code className="rounded bg-panel-sub px-1.5 py-0.5 font-mono text-[14px]">
                   environment:prod
                 </code>
                 . Even if someone edits the workflow YAML on a branch, AWS refuses the token without
@@ -172,7 +172,7 @@ export default function KeylessCicdPage() {
               <li className="relative pl-5 before:absolute before:left-0 before:top-[0.65em] before:h-[6px] before:w-[6px] before:rounded-full before:bg-green before:content-['']">
                 <strong className="font-semibold text-ink">Split plan from apply:</strong> on GCP,
                 pull requests can only impersonate the read-only plan account. Only{' '}
-                <code className="rounded bg-[#E6EBE5] px-1.5 py-0.5 font-mono text-[14px]">
+                <code className="rounded bg-panel-sub px-1.5 py-0.5 font-mono text-[14px]">
                   refs/heads/main
                 </code>{' '}
                 can touch apply.

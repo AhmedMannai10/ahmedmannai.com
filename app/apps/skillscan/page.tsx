@@ -123,23 +123,36 @@ export default function SkillScanCase() {
         <section className="grid grid-cols-1 items-center gap-9 pb-10 pt-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] md:gap-14 md:pb-14 md:pt-10">
           <div>
             <StatusPill status="live" label="Live on the App Store" />
-            <h1 className="mt-4 font-display text-[48px] font-semibold leading-[1] tracking-[-0.035em] text-ink md:text-[76px]">
+            <h1 className="mt-4 font-display text-[48px] font-semibold leading-[1] tracking-[-0.035em] text-ink [font-optical-sizing:auto] md:text-[76px]">
               SkillScan
             </h1>
             <p className="mt-4 max-w-[26ch] text-[21px] leading-[1.35] text-soft md:text-[25px]">
               AI that judges a planche hold by the gymnastics rulebook, down to the second.
             </p>
-            <div className="mt-7 flex flex-col items-stretch gap-1 sm:flex-row sm:items-center sm:gap-6">
+            <div className="mt-7 flex flex-col items-stretch gap-2.5 sm:flex-row sm:items-center sm:gap-6">
               <Link href={APP_STORE} className={BTN_PRIMARY}>
                 Get it on the App Store
               </Link>
-              <a href="#video" className={`${TEXT_LINK} justify-center no-underline`}>
+              <a
+                href="#video"
+                className={`${TEXT_LINK} justify-center gap-2 transition-[transform,color,text-decoration-color] duration-150 ease-out motion-safe:active:scale-[0.98]`}
+              >
+                <svg
+                  width="10"
+                  height="10"
+                  viewBox="0 0 12 12"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  className="shrink-0"
+                >
+                  <path d="M2.5 1.5v9l8-4.5-8-4.5z" />
+                </svg>
                 Watch the story
               </a>
             </div>
           </div>
 
-          <div className="stage relative flex h-[340px] items-start justify-center overflow-hidden rounded-tile border border-cream/[0.06] bg-forest px-4 pt-12 shadow-[0_30px_60px_-32px_rgba(20,32,27,.55)] md:h-[520px] md:pt-[72px]">
+          <div className="stage relative flex h-[340px] items-start justify-center overflow-hidden rounded-tile border border-cream/[0.08] bg-forest px-4 pt-12 shadow-[inset_0_1px_0_rgba(255,255,255,.08),0_30px_60px_-32px_rgba(20,32,27,.55)] md:h-[520px] md:pt-[72px]">
             <span
               aria-hidden="true"
               className="pointer-events-none absolute right-5 top-4 z-10 rotate-3 text-right font-hand text-[24px] leading-[1.05] text-note md:right-8 md:top-7 md:text-[27px]"
@@ -178,7 +191,7 @@ export default function SkillScanCase() {
           {facts.map(([k, v]) => (
             <div key={k}>
               <dt className="text-[15px] text-soft">{k}</dt>
-              <dd className="mt-1 font-display text-[19px] font-semibold leading-[1.25] tracking-[-0.01em] text-ink md:text-[21px]">
+              <dd className="mt-1 font-display text-[19px] font-semibold tabular-nums leading-[1.25] tracking-[-0.01em] text-ink md:text-[21px]">
                 {v}
               </dd>
             </div>
@@ -193,7 +206,7 @@ export default function SkillScanCase() {
                 <li key={id}>
                   <a
                     href={`#${id}`}
-                    className="focus-ring -ml-px block border-l border-transparent py-2 pl-4 text-[15px] text-soft hover:border-green hover:text-ink"
+                    className="focus-ring -ml-px block border-l border-transparent py-2.5 pl-4 text-[15px] text-soft transition-colors duration-150 ease-out hover:border-green hover:text-ink"
                   >
                     {label}
                   </a>
@@ -239,7 +252,7 @@ export default function SkillScanCase() {
             </section>
 
             {/* Gallery: six real screens on a forest stage, scrolls sideways */}
-            <div className="stage mt-12 overflow-hidden rounded-tile border border-cream/[0.06] bg-forest shadow-[0_30px_60px_-32px_rgba(20,32,27,.55)] md:mt-16">
+            <div className="stage mt-12 overflow-hidden rounded-tile border border-cream/[0.08] bg-forest shadow-[inset_0_1px_0_rgba(255,255,255,.08),0_30px_60px_-32px_rgba(20,32,27,.55)] md:mt-16">
               <div
                 aria-label="SkillScan screens"
                 className="flex snap-x gap-6 overflow-x-auto px-6 pb-8 pt-7 md:gap-8 md:px-9 md:pb-10 md:pt-9"
@@ -264,7 +277,7 @@ export default function SkillScanCase() {
             <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3 md:mt-12">
               {nums.map(([n, label]) => (
                 <div key={n} className="border-t-2 border-ink pt-3.5">
-                  <b className="block font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.02em] text-ink md:text-[34px]">
+                  <b className="block font-display text-[30px] font-semibold tabular-nums leading-[1.1] tracking-[-0.02em] text-ink md:text-[34px]">
                     {n}
                   </b>
                   <span className="mt-1 block text-[15px] leading-[1.4] text-soft">{label}</span>
@@ -276,7 +289,7 @@ export default function SkillScanCase() {
               <h2 className={H2}>What failed</h2>
               <p className={P}>The code worked. Almost everything around it didn&rsquo;t.</p>
 
-              <div className="stage mt-7 rounded-tile border border-cream/[0.06] bg-forest px-6 py-8 shadow-[0_30px_60px_-32px_rgba(20,32,27,.55)] md:px-10 md:py-11">
+              <div className="stage mt-7 rounded-tile border border-cream/[0.08] bg-forest px-6 py-8 shadow-[inset_0_1px_0_rgba(255,255,255,.08),0_30px_60px_-32px_rgba(20,32,27,.55)] md:px-10 md:py-11">
                 <p className="text-[15px] text-cream-soft">
                   The go or no-go test I set myself, read on Sep 13
                 </p>
@@ -336,7 +349,7 @@ export default function SkillScanCase() {
                         <i
                           aria-hidden="true"
                           className={`absolute left-0 top-[5px] h-3.5 w-3.5 rounded-full border-2 ${
-                            last ? 'border-green bg-green' : 'border-[#B9C6BF] bg-mist'
+                            last ? 'border-green bg-green' : 'border-line-strong bg-mist'
                           }`}
                         />
                       </div>
@@ -376,17 +389,28 @@ export default function SkillScanCase() {
               <h2 className={H2}>Watch the story</h2>
               <Link
                 href={`https://www.youtube.com/watch?v=${VIDEO.id}`}
-                className="focus-ring group mt-7 block rounded-card text-inherit"
+                className="focus-ring group mt-7 block rounded-card text-inherit transition-transform duration-150 ease-out [-webkit-tap-highlight-color:transparent] motion-safe:active:scale-[0.99]"
               >
-                <Image
-                  src={`https://img.youtube.com/vi/${VIDEO.id}/maxresdefault.jpg`}
-                  alt=""
-                  width={1280}
-                  height={720}
-                  sizes="(min-width: 768px) 760px, 100vw"
-                  className="aspect-video w-full rounded-card object-cover shadow-[0_24px_44px_-24px_rgba(18,32,26,.35)]"
-                />
-                <b className="mt-3.5 block font-display text-[21px] font-semibold leading-[1.25] tracking-[-0.01em] text-ink group-hover:text-green">
+                <div className="relative">
+                  <Image
+                    src={`https://img.youtube.com/vi/${VIDEO.id}/maxresdefault.jpg`}
+                    alt=""
+                    width={1280}
+                    height={720}
+                    sizes="(min-width: 768px) 760px, 100vw"
+                    className="aspect-video w-full rounded-card object-cover shadow-[0_24px_44px_-24px_rgba(18,32,26,.35)] ring-1 ring-inset ring-ink/[0.08]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-forest/90 px-4 py-2 text-[14px] font-medium text-cream ring-1 ring-cream/[0.14] backdrop-blur-md transition-[transform,background-color] duration-150 ease-out group-hover:bg-forest motion-safe:group-hover:scale-[1.03]"
+                  >
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+                      <path d="M2.5 1.5v9l8-4.5-8-4.5z" />
+                    </svg>
+                    Watch on YouTube
+                  </span>
+                </div>
+                <b className="mt-3.5 block font-display text-[21px] font-semibold leading-[1.25] tracking-[-0.01em] text-ink transition-colors duration-150 ease-out group-hover:text-green">
                   My App Failed: 3 Months of Building, 0 Paying Users
                 </b>
                 <span className="text-[15px] text-soft">{fmtDay(VIDEO.date)} on YouTube</span>
@@ -399,17 +423,21 @@ export default function SkillScanCase() {
             >
               <Link
                 href="/apps"
-                className="focus-ring rounded-card border border-line-strong bg-mist-hi px-6 py-5 hover:border-ink"
+                className="focus-ring group rounded-card border border-line-strong bg-mist-hi px-6 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,.75),0_1px_2px_rgba(18,32,26,.04)] transition-[transform,border-color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] hover:border-ink motion-safe:active:scale-[0.99]"
               >
                 <small className="block text-[15px] text-soft">Back to</small>
-                <b className="font-display text-[21px] font-semibold text-ink">All work</b>
+                <b className="font-display text-[21px] font-semibold text-ink transition-colors duration-150 ease-out group-hover:text-green">
+                  ← All work
+                </b>
               </Link>
               <Link
                 href="https://tannya.app"
-                className="focus-ring rounded-card border border-line-strong bg-mist-hi px-6 py-5 hover:border-ink sm:text-right"
+                className="focus-ring group rounded-card border border-line-strong bg-mist-hi px-6 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,.75),0_1px_2px_rgba(18,32,26,.04)] transition-[transform,border-color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] hover:border-ink motion-safe:active:scale-[0.99] sm:text-right"
               >
                 <small className="block text-[15px] text-soft">Building now</small>
-                <b className="font-display text-[21px] font-semibold text-ink">Tannya</b>
+                <b className="font-display text-[21px] font-semibold text-ink transition-colors duration-150 ease-out group-hover:text-green">
+                  Tannya ↗
+                </b>
               </Link>
             </nav>
           </article>

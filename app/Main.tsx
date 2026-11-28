@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { CSSProperties, ReactNode } from 'react'
 import posthog from '../lib/posthog-browser'
-import BrandMark from '@/components/BrandMark'
+import { ArrowRight, ArrowUpRight } from '@/components/Icons'
 import Link from '@/components/Link'
 import NewsletterForm from '@/components/NewsletterForm'
 import TeardownBanner from '@/components/free/TeardownBanner'
@@ -17,24 +17,22 @@ import {
   caseStudies,
   alsoBuilt,
   featuredFreeSlugs,
-  roles,
-  skills,
+  trackRecord,
   featuredPostSlugs,
   portrait,
+  portraitGlow,
   type CaseStudy,
 } from '@/data/homeData'
 
 const WRAP = 'mx-auto w-full max-w-wrap px-5 md:px-6'
-const SECTION = 'pt-[72px] md:pt-[112px]'
+const SECTION = 'pt-[72px] md:pt-[104px]'
 
 const BTN_PRIMARY =
-  'focus-ring inline-flex min-h-[48px] items-center justify-center rounded-full bg-forest px-[26px] text-[17px] font-medium text-cream shadow-[inset_0_1px_0_rgba(255,255,255,.1),0_1px_2px_rgba(20,32,27,.4),0_12px_22px_-12px_rgba(20,32,27,.6)] hover:bg-forest-hi hover:text-cream active:scale-[0.97] motion-safe:transition-transform'
-const BTN_SECONDARY =
-  'focus-ring inline-flex min-h-[48px] items-center justify-center rounded-full border border-line-strong bg-mist-hi px-[22px] text-[16px] font-semibold text-green shadow-[0_1px_2px_rgba(18,32,26,.04)] hover:border-green hover:text-green-hover active:scale-[0.97] motion-safe:transition-transform'
+  'focus-ring inline-flex min-h-[48px] items-center justify-center rounded-full bg-forest px-[26px] text-[17px] font-medium text-cream shadow-[inset_0_1px_0_rgba(255,255,255,.1),0_1px_2px_rgba(20,32,27,.4),0_12px_22px_-12px_rgba(20,32,27,.6)] transition-[transform,background-color,color,box-shadow] duration-150 ease-out [-webkit-tap-highlight-color:transparent] hover:bg-forest-hi hover:text-cream motion-safe:active:scale-[0.97]'
 const BTN_QUIET_SM =
-  'focus-ring inline-flex min-h-[44px] items-center rounded-full border border-line-strong bg-mist-hi px-4 text-[15px] font-semibold text-green hover:border-ink hover:text-green-hover active:scale-[0.97] motion-safe:transition-transform'
+  'focus-ring inline-flex min-h-[44px] items-center rounded-full border border-line-strong bg-mist-hi px-4 text-[15px] font-semibold text-green transition-[transform,border-color,color,background-color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] hover:border-ink hover:text-green-hover motion-safe:active:scale-[0.97]'
 const BTN_CREAM =
-  'focus-ring inline-flex min-h-[48px] items-center justify-center rounded-full bg-cream px-[26px] text-[17px] font-medium text-forest hover:bg-white hover:text-forest active:scale-[0.97] motion-safe:transition-transform'
+  'focus-ring-dark inline-flex min-h-[48px] items-center justify-center rounded-full bg-cream px-[26px] text-[17px] font-medium text-forest shadow-[0_12px_28px_-14px_rgba(8,14,11,.7)] transition-[transform,background-color,color,box-shadow] duration-150 ease-out [-webkit-tap-highlight-color:transparent] hover:bg-white hover:text-forest motion-safe:active:scale-[0.97]'
 
 const track = (cta_name: string, destination: string, section: string) => () =>
   posthog.capture('cta_clicked', { cta_name, destination, section })
@@ -51,7 +49,7 @@ const fmtMonth = (d: string) =>
 
 /* ── Hand marks. Caveat stands in for Ahmed's handwriting until it is traced. ── */
 
-function Underline({ children }: { children: ReactNode }) {
+function Underline({ children, tone = 'green' }: { children: ReactNode; tone?: 'green' | 'note' }) {
   return (
     <span className="relative inline-block whitespace-nowrap">
       {children}
@@ -59,7 +57,9 @@ function Underline({ children }: { children: ReactNode }) {
         viewBox="0 0 240 14"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="hand-mark pointer-events-none absolute -bottom-[0.08em] -left-[2%] h-[0.22em] w-[104%] overflow-visible fill-none stroke-green [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:5]"
+        className={`hand-mark pointer-events-none absolute -bottom-[0.07em] -left-[2%] h-[0.2em] w-[104%] overflow-visible fill-none [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:3.5] md:[stroke-width:4.5] ${
+          tone === 'note' ? 'stroke-note' : 'stroke-green'
+        }`}
       >
         <path d="M3 8C42 3 96 3 142 5c34 1 62 0 95-3M18 12c48-4 110-4 176-3" />
       </svg>
@@ -67,15 +67,17 @@ function Underline({ children }: { children: ReactNode }) {
   )
 }
 
-function Ring({ children }: { children: ReactNode }) {
+function Ring({ children, tone = 'green' }: { children: ReactNode; tone?: 'green' | 'note' }) {
   return (
-    <span className="relative ml-[0.18em] inline-block whitespace-nowrap">
+    <span className="relative ml-[0.52em] inline-block whitespace-nowrap px-[3px]">
       {children}
       <svg
         viewBox="0 0 200 60"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="hand-mark pointer-events-none absolute -left-[16px] -top-[8px] h-[calc(100%+16px)] w-[calc(100%+30px)] overflow-visible fill-none stroke-green [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2.5]"
+        className={`hand-mark pointer-events-none absolute -inset-y-[8px] -left-[22px] -right-[14px] h-[calc(100%+16px)] w-[calc(100%+36px)] overflow-visible fill-none [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2.2] md:[stroke-width:2.4] ${
+          tone === 'note' ? 'stroke-note' : 'stroke-green'
+        }`}
       >
         <path d="M16 34C10 14 58 4 108 5c50 1 86 10 83 28-3 17-52 23-99 22C48 54 6 48 13 27c3-9 16-15 30-18" />
       </svg>
@@ -83,32 +85,18 @@ function Ring({ children }: { children: ReactNode }) {
   )
 }
 
-function SectionHead({
-  eyebrow,
-  title,
-  sub,
-  action,
-}: {
-  eyebrow?: string
-  title: string
-  sub: string
-  action?: ReactNode
-}) {
+function SectionHead({ title, sub, action }: { title: string; sub?: string; action?: ReactNode }) {
   return (
-    <div className="mb-8 flex flex-col gap-4 md:mb-11 md:flex-row md:items-end md:justify-between">
+    <div className="mb-7 flex flex-col gap-3 md:mb-10 md:flex-row md:items-end md:justify-between">
       <div>
-        {eyebrow && (
-          <p className="mb-2.5 inline-flex items-center gap-2 text-[15px] font-semibold text-green">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-green" />
-            {eyebrow}
-          </p>
-        )}
-        <h2 className="max-w-[20ch] font-display text-[32px] font-semibold leading-[1.06] tracking-[-0.03em] text-ink md:text-[46px]">
+        <h2 className="font-display text-[32px] font-semibold leading-[1.06] tracking-[-0.03em] text-ink md:text-[44px]">
           {title}
         </h2>
-        <p className="mt-3 max-w-[48ch] text-[18px] leading-[1.45] text-soft md:text-[20px]">
-          {sub}
-        </p>
+        {sub && (
+          <p className="mt-2 max-w-[42ch] text-[18px] leading-[1.4] text-soft md:text-[19px]">
+            {sub}
+          </p>
+        )}
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </div>
@@ -118,23 +106,26 @@ function SectionHead({
 /* ── Case-study & product tiles: flat forest stages with grain ── */
 
 const TILE_SPAN = {
-  big: 'md:col-span-4 md:min-h-[520px]',
-  small: 'md:col-span-2 md:min-h-[520px]',
-  half: 'md:col-span-3 md:min-h-[470px]',
+  big: 'md:col-span-4 md:min-h-[500px]',
+  small: 'md:col-span-2 md:min-h-[500px]',
+  half: 'md:col-span-3 md:min-h-[440px]',
 }
 
 function Tile({ study }: { study: CaseStudy }) {
   const { pic } = study
+  const isExternal = Boolean(study.href?.startsWith('http'))
   return (
     <article
-      className={`stage group relative flex flex-col overflow-hidden rounded-tile border border-cream/[0.07] bg-forest shadow-[0_30px_60px_-32px_rgba(20,32,27,.55)] ${study.href ? 'active:scale-[0.99] motion-safe:transition-transform' : ''} ${TILE_SPAN[study.size]}`}
+      className={`stage group relative flex flex-col overflow-hidden rounded-tile border border-cream/[0.08] bg-forest shadow-[inset_0_1px_0_rgba(255,255,255,.08),0_30px_60px_-32px_rgba(20,32,27,.55)] transition-[transform,border-color] duration-150 ease-out hover:border-cream/[0.16] ${
+        study.href
+          ? '[-webkit-tap-highlight-color:transparent] motion-safe:active:scale-[0.99]'
+          : ''
+      } ${TILE_SPAN[study.size]}`}
     >
       {study.note && (
         <span
           aria-hidden="true"
-          className={`pointer-events-none mx-[22px] mt-4 block -rotate-2 font-hand text-[25px] leading-[1.05] text-note md:absolute md:right-[32px] md:top-[32px] md:m-0 md:rotate-3 md:text-right ${
-            study.size === 'half' ? 'md:max-w-[165px]' : 'md:max-w-[200px]'
-          }`}
+          className="pointer-events-none mx-[22px] mt-4 block -rotate-2 font-hand text-[24px] leading-[1.05] text-note md:absolute md:right-[30px] md:top-[30px] md:m-0 md:rotate-3 md:text-right"
         >
           {study.note.map((line) => (
             <span key={line} className="block">
@@ -144,7 +135,7 @@ function Tile({ study }: { study: CaseStudy }) {
         </span>
       )}
 
-      <div className="px-[22px] pt-6 md:px-9 md:pt-[34px]">
+      <div className="px-[22px] pt-6 md:px-9 md:pt-[32px]">
         <span
           className="glass-pill status-dot inline-flex items-center gap-[7px] whitespace-nowrap rounded-full border border-cream/[0.16] bg-cream/[0.09] py-[5px] pl-2.5 pr-3 text-[13px] font-semibold leading-[1.2] tracking-[0.01em] text-cream"
           style={{ '--dot': STATUS_DOT[study.status] } as CSSProperties}
@@ -154,19 +145,26 @@ function Tile({ study }: { study: CaseStudy }) {
         <h3 className="mt-3 font-display text-[26px] font-semibold tracking-[-0.02em] text-cream md:text-[30px]">
           {study.name}
         </h3>
-        <p
-          className={`mt-2 max-w-[38ch] text-cream-soft ${study.note && study.size === 'half' ? 'md:max-w-[26ch]' : ''}`}
-        >
-          {study.line}
-        </p>
-        <div className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-1">
+        <p className="mt-1.5 max-w-[34ch] text-cream-soft">{study.line}</p>
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
           {study.href && (
             <Link
               href={study.href}
               onClick={track(`work_${study.name.toLowerCase()}`, study.href, 'work')}
-              className="focus-ring inline-flex min-h-[44px] items-center font-medium text-cream underline decoration-cream/40 underline-offset-[5px] after:absolute after:inset-0 after:content-[''] hover:text-cream hover:decoration-cream"
+              className="focus-ring-dark inline-flex min-h-[44px] items-center gap-1.5 font-medium text-cream underline decoration-cream/40 underline-offset-[5px] transition-[color,text-decoration-color] duration-150 ease-out after:absolute after:inset-0 after:content-[''] hover:text-cream hover:decoration-cream"
             >
-              {study.linkLabel ?? 'Read the case study'}
+              <span>{study.linkLabel ?? 'Case study'}</span>
+              {isExternal ? (
+                <ArrowUpRight
+                  size={15}
+                  className="transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              ) : (
+                <ArrowRight
+                  size={15}
+                  className="transition-transform duration-150 ease-out group-hover:translate-x-0.5"
+                />
+              )}
             </Link>
           )}
           {study.secondaryHref && study.secondaryLabel && (
@@ -177,16 +175,17 @@ function Tile({ study }: { study: CaseStudy }) {
                 study.secondaryHref,
                 'work'
               )}
-              className="focus-ring relative z-10 inline-flex min-h-[36px] items-center rounded-full border border-cream/[0.2] bg-cream/[0.08] px-3.5 text-[14px] font-medium text-cream hover:border-cream/50 hover:bg-cream/[0.14] hover:text-cream"
+              className="focus-ring-dark relative z-10 inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-cream/[0.2] bg-cream/[0.08] px-4 text-[15px] font-medium text-cream transition-[transform,border-color,background-color,color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] hover:border-cream/50 hover:bg-cream/[0.14] hover:text-cream motion-safe:active:scale-[0.97]"
             >
-              {study.secondaryLabel} ↗
+              <span>{study.secondaryLabel}</span>
+              <ArrowUpRight size={14} />
             </Link>
           )}
         </div>
       </div>
 
       {pic.kind === 'screens' && (
-        <div className="mt-auto flex h-[240px] justify-center overflow-hidden px-[22px] pt-6 md:h-[300px] md:px-9 md:pt-7">
+        <div className="mt-auto flex h-[240px] justify-center overflow-hidden px-[22px] pt-5 md:h-[290px] md:px-9 md:pt-6">
           {pic.images.map((img, i) => (
             <Image
               key={img.src}
@@ -195,8 +194,10 @@ function Tile({ study }: { study: CaseStudy }) {
               width={img.width}
               height={img.height}
               sizes="200px"
-              className={`screen w-[150px] self-start motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:-translate-y-1 md:w-[200px] ${
-                i === 0 ? 'relative z-[2]' : '-ml-[26px] mt-8 md:-ml-[34px] md:mt-11'
+              className={`screen w-[150px] self-start motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out md:w-[200px] ${
+                i === 0
+                  ? 'relative z-[2] motion-safe:group-hover:-translate-y-1.5'
+                  : '-ml-[26px] mt-8 motion-safe:group-hover:-translate-y-0.5 md:-ml-[34px] md:mt-11'
               }`}
             />
           ))}
@@ -204,8 +205,8 @@ function Tile({ study }: { study: CaseStudy }) {
       )}
 
       {pic.kind === 'kit' && (
-        <div className="mt-auto px-[22px] pb-7 pt-6 md:px-8 md:pb-8">
-          <div className="rounded-[20px] border border-cream/[0.12] bg-forest-deep/65 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,.06)] motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:-translate-y-1">
+        <div className="mt-auto px-[22px] pb-7 pt-5 md:px-8 md:pb-8">
+          <div className="rounded-[20px] border border-cream/[0.12] bg-forest-deep/65 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,.06)] transition-[transform,border-color] duration-200 ease-out group-hover:border-cream/[0.2] motion-safe:group-hover:-translate-y-0.5">
             <div className="flex items-center justify-between gap-3 border-b border-cream/[0.1] pb-4">
               <div className="flex items-center gap-3">
                 <Image
@@ -216,19 +217,16 @@ function Tile({ study }: { study: CaseStudy }) {
                   className="h-11 w-11 rounded-[12px] border border-cream/[0.14] object-cover"
                 />
                 <div>
-                  <p className="font-display text-[17px] font-semibold text-cream">
-                    TanBase Mobile
+                  <p className="font-display text-[17px] font-semibold leading-[1.2] text-cream">
+                    Flutter Kit
                   </p>
-                  <p className="text-[14px] text-cream-soft">Flutter + Supabase</p>
+                  <p className="mt-0.5 text-[13px] font-medium text-cream/75">{pic.stack}</p>
                 </div>
               </div>
-              <span className="rounded-full bg-cream px-3 py-1 font-display text-[15px] font-semibold text-forest">
-                {pic.price}
-              </span>
             </div>
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-4 space-y-2.5">
               {pic.modules.map((item) => (
-                <li key={item} className="flex items-center gap-2.5 text-[15px] text-cream-soft">
+                <li key={item} className="flex items-center gap-2.5 text-[15px] text-cream/85">
                   <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-note" />
                   <span>{item}</span>
                 </li>
@@ -239,24 +237,27 @@ function Tile({ study }: { study: CaseStudy }) {
       )}
 
       {pic.kind === 'icon' && (
-        <div className="mt-auto px-[22px] pb-7 pt-6 md:px-9 md:pb-8">
-          <div className="flex flex-col items-center justify-between gap-5 rounded-[20px] border border-cream/[0.12] bg-forest-deep/65 px-5 py-6 shadow-[inset_0_1px_0_rgba(255,255,255,.06)] motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:-translate-y-1">
-            <Image
-              src={pic.src}
-              alt={pic.alt}
-              width={108}
-              height={108}
-              className="h-[108px] w-[108px] rounded-[26px] shadow-[0_20px_44px_-12px_rgba(8,14,11,.75)]"
-            />
-            <div className="flex flex-wrap justify-center gap-2 text-[13px] font-medium text-cream-soft">
-              <span className="rounded-full border border-cream/[0.12] bg-cream/[0.05] px-3 py-1">
+        <div className="mt-auto px-[22px] pb-7 pt-5 md:px-9 md:pb-8">
+          <div className="flex min-h-[212px] flex-col items-center justify-center gap-5 rounded-[20px] border border-cream/[0.12] bg-forest-deep/65 px-5 py-6 shadow-[inset_0_1px_0_rgba(255,255,255,.06)] transition-[transform,border-color] duration-200 ease-out group-hover:border-cream/[0.2] motion-safe:group-hover:-translate-y-0.5">
+            <div className="relative">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-3 rounded-full bg-[#D93860]/20 blur-xl"
+              />
+              <Image
+                src={pic.src}
+                alt={pic.alt}
+                width={104}
+                height={104}
+                className="relative h-[104px] w-[104px] rounded-[24px] shadow-[0_20px_44px_-12px_rgba(8,14,11,.75)] ring-1 ring-white/15"
+              />
+            </div>
+            <div className="flex flex-wrap justify-center gap-2 text-[13px] font-medium text-cream/80">
+              <span className="rounded-full border border-cream/[0.14] bg-cream/[0.06] px-3 py-1">
                 AI discovery
               </span>
-              <span className="rounded-full border border-cream/[0.12] bg-cream/[0.05] px-3 py-1">
+              <span className="rounded-full border border-cream/[0.14] bg-cream/[0.06] px-3 py-1">
                 Local brands
-              </span>
-              <span className="rounded-full border border-cream/[0.12] bg-cream/[0.05] px-3 py-1">
-                Co-founded
               </span>
             </div>
           </div>
@@ -264,37 +265,27 @@ function Tile({ study }: { study: CaseStudy }) {
       )}
 
       {pic.kind === 'system' && (
-        <div className="mt-auto px-[22px] pb-7 pt-6 md:px-9 md:pb-8">
-          <div className="rounded-[20px] border border-cream/[0.12] bg-forest-deep/65 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,.06)] motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:-translate-y-1">
-            <div className="flex items-center justify-between gap-2 border-b border-cream/[0.1] pb-3.5 text-[14px] text-cream-soft">
-              <span>Production modules</span>
+        <div className="mt-auto px-[22px] pb-7 pt-5 md:px-9 md:pb-8">
+          <div className="min-h-[212px] rounded-[20px] border border-cream/[0.12] bg-forest-deep/65 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,.06)] transition-[transform,border-color] duration-200 ease-out group-hover:border-cream/[0.2] motion-safe:group-hover:-translate-y-0.5">
+            <div className="flex items-center justify-between gap-2 border-b border-cream/[0.1] pb-3 text-[14px] text-cream/75">
+              <span className="inline-flex items-center gap-2">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-status-live" />
+                Live modules
+              </span>
               <span className="font-medium text-cream">{pic.stack}</span>
             </div>
-            <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <div className="mt-3.5 grid grid-cols-2 gap-2.5">
               {pic.modules.map((m) => (
                 <div
                   key={m.label}
-                  className="rounded-[12px] border border-cream/[0.08] bg-cream/[0.04] px-3.5 py-2.5"
+                  className="rounded-[12px] border border-cream/[0.09] bg-cream/[0.045] px-3 py-2.5"
                 >
-                  <p className="font-display text-[16px] font-semibold text-cream">{m.label}</p>
-                  <p className="mt-0.5 text-[14px] text-cream-soft">{m.detail}</p>
+                  <p className="font-display text-[15px] font-semibold text-cream">{m.label}</p>
+                  <p className="mt-0.5 text-[13px] text-cream/75">{m.detail}</p>
                 </div>
               ))}
             </div>
           </div>
-        </div>
-      )}
-
-      {pic.kind === 'wide' && (
-        <div className="mt-auto flex h-[240px] justify-start overflow-hidden pl-[22px] pt-6 md:h-[300px] md:pl-9 md:pt-7">
-          <Image
-            src={pic.src}
-            alt={pic.alt}
-            width={pic.width}
-            height={pic.height}
-            sizes="900px"
-            className="w-[560px] max-w-none self-start rounded-tl-2xl border border-cream/[0.12] motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:-translate-y-1 md:w-[900px]"
-          />
         </div>
       )}
     </article>
@@ -314,170 +305,123 @@ export default function Home({ posts }) {
   return (
     <>
       <div className={WRAP}>
-        {/* ─── Hero: Editorial split with signature Forest Green brand card ─── */}
-        <section className="grid grid-cols-1 items-center gap-10 pb-12 pt-8 md:pb-16 md:pt-14 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:gap-14">
-          {/* Left: Positioning & Dual-Funnel CTAs */}
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-mist-hi px-3.5 py-1.5 text-[14px] font-medium text-ink shadow-[0_1px_2px_rgba(18,32,26,.04)] sm:text-[15px]">
-              <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-status-live" />
-              <span>Product engineer · Building in public</span>
-            </div>
+        {/* ─── Hero (Original Mist halo design, refined craft) ──── */}
+        <section className="relative pb-10 pt-8 text-center md:pb-12 md:pt-12">
+          <span
+            aria-hidden="true"
+            style={{ '--hero-delay': '140ms', '--hero-dur': '360ms' } as CSSProperties}
+            className="hero-fade pointer-events-none absolute left-[calc(50%+204px)] top-[106px] hidden max-w-[205px] -rotate-[4deg] text-left font-hand text-[25px] leading-[1.06] text-green lg:block"
+          >
+            <svg
+              viewBox="0 0 64 40"
+              className="absolute -left-[56px] top-[28px] h-9 w-[52px] overflow-visible fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2]"
+            >
+              <path d="M62 6C40 2 18 10 4 30" />
+              <path d="M4 30l3-11M4 30l11-2" />
+            </svg>
+            I film what I build,
+            <br />
+            every Sunday.
+          </span>
 
-            <h1 className="mt-5 max-w-[13ch] font-display text-[42px] font-semibold leading-[1.03] tracking-[-0.035em] text-ink sm:text-[56px] lg:text-[66px]">
-              I build the app and the <Underline>cloud</Underline> behind it.
-            </h1>
-
-            <p className="mt-5 max-w-[44ch] text-[19px] leading-[1.45] text-body md:text-[21px]">
-              I&rsquo;m Ahmed Mannai. I take Flutter products from empty repo to App Store approval,
-              and harden the Terraform, Supabase, and cloud infrastructure that keep them fast under
-              real load.
-            </p>
-
-            <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <Link
-                href="/book"
-                className={BTN_PRIMARY}
-                onClick={track('hero_book_call', '/book', 'hero')}
-              >
-                Book a 20-min intro call
-              </Link>
-              <a
-                href="#teardown"
-                className={BTN_SECONDARY}
-                onClick={track('hero_free_teardown', '#teardown', 'hero')}
-              >
-                Get a free 10-min teardown
-              </a>
-            </div>
-
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-[15px] text-soft">
-              <a
-                href="#videos"
-                onClick={track('hero_latest_video', '#videos', 'hero')}
-                className="focus-ring inline-flex min-h-[44px] items-center gap-1.5 font-medium text-green underline decoration-green/35 underline-offset-[5px] hover:text-green-hover hover:decoration-green"
-              >
-                Watch Sunday&rsquo;s build video →
-              </a>
-              <span aria-hidden="true" className="hidden text-faint sm:inline">
-                ·
-              </span>
-              <span>Flutter, Supabase, GCP, Azure &amp; AWS</span>
-            </div>
+          <div
+            className="halo mx-auto h-[188px] w-[188px] rounded-[48px] shadow-[0_0_0_1px_rgba(20,32,27,.14),0_0_0_8px_#F7F8F5,0_0_0_9px_rgba(20,32,27,.08),0_34px_64px_-22px_rgba(20,32,27,.45)] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-ink/[0.07] md:h-[264px] md:w-[264px] md:rounded-[66px]"
+            style={{ '--halo': `url(${portraitGlow})` } as CSSProperties}
+          >
+            <Image
+              src={portrait}
+              alt="Portrait of Ahmed Mannai"
+              fill
+              priority
+              sizes="(min-width: 768px) 264px, 188px"
+              className="rounded-[inherit] object-cover"
+            />
           </div>
 
-          {/* Right: Signature Forest Green Brand Stage */}
-          <div className="stage relative overflow-hidden rounded-tile border border-cream/[0.08] bg-forest p-5 shadow-[0_36px_72px_-30px_rgba(20,32,27,.62)] sm:p-6">
-            {/* Top brand bar */}
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <BrandMark size={28} tone="cream" />
-                <span className="truncate font-display text-[16px] font-semibold tracking-[-0.01em] text-cream">
-                  Ahmed Mannai
-                </span>
-              </div>
-              <span
-                className="glass-pill status-dot inline-flex shrink-0 items-center gap-[7px] whitespace-nowrap rounded-full border border-cream/[0.16] bg-cream/[0.08] py-1 pl-2.5 pr-3 text-[13px] font-semibold text-cream"
-                style={{ '--dot': STATUS_DOT.live } as CSSProperties}
-              >
-                Sunday videos
-              </span>
-            </div>
-
-            {/* Framed portrait */}
-            <div className="relative mt-4 aspect-[4/3.5] w-full overflow-hidden rounded-[20px] border border-cream/[0.14] bg-forest-deep">
-              <Image
-                src={portrait}
-                alt="Portrait of Ahmed Mannai"
-                fill
-                priority
-                sizes="(min-width: 1024px) 440px, 100vw"
-                className="object-cover object-center"
-              />
-              <div
+          <p
+            style={
+              { '--hero-y': '8px', '--hero-delay': '55ms', '--hero-dur': '380ms' } as CSSProperties
+            }
+            className="hero-rise mt-6 text-[17px] font-medium text-soft md:mt-8 md:text-[19px]"
+          >
+            Hi, I&rsquo;m Ahmed Mannai.
+          </p>
+          <h1
+            style={
+              { '--hero-y': '10px', '--hero-delay': '0ms', '--hero-dur': '420ms' } as CSSProperties
+            }
+            className="hero-rise mx-auto mt-2 max-w-[13ch] font-display text-[clamp(2.5rem,5.2vw,4.25rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-ink [font-optical-sizing:auto]"
+          >
+            Product engineer and <Underline>founder</Underline>.
+          </h1>
+          <p
+            style={
+              { '--hero-y': '8px', '--hero-delay': '55ms', '--hero-dur': '380ms' } as CSSProperties
+            }
+            className="hero-rise mx-auto mt-3 max-w-[34ch] text-[19px] leading-[1.38] text-body md:mt-4 md:max-w-[46ch] md:text-[22px]"
+          >
+            I build the app and the infrastructure behind it.
+          </p>
+          <div
+            style={
+              { '--hero-y': '6px', '--hero-delay': '95ms', '--hero-dur': '360ms' } as CSSProperties
+            }
+            className="hero-rise mt-6 flex flex-col items-stretch gap-2.5 sm:flex-row sm:items-center sm:justify-center sm:gap-6 md:mt-7"
+          >
+            <Link
+              href="/book"
+              className={BTN_PRIMARY}
+              onClick={track('hero_book_call', '/book', 'hero')}
+            >
+              Book a 20-minute intro call
+            </Link>
+            <a
+              href="#videos"
+              className="focus-ring inline-flex min-h-[44px] items-center justify-center gap-2 font-medium text-green underline decoration-green/35 underline-offset-[5px] transition-[transform,color,text-decoration-color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] hover:text-green-hover hover:decoration-green motion-safe:active:scale-[0.98]"
+              onClick={track('hero_latest_video', '#videos', 'hero')}
+            >
+              <svg
+                width="10"
+                height="10"
+                viewBox="0 0 12 12"
+                fill="currentColor"
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-forest-deep/90 via-forest-deep/35 to-transparent"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-3.5 left-4 -rotate-2 font-hand text-[24px] leading-[1.05] text-note drop-shadow-[0_2px_8px_rgba(0,0,0,.55)] sm:text-[26px]"
+                className="shrink-0"
               >
-                real code, real numbers.
-              </span>
-            </div>
-
-            {/* Live shipping telemetry inside the forest stage */}
-            <div className="mt-4 grid grid-cols-2 gap-2.5">
-              <Link
-                href="https://tannya.app"
-                onClick={track('hero_card_tannya', 'https://tannya.app', 'hero')}
-                className="focus-ring group rounded-[16px] border border-cream/[0.12] bg-cream/[0.06] px-3.5 py-3 hover:border-cream/30 hover:bg-cream/[0.1]"
-              >
-                <span className="flex items-center gap-1.5 text-[13px] text-cream-soft">
-                  <span
-                    aria-hidden="true"
-                    className="h-2 w-2 rounded-full"
-                    style={{ background: STATUS_DOT.building }}
-                  />
-                  Building now
-                </span>
-                <span className="mt-1 block font-display text-[17px] font-semibold text-cream group-hover:underline">
-                  Tannya ↗
-                </span>
-              </Link>
-
-              <Link
-                href="/apps/skillscan"
-                onClick={track('hero_card_skillscan', '/apps/skillscan', 'hero')}
-                className="focus-ring group rounded-[16px] border border-cream/[0.12] bg-cream/[0.06] px-3.5 py-3 hover:border-cream/30 hover:bg-cream/[0.1]"
-              >
-                <span className="flex items-center gap-1.5 text-[13px] text-cream-soft">
-                  <span
-                    aria-hidden="true"
-                    className="h-2 w-2 rounded-full"
-                    style={{ background: STATUS_DOT.live }}
-                  />
-                  Live on iOS
-                </span>
-                <span className="mt-1 block font-display text-[17px] font-semibold text-cream group-hover:underline">
-                  SkillScan →
-                </span>
-              </Link>
-            </div>
+                <path d="M2.5 1.5v9l8-4.5-8-4.5z" />
+              </svg>
+              Watch the latest video
+            </a>
           </div>
         </section>
 
-        {/* ─── Outcome Proof Bar ─────────────────────────────────── */}
-        <div className="grid grid-cols-2 gap-x-5 gap-y-6 border-y border-line py-8 md:grid-cols-4 md:gap-6 md:py-10">
+        {/* ─── Proof ────────────────────────────────────────────── */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-6 border-y border-line py-8 text-center md:grid-cols-[1.35fr_1fr_1fr_0.9fr] md:gap-8 md:py-10">
           {proof.map((p) => (
             <div key={p.label}>
-              <b className="block font-display text-[24px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink sm:text-[28px] lg:text-[31px]">
+              <b className="block font-display text-[22px] font-semibold tabular-nums leading-[1.15] tracking-[-0.02em] text-ink sm:text-[25px] lg:text-[28px]">
                 {p.value}
                 {p.ring && <Ring>{p.ring}</Ring>}
               </b>
-              <span className="mt-1 block text-[15px] leading-[1.35] text-soft">{p.label}</span>
+              <span className="mt-1 block text-[15px] text-soft">{p.label}</span>
             </div>
           ))}
         </div>
-
-        {/* ─── Services / Work With Me ───────────────────────────── */}
+        {/* ─── Services / Work With Me (Crisp & Scannable) ───────── */}
         <section id="services" className={`${SECTION} scroll-mt-20`}>
-          <SectionHead
-            eyebrow="Work with me"
-            title="Two ways to build together. One free way to test me first."
-            sub="Whether you are shipping a first mobile version or hardening a system that already has users, you get one engineer who owns both sides."
-          />
+          <SectionHead title="Work with me." sub="Pick the starting point that fits." />
 
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
             {services.map((s) =>
               s.featured ? (
                 <article
                   key={s.id}
-                  className="stage relative flex flex-col overflow-hidden rounded-card border border-cream/[0.08] bg-forest p-6 shadow-[0_28px_56px_-28px_rgba(20,32,27,.6)] md:p-7"
+                  className="stage relative flex flex-col overflow-hidden rounded-card border border-cream/[0.08] bg-forest p-6 shadow-[inset_0_1px_0_rgba(255,255,255,.08),0_28px_56px_-28px_rgba(20,32,27,.62)] md:p-7"
                 >
                   {s.note && (
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute right-6 top-5 rotate-3 text-right font-hand text-[23px] leading-[1.05] text-note"
+                      className="pointer-events-none absolute right-5 top-5 rotate-3 text-right font-hand text-[21px] leading-[1.05] text-note"
                     >
                       {s.note.map((line) => (
                         <span key={line} className="block">
@@ -486,59 +430,65 @@ export default function Home({ posts }) {
                       ))}
                     </span>
                   )}
-                  <p className="text-[14px] font-semibold text-cream-soft">{s.audience}</p>
-                  <h3 className="mt-2 max-w-[16ch] font-display text-[25px] font-semibold leading-[1.15] tracking-[-0.02em] text-cream">
+                  <p className="pr-20 text-[15px] font-medium text-cream-soft">{s.audience}</p>
+                  <h3 className="mt-2 pr-20 font-display text-[26px] font-semibold leading-[1.12] tracking-[-0.02em] text-cream">
                     {s.title}
                   </h3>
-                  <p className="mt-2 text-[14px] font-medium text-note">{s.tag}</p>
-                  <p className="mt-3 text-[16px] leading-[1.55] text-cream-soft">{s.summary}</p>
-                  <ul className="mt-5 flex-1 space-y-2.5 border-t border-cream/[0.12] pt-5">
-                    {s.deliverables.map((d) => (
-                      <li key={d} className="flex gap-2.5 text-[15px] text-cream">
-                        <span
-                          aria-hidden="true"
-                          className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-note"
-                        />
-                        <span>{d}</span>
-                      </li>
+                  <p className="mt-2.5 flex-1 text-[16px] leading-[1.5] text-cream-soft">
+                    {s.summary}
+                  </p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {s.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-cream/[0.15] bg-cream/[0.07] px-3 py-1 text-[13px] font-medium text-cream"
+                      >
+                        {tag}
+                      </span>
                     ))}
-                  </ul>
+                  </div>
                   <a
                     href={s.ctaHref}
                     onClick={track(`service_${s.id}`, s.ctaHref, 'services')}
-                    className={`${BTN_CREAM} mt-6 w-full`}
+                    className="focus-ring-dark group mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-cream px-[26px] text-[16px] font-medium text-forest shadow-[0_12px_28px_-14px_rgba(8,14,11,.7)] transition-[transform,background-color,color,box-shadow] duration-150 ease-out [-webkit-tap-highlight-color:transparent] hover:bg-white hover:text-forest motion-safe:active:scale-[0.97]"
                   >
-                    {s.ctaLabel}
+                    <span>{s.ctaLabel}</span>
+                    <ArrowRight
+                      size={15}
+                      className="transition-transform duration-150 ease-out group-hover:translate-x-0.5"
+                    />
                   </a>
                 </article>
               ) : (
                 <article
                   key={s.id}
-                  className="flex flex-col rounded-card border border-ink/[0.09] bg-mist-hi p-6 shadow-[0_1px_2px_rgba(18,32,26,.04),0_16px_32px_-24px_rgba(18,32,26,.2)] md:p-7"
+                  className="flex flex-col rounded-card border border-ink/[0.09] bg-mist-hi p-6 shadow-[inset_0_1px_0_rgba(255,255,255,.75),0_1px_2px_rgba(18,32,26,.04),0_16px_32px_-24px_rgba(18,32,26,.18)] transition-colors duration-150 ease-out hover:border-ink/[0.18] md:p-7"
                 >
-                  <p className="text-[14px] font-semibold text-green">{s.audience}</p>
-                  <h3 className="mt-2 font-display text-[25px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
+                  <p className="text-[15px] font-medium text-green">{s.audience}</p>
+                  <h3 className="mt-2 font-display text-[26px] font-semibold leading-[1.12] tracking-[-0.02em] text-ink">
                     {s.title}
                   </h3>
-                  <p className="mt-2 text-[14px] font-medium text-soft">{s.tag}</p>
-                  <p className="mt-3 text-[16px] leading-[1.55] text-body">{s.summary}</p>
-                  <ul className="mt-5 flex-1 space-y-2.5 border-t border-line pt-5">
-                    {s.deliverables.map((d) => (
-                      <li key={d} className="flex gap-2.5 text-[15px] text-ink">
-                        <span
-                          aria-hidden="true"
-                          className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-green"
-                        />
-                        <span>{d}</span>
-                      </li>
+                  <p className="mt-2.5 flex-1 text-[16px] leading-[1.5] text-body">{s.summary}</p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {s.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-line bg-mist px-3 py-1 text-[13px] font-medium text-ink"
+                      >
+                        {tag}
+                      </span>
                     ))}
-                  </ul>
+                  </div>
                   <Link
                     href={s.ctaHref}
                     onClick={track(`service_${s.id}`, s.ctaHref, 'services')}
-                    className={`${BTN_QUIET_SM} mt-6 justify-center`}
+                    className="focus-ring group mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-line-strong bg-mist/65 px-5 text-[16px] font-semibold text-green transition-[transform,border-color,color,background-color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] hover:border-ink/60 hover:bg-mist hover:text-green-hover motion-safe:active:scale-[0.97]"
                   >
-                    {s.ctaLabel} →
+                    <span>{s.ctaLabel}</span>
+                    <ArrowRight
+                      size={15}
+                      className="transition-transform duration-150 ease-out group-hover:translate-x-0.5"
+                    />
                   </Link>
                 </article>
               )
@@ -546,19 +496,22 @@ export default function Home({ posts }) {
           </div>
         </section>
 
-        {/* ─── Flagship Work & Products (Unified, No Duplication) ── */}
+        {/* ─── Flagship Work & Products (Visual Bento) ───────────── */}
         <section id="work" className={`${SECTION} scroll-mt-20`}>
           <SectionHead
-            eyebrow="Shipped work & products"
-            title="Things I built — live, on sale, and in production."
-            sub="Every project carries its honest status and the full story, including the parts that broke along the way."
+            title="Selected work."
+            sub="Real statuses, live code."
             action={
               <Link
                 href="/apps"
                 onClick={track('work_see_all', '/apps', 'work')}
-                className={BTN_QUIET_SM}
+                className={`${BTN_QUIET_SM} group gap-1.5`}
               >
-                See all 9 projects →
+                <span>All 9 projects</span>
+                <ArrowRight
+                  size={14}
+                  className="transition-transform duration-150 ease-out group-hover:translate-x-0.5"
+                />
               </Link>
             }
           />
@@ -567,58 +520,71 @@ export default function Home({ posts }) {
               <Tile key={s.name} study={s} />
             ))}
           </div>
-          <p className="mt-6 text-[16px] text-soft">
-            <strong className="font-semibold text-ink">Also built:</strong> {alsoBuilt}{' '}
+          <p className="mt-4 flex flex-wrap items-center gap-x-2 text-[15px] text-soft">
+            <span>Also built: {alsoBuilt}</span>
             <Link
               href="/apps"
-              className="focus-ring inline-block py-2 font-medium text-green underline decoration-green/35 underline-offset-[4px] hover:text-green-hover hover:decoration-green"
+              className="focus-ring group inline-flex min-h-[44px] items-center gap-1.5 font-medium text-green underline decoration-green/35 underline-offset-[5px] transition-[color,text-decoration-color] duration-150 ease-out hover:text-green-hover hover:decoration-green"
             >
-              Browse the full archive
+              <span>See archive</span>
+              <ArrowRight
+                size={14}
+                className="transition-transform duration-150 ease-out group-hover:translate-x-0.5"
+              />
             </Link>
           </p>
         </section>
 
-        {/* ─── Free Engineering Toolkit + Inline Loom Teardown ───── */}
+        {/* ─── Free Engineering Toolkit (Compact Rows) + Teardown ── */}
         <section id="free-tools" className={`${SECTION} scroll-mt-20`}>
           <SectionHead
-            eyebrow="Free engineering toolkit"
-            title="Steal my production checklists and kits."
-            sub="Extracted straight from real AWS, GCP and Azure accounts and ten Flutter apps. Run them in your browser or copy the code."
+            title="Free kits & tools."
+            sub="Extracted from real cloud accounts and Flutter apps."
             action={
               <Link
                 href="/free"
                 onClick={track('free_tools_all', '/free', 'free_tools')}
-                className={BTN_QUIET_SM}
+                className={`${BTN_QUIET_SM} group gap-1.5`}
               >
-                Browse all 6 free tools →
+                <span>All 6 free tools</span>
+                <ArrowRight
+                  size={14}
+                  className="transition-transform duration-150 ease-out group-hover:translate-x-0.5"
+                />
               </Link>
             }
           />
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
             {featuredTools.map((tool) => (
               <Link
                 key={tool.slug}
                 href={tool.href}
                 onClick={track(`free_tool_${tool.slug}`, tool.href, 'free_tools')}
-                className="focus-ring group flex flex-col rounded-card border border-ink/[0.08] bg-mist-hi p-6 shadow-[0_1px_2px_rgba(18,32,26,.04),0_14px_30px_-22px_rgba(18,32,26,.18)] hover:border-green/50"
+                className="focus-ring group flex items-center justify-between gap-4 rounded-card border border-ink/[0.08] bg-mist-hi px-6 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,.75),0_1px_2px_rgba(18,32,26,.04),0_12px_24px_-20px_rgba(18,32,26,.18)] transition-[transform,border-color,box-shadow] duration-150 ease-out [-webkit-tap-highlight-color:transparent] hover:border-ink/[0.16] hover:shadow-[inset_0_1px_0_rgba(255,255,255,.85),0_2px_4px_rgba(18,32,26,.05),0_16px_32px_-20px_rgba(18,32,26,.22)] motion-safe:active:scale-[0.99]"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center rounded-full bg-forest/[0.08] px-3 py-1 text-[13px] font-semibold text-green">
-                    {tool.category === 'cloud' ? 'Cloud & infra' : 'Flutter & mobile'}
+                <div className="min-w-0">
+                  <span className="inline-flex items-center rounded-full bg-forest/[0.07] px-2.5 py-0.5 text-[13px] font-semibold text-green">
+                    {tool.category === 'cloud' ? 'Cloud' : 'Flutter'} · {tool.kind}
                   </span>
-                  <span className="text-[14px] text-soft">{tool.kind}</span>
+                  <h3 className="mt-2 font-display text-[20px] font-semibold leading-[1.2] tracking-[-0.015em] text-ink transition-colors duration-150 ease-out group-hover:text-green">
+                    {tool.title}
+                  </h3>
+                  <p className="mt-1 text-[15px] text-soft">{tool.meta}</p>
                 </div>
-                <h3 className="mt-3.5 font-display text-[22px] font-semibold leading-[1.2] tracking-[-0.015em] text-ink group-hover:text-green">
-                  {tool.title}
-                </h3>
-                <p className="mt-2 flex-1 text-[16px] leading-[1.55] text-soft">{tool.line}</p>
-                <div className="mt-5 flex items-center justify-between gap-4 border-t border-line pt-4 text-[15px]">
-                  <span className="text-faint">{tool.meta}</span>
-                  <span className="font-semibold text-green group-hover:text-green-hover">
-                    {tool.cta} →
-                  </span>
-                </div>
+                <span
+                  aria-hidden="true"
+                  className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-forest/[0.06] text-ink/70 ring-1 ring-inset ring-ink/[0.07] transition-[background-color,color,box-shadow] duration-200 ease-out group-hover:bg-forest group-hover:text-cream group-hover:shadow-[0_6px_14px_-6px_rgba(20,32,27,.55)] group-hover:ring-forest"
+                >
+                  <ArrowRight
+                    size={15}
+                    className="transition-[transform,opacity] duration-200 ease-out motion-safe:group-hover:translate-x-8 motion-safe:group-hover:opacity-0"
+                  />
+                  <ArrowRight
+                    size={15}
+                    className="absolute hidden -translate-x-8 opacity-0 transition-[transform,opacity] duration-200 ease-out motion-safe:block motion-safe:group-hover:translate-x-0 motion-safe:group-hover:opacity-100"
+                  />
+                </span>
               </Link>
             ))}
           </div>
@@ -627,123 +593,78 @@ export default function Home({ posts }) {
             <TeardownBanner
               section="home"
               track="both"
-              heading="Want me to look at your app or cloud for free?"
-              body="I do five free 10-minute Loom teardowns a month. Drop your email and optional link — I will reply within 24 hours with a short video covering the top three things worth fixing first."
-              note={['5 spots a month.', 'no pitch.']}
+              heading="Free 10-minute Loom teardown."
+              body="Drop your email and optional link. I'll send a short video with your top three fixes."
+              note={['5 spots / mo.', 'no pitch.']}
             />
           </div>
         </section>
 
-        {/* ─── Track Record & Core Depth (Reframed from CV) ─────── */}
+        {/* ─── Compact Track Record (Executive Strip, Zero CV Wall) ─ */}
         <section id="experience" className={`${SECTION} scroll-mt-20`}>
           <SectionHead
-            eyebrow="Track record"
-            title="Where I've earned this."
-            sub="Building zero-to-one products alongside founders, and keeping high-traffic systems standing."
+            title="Track record."
             action={
               <Link
                 href="/about"
                 onClick={track('experience_about', '/about', 'experience')}
-                className={BTN_QUIET_SM}
+                className={`${BTN_QUIET_SM} group gap-1.5`}
               >
-                Read my full story →
+                <span>Full story</span>
+                <ArrowRight
+                  size={14}
+                  className="transition-transform duration-150 ease-out group-hover:translate-x-0.5"
+                />
               </Link>
             }
           />
 
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-            {/* Timeline */}
-            <div>
-              {roles.map((r, i) => {
-                const last = i === roles.length - 1
-                return (
-                  <div key={r.title} className="grid grid-cols-[14px_1fr] gap-x-6">
-                    <div className="relative">
-                      {!last && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute bottom-0 left-[6px] top-5 w-0.5 bg-line"
-                        />
-                      )}
-                      <i
-                        aria-hidden="true"
-                        className={`absolute left-0 top-[5px] h-3.5 w-3.5 rounded-full border-2 ${
-                          r.now ? 'border-green bg-green' : 'border-[#B9C6BF] bg-mist'
-                        }`}
-                      />
-                    </div>
-                    <div className={last ? '' : 'pb-9'}>
-                      <p className="text-[15px] text-soft">{r.when}</p>
-                      <h3 className="mt-0.5 font-display text-[22px] font-semibold tracking-[-0.015em] text-ink md:text-2xl">
-                        {r.title}
-                      </h3>
-                      <p className="font-medium text-green">{r.org}</p>
-                      <ul className="mt-2.5 max-w-[58ch]">
-                        {r.outcomes.map((o) => (
-                          <li
-                            key={o}
-                            className="relative mt-1.5 pl-[17px] text-[16px] text-body before:absolute before:left-0 before:top-[0.68em] before:h-[5px] before:w-[5px] before:rounded-full before:bg-green/70 before:content-['']"
-                          >
-                            {o}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-
-            {/* Core Depth Card */}
-            <aside className="rounded-card border border-ink/[0.08] bg-mist-hi p-6 shadow-[0_1px_2px_rgba(18,32,26,.04),0_14px_30px_-22px_rgba(18,32,26,.18)] md:p-7 lg:sticky lg:top-24">
-              <h3 className="font-display text-[22px] font-semibold tracking-[-0.015em] text-ink">
-                Core stack, by real depth
-              </h3>
-              <p className="mt-1.5 text-[15px] text-soft">
-                Sorted by production mileage, not buzzwords.
-              </p>
-
-              <div className="mt-6 space-y-6">
-                {skills.map((g, idx) => (
-                  <div key={g.heading} className={idx > 0 ? 'border-t border-line pt-5' : ''}>
-                    <h4 className="text-[14px] font-semibold text-green">{g.heading}</h4>
-                    <ul className="mt-2.5 flex flex-wrap gap-2">
-                      {g.items.map((s) => (
-                        <li
-                          key={s}
-                          className="rounded-full border border-line bg-mist px-3 py-1 text-[14px] font-medium text-ink"
-                        >
-                          {s}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </aside>
-          </div>
+          <ul className="border-t border-line">
+            {trackRecord.map((row) => (
+              <li
+                key={row.org}
+                className="grid grid-cols-1 gap-1.5 border-b border-line py-5 md:grid-cols-[220px_220px_1fr_auto] md:items-baseline md:gap-6"
+              >
+                <span className="flex items-center gap-2.5 font-display text-[20px] font-semibold tracking-[-0.015em] text-ink">
+                  <span
+                    aria-hidden="true"
+                    className={`h-2 w-2 shrink-0 rounded-full ${
+                      row.now ? 'bg-status-live' : 'bg-line-strong'
+                    }`}
+                  />
+                  {row.org}
+                </span>
+                <span className="text-[16px] font-medium text-green">{row.role}</span>
+                <span className="text-[16px] text-soft">{row.impact}</span>
+                <span className="text-[15px] tabular-nums text-soft md:text-right">{row.when}</span>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* ─── Build in Public: Sunday Videos ───────────────────── */}
         <section id="videos" className={`${SECTION} scroll-mt-20`}>
           <SectionHead
-            eyebrow="Build in public"
-            title="A new video every Sunday."
-            sub="What I built that week, with the real numbers — wins, rejections, and lessons."
+            title="Sunday videos."
+            sub="What I built that week, with the real numbers."
             action={
               <Link
                 href={siteMetadata.youtube ?? 'https://youtube.com/@ahmed-mannai'}
                 onClick={track('videos_subscribe_yt', 'youtube', 'videos')}
-                className={BTN_QUIET_SM}
+                className={`${BTN_QUIET_SM} group gap-1.5`}
               >
-                Subscribe on YouTube ↗
+                <span>YouTube</span>
+                <ArrowUpRight
+                  size={14}
+                  className="transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
               </Link>
             }
           />
           <div className="grid grid-cols-1 gap-7 md:grid-cols-[1.5fr_1fr]">
             <Link
               href={`https://www.youtube.com/watch?v=${latest.youtubeId}`}
-              className="focus-ring group block rounded-card text-inherit"
+              className="focus-ring group block rounded-card text-inherit transition-transform duration-150 ease-out [-webkit-tap-highlight-color:transparent] motion-safe:active:scale-[0.99]"
               onClick={track('video_latest', latest.youtubeId, 'videos')}
             >
               <div
@@ -762,24 +683,22 @@ export default function Home({ posts }) {
                   width={1280}
                   height={720}
                   sizes="(min-width: 768px) 660px, 100vw"
-                  className="aspect-video w-full rounded-card object-cover shadow-[0_24px_44px_-24px_rgba(18,32,26,.35)]"
+                  className="aspect-video w-full rounded-card object-cover shadow-[0_24px_44px_-24px_rgba(18,32,26,.35)] ring-1 ring-inset ring-ink/[0.08]"
                 />
                 <span
                   aria-hidden="true"
-                  className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-forest/90 px-4 py-2 text-[14px] font-medium text-cream backdrop-blur-md motion-safe:transition-transform motion-safe:group-hover:scale-[1.03]"
+                  className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-forest/90 px-4 py-2 text-[14px] font-medium text-cream ring-1 ring-cream/[0.14] backdrop-blur-md transition-[transform,background-color] duration-150 ease-out group-hover:bg-forest motion-safe:group-hover:scale-[1.03]"
                 >
                   <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
                     <path d="M2.5 1.5v9l8-4.5-8-4.5z" />
                   </svg>
-                  Watch latest
+                  Watch
                 </span>
               </div>
-              <b className="mt-4 block font-display text-[22px] font-semibold leading-[1.22] tracking-[-0.015em] text-ink group-hover:text-green">
+              <b className="mt-4 block font-display text-[21px] font-semibold leading-[1.22] tracking-[-0.015em] text-ink transition-colors duration-150 ease-out group-hover:text-green">
                 {latest.title}
               </b>
-              <span className="mt-1 block text-[15px] text-soft">
-                {fmtDay(latest.publishedAt)} · YouTube
-              </span>
+              <span className="mt-1 block text-[15px] text-soft">{fmtDay(latest.publishedAt)}</span>
             </Link>
 
             <div className="grid content-start gap-[18px]">
@@ -787,7 +706,7 @@ export default function Home({ posts }) {
                 <Link
                   key={v.youtubeId}
                   href={`https://www.youtube.com/watch?v=${v.youtubeId}`}
-                  className="focus-ring group grid grid-cols-[128px_1fr] items-center gap-4 rounded-thumb text-inherit md:grid-cols-[164px_1fr]"
+                  className="focus-ring group grid min-h-[44px] grid-cols-[128px_1fr] items-center gap-4 rounded-thumb text-inherit transition-transform duration-150 ease-out [-webkit-tap-highlight-color:transparent] motion-safe:active:scale-[0.99] md:grid-cols-[164px_1fr]"
                   onClick={track('video_more', v.youtubeId, 'videos')}
                 >
                   <Image
@@ -795,97 +714,81 @@ export default function Home({ posts }) {
                     alt=""
                     width={320}
                     height={180}
-                    className="aspect-video w-full rounded-thumb object-cover shadow-[0_18px_36px_-22px_rgba(18,32,26,.35)]"
+                    className="aspect-video w-full rounded-thumb object-cover shadow-[0_18px_36px_-22px_rgba(18,32,26,.35)] ring-1 ring-inset ring-ink/[0.08]"
                   />
                   <div>
-                    <b className="block font-display text-[17px] font-semibold leading-[1.25] tracking-[-0.01em] text-ink group-hover:text-green">
+                    <b className="block font-display text-[17px] font-semibold leading-[1.25] tracking-[-0.01em] text-ink transition-colors duration-150 ease-out group-hover:text-green">
                       {v.title}
                     </b>
-                    <span className="mt-1 block text-[14px] text-soft">
+                    <span className="mt-1 block text-[15px] text-soft">
                       {fmtMonth(v.publishedAt)}
                     </span>
                   </div>
                 </Link>
               ))}
-              <Link
-                href="/videos"
-                onClick={track('videos_all', '/videos', 'videos')}
-                className="focus-ring inline-flex min-h-[44px] items-center font-medium text-green underline decoration-green/35 underline-offset-[5px] hover:text-green-hover hover:decoration-green"
-              >
-                See all videos →
-              </Link>
             </div>
           </div>
         </section>
 
-        {/* ─── Writing ──────────────────────────────────────────── */}
+        {/* ─── Writing (Clean 3-Row Editorial Index) ────────────── */}
         <section id="writing" className={`${SECTION} scroll-mt-20`}>
           <SectionHead
-            eyebrow="Field notes"
             title="Writing."
-            sub="Deep technical notes from shipping apps and running cloud infrastructure the hard way."
             action={
               <Link
                 href="/blog"
                 onClick={track('writing_all', '/blog', 'writing')}
-                className={BTN_QUIET_SM}
+                className={`${BTN_QUIET_SM} group gap-1.5`}
               >
-                All writing →
+                <span>All posts</span>
+                <ArrowRight
+                  size={14}
+                  className="transition-transform duration-150 ease-out group-hover:translate-x-0.5"
+                />
               </Link>
             }
           />
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {featured.map((p) => {
-              const minutes = Math.max(1, Math.round(p.readingTime?.minutes ?? 4))
-              return (
-                <Link
-                  key={p.slug}
-                  href={`/blog/${p.slug}`}
-                  onClick={() =>
-                    posthog.capture('featured_post_clicked', {
-                      post_title: p.title,
-                      section: 'writing',
-                    })
-                  }
-                  className="focus-ring group flex flex-col rounded-card border border-ink/[0.08] bg-mist-hi p-6 shadow-[0_1px_2px_rgba(18,32,26,.04),0_14px_30px_-22px_rgba(18,32,26,.18)] hover:border-green/50"
-                >
-                  <p className="text-[14px] text-soft">
-                    {fmtMonth(p.date)} · {minutes} min read
-                  </p>
-                  <h3 className="mt-2.5 flex-1 font-display text-[21px] font-semibold leading-[1.25] tracking-[-0.015em] text-ink group-hover:text-green">
-                    {p.title}
-                  </h3>
-                  <span className="mt-5 inline-flex items-center text-[15px] font-semibold text-green group-hover:text-green-hover">
-                    Read article →
-                  </span>
-                </Link>
-              )
-            })}
+          <div className="border-t border-line">
+            {featured.map((p) => (
+              <Link
+                key={p.slug}
+                href={`/blog/${p.slug}`}
+                onClick={() =>
+                  posthog.capture('featured_post_clicked', {
+                    post_title: p.title,
+                    section: 'writing',
+                  })
+                }
+                className="focus-ring group -mx-3 flex flex-col gap-1 rounded-xl border-b border-line px-3 py-5 font-display text-[20px] font-semibold leading-[1.3] tracking-[-0.015em] text-ink transition-colors duration-150 ease-out hover:bg-ink/[0.03] hover:text-green md:flex-row md:items-baseline md:justify-between md:gap-6 md:text-[22px]"
+              >
+                <span>{p.title}</span>
+                <span className="whitespace-nowrap font-sans text-[15px] font-normal tabular-nums tracking-normal text-soft">
+                  {fmtMonth(p.date)}
+                </span>
+              </Link>
+            ))}
           </div>
         </section>
       </div>
 
       {/* ─── Close: forest band ─────────────────────────────────── */}
-      <section className="stage mt-[72px] bg-forest py-14 md:mt-[112px] md:py-20">
+      <section className="stage mt-[72px] bg-forest py-14 md:mt-[104px] md:py-16">
         <div className={`${WRAP} grid grid-cols-1 gap-11 md:grid-cols-2 md:gap-14`}>
           <div>
-            <p className="text-[14px] font-semibold text-note">Sunday dispatch</p>
-            <h2 className="mt-2 font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.02em] text-cream md:text-[36px]">
+            <h2 className="font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.02em] text-cream md:text-[36px]">
               One email each Sunday.
             </h2>
-            <p className="mb-[22px] mt-2.5 max-w-[36ch] text-cream-soft">
-              The new video, the real numbers behind what shipped, and any new kit I release.
+            <p className="mb-5 mt-2 max-w-[34ch] text-cream-soft">
+              The new video and the real numbers behind it.
             </p>
             <NewsletterForm tone="dark" section="home_close" />
           </div>
           <div className="md:border-l md:border-cream/[0.12] md:pl-14">
-            <p className="text-[14px] font-semibold text-note">Work together</p>
-            <h2 className="mt-2 font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.02em] text-cream md:text-[36px]">
-              Or talk to me directly.
+            <h2 className="font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.02em] text-cream md:text-[36px]">
+              Or talk to me.
             </h2>
-            <p className="mb-[22px] mt-2.5 max-w-[38ch] text-cream-soft">
-              Building a product, or need an engineer who owns both the app and the cloud? Twenty
-              minutes, straight answers.
+            <p className="mb-5 mt-2 max-w-[34ch] text-cream-soft">
+              App, cloud, or both. Twenty minutes.
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <Link
@@ -893,14 +796,18 @@ export default function Home({ posts }) {
                 className={BTN_CREAM}
                 onClick={track('close_book_call', '/book', 'close')}
               >
-                Book a 20-minute intro call
+                Book a 20-min call
               </Link>
               <Link
                 href="/free/teardown"
                 onClick={track('close_free_teardown', '/free/teardown', 'close')}
-                className="focus-ring inline-flex min-h-[44px] items-center text-[15px] font-medium text-cream underline decoration-cream/40 underline-offset-[5px] hover:text-cream hover:decoration-cream"
+                className="focus-ring-dark group inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-medium text-cream underline decoration-cream/40 underline-offset-[5px] transition-[color,text-decoration-color] duration-150 ease-out hover:text-cream hover:decoration-cream"
               >
-                Or claim a free teardown →
+                <span>Free teardown</span>
+                <ArrowRight
+                  size={14}
+                  className="transition-transform duration-150 ease-out group-hover:translate-x-0.5"
+                />
               </Link>
             </div>
           </div>

@@ -29,10 +29,12 @@ export default async function Page() {
               <Link
                 href={`/tags/${slug(t)}`}
                 aria-label={`Posts about ${t}`}
-                className="focus-ring inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line-strong bg-mist-hi px-4 text-[16px] font-medium text-ink hover:border-ink"
+                className="focus-ring inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line-strong bg-mist-hi px-4 text-[16px] font-medium text-ink transition-[transform,border-color,color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] hover:border-ink motion-safe:active:scale-[0.97]"
               >
                 {t}
-                <span className="text-[15px] font-normal text-soft">{tagCounts[t]}</span>
+                <span className="text-[15px] font-normal tabular-nums text-soft">
+                  {tagCounts[t]}
+                </span>
               </Link>
             </li>
           ))}
@@ -40,7 +42,7 @@ export default async function Page() {
       )}
 
       <Link href="/blog" className={`${TEXT_LINK} mt-9`}>
-        Back to all writing
+        ← Back to all writing
       </Link>
     </div>
   )

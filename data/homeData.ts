@@ -15,18 +15,17 @@ export type Proof = { value: string; ring?: string; label: string }
 
 export const proof: Proof[] = [
   { value: '10+ built,', ring: '5 shipped', label: 'mobile apps in five years' },
-  { value: '+58% users', label: "on a Swiss retailer's Black Friday checkout" },
-  { value: '50% fewer crashes', label: 'cut on a live consumer mobile app' },
-  { value: '3 clouds', label: 'GCP, Azure and AWS in production' },
+  { value: '+58% users', label: 'Black Friday checkout load' },
+  { value: '−50% crashes', label: 'on a live consumer app' },
+  { value: '3 clouds', label: 'GCP, Azure & AWS' },
 ]
 
 export type ServiceOffer = {
   id: string
   audience: string
   title: string
-  tag: string
   summary: string
-  deliverables: string[]
+  tags: string[]
   ctaLabel: string
   ctaHref: string
   featured?: boolean
@@ -36,50 +35,32 @@ export type ServiceOffer = {
 export const services: ServiceOffer[] = [
   {
     id: 'build',
-    audience: 'For founders & startups',
-    title: '0 → 1 product build',
-    tag: 'Flutter · Supabase · Launch',
-    summary:
-      'Take a mobile product from an empty repo to App Store approval — built by the same engineer who owns the backend and cloud.',
-    deliverables: [
-      'End-to-end Flutter iOS & Android app',
-      'Supabase, Postgres RLS & server-verified paywalls',
-      'App Store submission and review navigation',
-    ],
+    audience: '0 → 1 founders',
+    title: 'Product build',
+    summary: 'Empty repo to App Store approval — app, backend, and paywalls owned end to end.',
+    tags: ['Flutter', 'Supabase RLS', 'App Review'],
     ctaLabel: 'Discuss a build',
     ctaHref: '/book?topic=build',
   },
   {
     id: 'cloud',
-    audience: 'For teams already live',
-    title: 'Cloud & performance hardening',
-    tag: 'AWS, GCP & Azure · Terraform',
-    summary:
-      'Stop losing users to slow checkouts, crashing apps, fragile deploys, or creeping cloud bills before your next traffic spike.',
-    deliverables: [
-      'Keyless OIDC CI/CD and reproducible Terraform',
-      "Automated Postgres backups with a dead-man's switch",
-      'Load testing, crash reduction & real-user monitoring',
-    ],
+    audience: 'Live teams',
+    title: 'Cloud & performance',
+    summary: 'Fix slow checkouts, crashes, fragile deploys, and cloud spend before traffic hits.',
+    tags: ['Terraform', 'Keyless CI', 'Load & perf'],
     ctaLabel: 'Harden your stack',
     ctaHref: '/book?topic=cloud',
   },
   {
     id: 'teardown',
-    audience: 'Zero-call starting point',
-    title: 'Free 10-minute Loom teardown',
-    tag: '5 spots a month · Free',
-    summary:
-      "Not ready to jump on a call? Send your AWS/GCP setup or Flutter app and I'll record a 10-minute walkthrough with the top three fixes.",
-    deliverables: [
-      'Custom 10-minute Loom reviewing your real setup',
-      'Concrete 48-hour fix order vs. what can wait',
-      'No pitch, no calendar invite required',
-    ],
+    audience: 'No call needed · 10 min',
+    title: 'Loom teardown',
+    summary: 'Send your cloud setup or Flutter app. Get the top 3 fixes on video in 24 hours.',
+    tags: ['5 spots / mo', '24h video', 'Top 3 fixes'],
     ctaLabel: 'Claim a free spot',
     ctaHref: '#teardown',
     featured: true,
-    note: ['5 spots a month.', 'no pitch.'],
+    note: ['free.', 'no pitch.'],
   },
 ]
 
@@ -87,7 +68,7 @@ type Pic =
   | { kind: 'screens'; images: { src: string; alt: string; width: number; height: number }[] }
   | { kind: 'icon'; src: string; alt: string }
   | { kind: 'wide'; src: string; alt: string; width: number; height: number }
-  | { kind: 'kit'; icon: string; alt: string; price: string; modules: string[] }
+  | { kind: 'kit'; icon: string; alt: string; stack: string; modules: string[] }
   | { kind: 'system'; stack: string; modules: { label: string; detail: string }[] }
 
 export type CaseStudy = {
@@ -95,32 +76,30 @@ export type CaseStudy = {
   status: Status
   statusLabel: string
   line: string
-  href?: string // no href: the tile has no link
-  linkLabel?: string // defaults to "Read the case study"
+  href?: string
+  linkLabel?: string
   secondaryHref?: string
   secondaryLabel?: string
   size: 'big' | 'small' | 'half'
-  note?: string[] // handwritten, one entry per line
+  note?: string[]
   pic: Pic
 }
 
 const IMG = '/static/images/home'
 
-// Only SkillScan has a full case study. TanBase links to its store page on
-// tanfust.com, Tannya to tannya.app, and client work carries no client or plant name.
 export const caseStudies: CaseStudy[] = [
   {
     name: 'SkillScan',
     status: 'live',
-    statusLabel: 'Live on the App Store',
-    line: 'AI that judges a planche hold by the FIG gymnastics rulebook, down to the second.',
+    statusLabel: 'Live on iOS',
+    line: 'AI gymnastics judge for planche holds, down to the second.',
     href: '/apps/skillscan',
-    linkLabel: 'Read the case study',
+    linkLabel: 'Case study',
     secondaryHref:
       'https://apps.apple.com/app/apple-store/id6798774491?pt=129245981&ct=ahmedmannai&mt=8',
     secondaryLabel: 'App Store',
     size: 'big',
-    note: ['4 App Store reviews.', 'live since Sep 4.'],
+    note: ['4 reviews.', 'live Sep 4.'],
     pic: {
       kind: 'screens',
       images: [
@@ -133,64 +112,88 @@ export const caseStudies: CaseStudy[] = [
     name: 'TanBase',
     status: 'sale',
     statusLabel: 'On sale · $79',
-    line: "The Flutter & Supabase starter kit I wish I'd had ten apps ago — auth, RLS paywalls, push and three languages done.",
+    line: 'Flutter & Supabase starter kit extracted from 10 apps.',
     href: 'https://www.tanfust.com/store/boilerplates/tanbase-mobile',
-    linkLabel: 'Buy for $79 on tanfust.com',
+    linkLabel: 'Buy for $79',
     size: 'small',
     pic: {
       kind: 'kit',
       icon: `${IMG}/tanbase-icon.png`,
       alt: 'TanBase app icon',
-      price: '$79',
-      modules: [
-        'Auth + OAuth flows ready',
-        'Server-verified RevenueCat + RLS',
-        'Push notifications & 3 languages',
-        'Extracted from 10 Flutter apps',
-      ],
+      stack: 'Flutter · Supabase',
+      modules: ['Auth + OAuth', 'RevenueCat + RLS', 'Push & 3 languages'],
     },
   },
   {
     name: 'Tannya',
     status: 'building',
-    statusLabel: 'Building now',
-    line: 'AI that finds clothes from local brands. Co-founded with Wassim and shipped in public.',
+    statusLabel: 'Building',
+    line: 'AI fashion discovery for local brands.',
     href: 'https://tannya.app',
-    linkLabel: 'See it on tannya.app',
+    linkLabel: 'tannya.app',
     size: 'half',
-    note: ['building now', 'with Wassim.'],
+    note: ['with Wassim.'],
     pic: { kind: 'icon', src: `${IMG}/tannya.png`, alt: 'Tannya app icon' },
   },
   {
-    name: 'Factory production system',
+    name: 'Factory production app',
     status: 'live',
-    statusLabel: 'Live · Client work',
-    line: "A plant manager's Excel workbook turned into a live web app — real production data from week one.",
+    statusLabel: 'Live · Client',
+    line: 'Excel plant workbook turned into a live web app.',
     href: '/apps',
-    linkLabel: 'See all client & product work',
+    linkLabel: 'All work',
     size: 'half',
-    note: ['real factory data', 'from week one.'],
+    note: ['live week one.'],
     pic: {
       kind: 'system',
-      stack: 'Next.js · Postgres · Drizzle',
+      stack: 'Next.js · Postgres',
       modules: [
-        { label: 'Shift entry', detail: 'Replaced manual spreadsheets' },
-        { label: 'Yield & materials', detail: 'Live floor visibility' },
-        { label: 'Production planning', detail: 'Daily run scheduling' },
-        { label: 'Excel export', detail: 'Zero disruption to reporting' },
+        { label: 'Shift entry', detail: 'Floor data' },
+        { label: 'Yield', detail: 'Live tracking' },
+        { label: 'Planning', detail: 'Daily runs' },
+        { label: 'Excel export', detail: 'One click' },
       ],
     },
   },
 ]
 
-export const alsoBuilt =
-  'Kawer (shelved — its plumbing became TanBase), Lamplight, ShipBlock, a maintained USB serial plugin for Flutter, and editkit.'
+export const alsoBuilt = 'Kawer, Lamplight, ShipBlock, USB serial plugin, editkit.'
 
 export const featuredFreeSlugs = [
   'cloud-scorecard',
   'app-store-checklist',
   'keyless-cicd',
   'supabase-rls-paywall',
+]
+
+export type TrackRecordRow = {
+  org: string
+  role: string
+  impact: string
+  when: string
+  now?: boolean
+}
+
+export const trackRecord: TrackRecordRow[] = [
+  {
+    org: '1MoreThing Ventures',
+    role: 'Software & Cloud',
+    impact: 'GCP, Azure & AWS · Arabic voice RAG',
+    when: '2026–now',
+    now: true,
+  },
+  {
+    org: 'QimInfo',
+    role: 'Performance Consultant',
+    impact: '+58% Black Friday load · −50% crashes',
+    when: '2024–2026',
+  },
+  {
+    org: 'Factory Client',
+    role: 'Freelance Engineer',
+    impact: 'Kiosk, ESP32 logger & live production app',
+    when: '2023–now',
+  },
 ]
 
 export type Role = { when: string; title: string; org: string; outcomes: string[]; now?: boolean }
@@ -269,7 +272,6 @@ export type Product = {
   cta?: { label: string; href: string }
 }
 
-// Retained for compatibility; homepage now unifies products into the flagship showcase.
 export const products: Product[] = [
   {
     name: 'TanBase',
@@ -296,7 +298,6 @@ export const products: Product[] = [
   },
 ]
 
-// The three best posts, in this order (brief: the blog is curated).
 export const featuredPostSlugs = [
   'flutter-app-store-rejections',
   'terraform-azure-everything-I-keep-needing',
@@ -304,6 +305,4 @@ export const featuredPostSlugs = [
 ]
 
 export const portrait = `${IMG}/portrait.jpg`
-// 64px, pre-blurred copy for the glow behind the portrait (.halo). The CSS blur
-// hides the size, and it is under 1 KB instead of the 290 KB original.
 export const portraitGlow = `${IMG}/portrait-glow.jpg`

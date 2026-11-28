@@ -31,11 +31,13 @@ export default function NewsletterForm({
   buttonLabel = 'Subscribe',
   section = 'newsletter',
   tone = 'light',
+  layout = 'row',
 }: {
   label?: string
   buttonLabel?: string
   section?: string
   tone?: keyof typeof TONES
+  layout?: 'row' | 'stack'
 }) {
   const inputEl = useRef<HTMLInputElement>(null)
   const [status, setStatus] = useState<Status>('idle')
@@ -79,7 +81,10 @@ export default function NewsletterForm({
   return (
     <div>
       {label && <p className={`mb-3 text-[15px] font-semibold ${t.label}`}>{label}</p>}
-      <form onSubmit={subscribe} className="flex max-w-[440px] gap-2.5">
+      <form
+        onSubmit={subscribe}
+        className={`flex max-w-[440px] flex-col gap-2.5 ${layout === 'row' ? 'sm:flex-row' : ''}`}
+      >
         <label htmlFor={inputId} className="min-w-0 flex-1">
           <span className="sr-only">Email address</span>
           <input
@@ -91,13 +96,13 @@ export default function NewsletterForm({
             required
             disabled={subscribed}
             placeholder={subscribed ? "You're on the list." : 'you@example.com'}
-            className={`h-12 w-full rounded-full border px-5 text-[17px] focus:outline-none focus:ring-0 ${t.input}`}
+            className={`h-12 w-full rounded-full border px-5 text-[17px] transition-colors duration-150 ease-out focus:outline-none focus:ring-0 ${t.input}`}
           />
         </label>
         <button
           type="submit"
           disabled={subscribed || status === 'sending'}
-          className={`focus-ring h-12 shrink-0 rounded-full border px-6 text-[17px] font-medium active:scale-[0.97] disabled:cursor-default motion-safe:transition-transform ${t.button}`}
+          className={`${tone === 'dark' ? 'focus-ring-dark' : 'focus-ring'} h-12 shrink-0 rounded-full border px-6 text-[17px] font-medium transition-[transform,background-color,border-color,color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] disabled:cursor-default disabled:opacity-75 motion-safe:active:scale-[0.97] ${t.button}`}
         >
           {subscribed ? 'Done' : status === 'sending' ? 'Sending' : buttonLabel}
         </button>

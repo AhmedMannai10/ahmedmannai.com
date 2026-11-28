@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import posthog from '../../lib/posthog-browser'
 import { BTN_QUIET, CARD } from '@/components/ui'
 
@@ -119,8 +119,15 @@ export default function AppStoreChecklist() {
   const [checked, setChecked] = useState<Record<string, boolean>>({})
   const [openReply, setOpenReply] = useState<string | null>(null)
   const [copiedId, setCopiedId] = useState<string | null>(null)
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const doneCount = Object.values(checked).filter(Boolean).length
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+    }
+  }, [])
 
   const toggle = (id: string) => {
     setChecked((prev) => {
@@ -138,7 +145,8 @@ export default function AppStoreChecklist() {
       await navigator.clipboard.writeText(item.replyTemplate)
       setCopiedId(item.id)
       posthog.capture('app_store_reply_copied', { guideline: item.guideline })
-      setTimeout(() => setCopiedId(null), 1800)
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+      copyTimerRef.current = setTimeout(() => setCopiedId(null), 1800)
     } catch {
       // Ignore clipboard failures
     }
@@ -149,10 +157,19 @@ export default function AppStoreChecklist() {
       <div className={`${CARD} flex flex-wrap items-center justify-between gap-4 p-6`}>
         <div>
           <p className="text-[15px] font-semibold text-soft">Submission readiness</p>
-          <p className="mt-1 font-display text-[32px] font-semibold leading-none tracking-[-0.025em] text-ink">
+          <p className="mt-1 font-display text-[32px] font-semibold tabular-nums leading-none tracking-[-0.025em] text-ink">
             {doneCount} of {ITEMS.length}{' '}
             <span className="text-[20px] font-normal text-soft">verified</span>
           </p>
+          <div
+            aria-hidden="true"
+            className="mt-3 h-1.5 w-[200px] overflow-hidden rounded-full bg-line"
+          >
+            <div
+              className="h-full w-full origin-left rounded-full bg-forest transition-transform duration-200 ease-out"
+              style={{ transform: `scaleX(${doneCount / ITEMS.length})` }}
+            />
+          </div>
         </div>
         <div className="flex flex-wrap gap-2.5">
           {doneCount > 0 && (
@@ -188,7 +205,7 @@ export default function AppStoreChecklist() {
                   aria-checked={isDone}
                   aria-label={`Mark ${item.title} as verified`}
                   onClick={() => toggle(item.id)}
-                  className={`focus-ring mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                  className={`focus-ring mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-[transform,background-color,border-color,color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] motion-safe:active:scale-[0.94] ${
                     isDone
                       ? 'border-forest bg-forest text-cream'
                       : 'border-line-strong bg-mist-hi text-transparent hover:border-ink'
@@ -210,7 +227,7 @@ export default function AppStoreChecklist() {
                 </button>
 
                 <div className="min-w-0 flex-1">
-                  <p className="text-[14px] font-semibold text-green">{item.guideline}</p>
+                  <p className="text-[15px] font-medium text-green">{item.guideline}</p>
                   <h3
                     className={`mt-0.5 font-display text-[21px] font-semibold leading-[1.25] tracking-[-0.015em] ${
                       isDone ? 'text-soft line-through' : 'text-ink'
@@ -244,7 +261,7 @@ export default function AppStoreChecklist() {
                       <button
                         type="button"
                         onClick={() => copyReply(item)}
-                        className="focus-ring mt-3 inline-flex min-h-[40px] items-center rounded-full border border-line-strong bg-mist px-4 text-[14px] font-semibold text-green hover:border-ink hover:text-green-hover"
+                        className="focus-ring mt-3 inline-flex min-h-[44px] items-center rounded-full border border-line-strong bg-mist px-4 text-[15px] font-semibold text-green transition-[transform,border-color,color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] hover:border-ink hover:text-green-hover motion-safe:active:scale-[0.97]"
                       >
                         {copiedId === item.id ? 'Copied reply' : 'Copy reply template'}
                       </button>

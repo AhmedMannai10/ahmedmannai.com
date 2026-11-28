@@ -197,8 +197,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {/* Full-bleed shell. The reading routes put themselves back inside the
               1280 chassis with their own layout.tsx (SectionContainer). */}
           <div className="flex min-h-screen flex-col justify-between">
+            <a
+              href="#main-content"
+              className="focus-ring sr-only fixed left-4 top-4 z-50 rounded-full bg-forest px-5 py-2.5 text-[15px] font-medium text-cream shadow-lg focus:not-sr-only"
+            >
+              Skip to content
+            </a>
             <Header />
-            <main className="mb-auto">{children}</main>
+            <main id="main-content" className="mb-auto">
+              {children}
+            </main>
             <Footer />
           </div>
         </ThemeProviders>

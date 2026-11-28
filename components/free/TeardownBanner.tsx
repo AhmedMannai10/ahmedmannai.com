@@ -63,7 +63,7 @@ export default function TeardownBanner({
   }
 
   return (
-    <section className="stage relative mt-14 overflow-hidden rounded-tile border border-cream/[0.06] bg-forest px-6 py-9 shadow-[0_30px_60px_-32px_rgba(20,32,27,.55)] md:mt-20 md:px-10 md:py-12">
+    <section className="stage relative mt-14 overflow-hidden rounded-tile border border-cream/[0.08] bg-forest px-6 py-9 shadow-[inset_0_1px_0_rgba(255,255,255,.08),0_30px_60px_-32px_rgba(20,32,27,.55)] md:mt-20 md:px-10 md:py-12">
       {note && (
         <span
           aria-hidden="true"
@@ -99,7 +99,7 @@ export default function TeardownBanner({
                 required
                 autoComplete="email"
                 placeholder="you@company.com"
-                className="h-12 w-full rounded-full border border-cream/[0.22] bg-cream/[0.06] px-5 text-[17px] text-cream placeholder-cream-faint focus:border-cream/60 focus:outline-none focus:ring-0"
+                className="h-12 w-full rounded-full border border-cream/[0.22] bg-cream/[0.06] px-5 text-[17px] text-cream placeholder-cream-faint transition-colors duration-150 ease-out focus:border-cream/60 focus:outline-none focus:ring-0"
               />
             </label>
             <button
@@ -117,8 +117,8 @@ export default function TeardownBanner({
               id={noteId}
               name="details"
               type="text"
-              placeholder="Optional: link or short note (AWS, repo, app)"
-              className="h-11 w-full rounded-full border border-cream/[0.14] bg-cream/[0.04] px-5 text-[15px] text-cream placeholder-cream-faint focus:border-cream/50 focus:outline-none focus:ring-0"
+              placeholder="Optional: link or short note"
+              className="h-11 w-full rounded-full border border-cream/[0.14] bg-cream/[0.04] px-5 text-[15px] text-cream placeholder-cream-faint transition-colors duration-150 ease-out focus:border-cream/50 focus:outline-none focus:ring-0"
             />
           </label>
         </form>
@@ -135,7 +135,7 @@ export default function TeardownBanner({
         <Link
           href="/book"
           onClick={() => posthog.capture('free_teardown_book_clicked', { section })}
-          className="focus-ring text-cream underline decoration-cream/40 underline-offset-[4px] hover:text-cream hover:decoration-cream"
+          className="focus-ring-dark inline-flex min-h-[44px] items-center text-cream underline decoration-cream/40 underline-offset-[4px] transition-[color,text-decoration-color] duration-150 ease-out hover:text-cream hover:decoration-cream"
         >
           Or book a 20-minute call
         </Link>

@@ -232,43 +232,69 @@ module.exports = {
             },
             thead: {
               borderBottomColor: theme('colors.panel.line'),
+              backgroundColor: theme('colors.mist.DEFAULT'),
             },
             'thead th': {
-              fontFamily: monoFont,
-              fontSize: '11px',
-              fontWeight: '500',
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-              color: theme('colors.text.tertiary'),
+              fontFamily: theme('fontFamily.sans').join(', '),
+              fontSize: '14px',
+              fontWeight: '600',
+              letterSpacing: '0',
+              textTransform: 'none',
+              color: theme('colors.soft'),
+              paddingTop: '0.75rem',
+              paddingBottom: '0.75rem',
+              paddingLeft: '1rem',
+              paddingRight: '1rem',
+            },
+            'tbody td': {
+              paddingTop: '0.75rem',
+              paddingBottom: '0.75rem',
+              paddingLeft: '1rem',
+              paddingRight: '1rem',
+            },
+            'thead th:first-child, tbody td:first-child': {
+              paddingLeft: '1rem',
+            },
+            'thead th:last-child, tbody td:last-child': {
+              paddingRight: '1rem',
             },
             'tbody tr': {
               borderBottomColor: theme('colors.panel.soft'),
             },
             img: {
-              borderRadius: '0',
+              borderRadius: '14px',
             },
             figcaption: {
-              fontFamily: monoFont,
-              fontSize: '11px',
-              letterSpacing: '0.14em',
-              textTransform: 'uppercase',
-              color: theme('colors.text.tertiary'),
+              fontFamily: theme('fontFamily.sans').join(', '),
+              fontSize: '14px',
+              letterSpacing: '0',
+              textTransform: 'none',
+              color: theme('colors.soft'),
             },
             code: {
               color: theme('colors.text.primary'),
               backgroundColor: theme('colors.panel.sub'),
-              padding: '0.125rem 0.25rem',
-              borderRadius: '0',
+              padding: '0.15rem 0.35rem',
+              borderRadius: '6px',
+              fontWeight: '500',
             },
+            'code::before': { content: 'none' },
+            'code::after': { content: 'none' },
             pre: {
               // Typography's stock --tw-prose-pre-code is gray-200, picked for
-              // the plugin's dark pre background. This block is cream, so any
+              // the plugin's dark pre background. This block is mist-sub, so any
               // text Prism doesn't tokenise (bare identifiers) came out nearly
               // invisible. Set it explicitly to the body ink.
               color: theme('colors.text.primary'),
               backgroundColor: theme('colors.panel.sub'),
               border: `1px solid ${theme('colors.panel.line')}`,
+              borderRadius: '14px',
+            },
+            'pre code': {
+              backgroundColor: 'transparent',
+              padding: '0',
               borderRadius: '0',
+              fontWeight: '400',
             },
           },
         },

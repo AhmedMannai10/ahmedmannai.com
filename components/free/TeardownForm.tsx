@@ -49,7 +49,7 @@ export default function TeardownForm() {
   if (status === 'done') {
     return (
       <div className={`${CARD} p-6 md:p-9`}>
-        <p className="text-[14px] font-semibold text-green">Spot requested</p>
+        <p className="text-[15px] font-semibold text-green">Spot requested</p>
         <h2 className="mt-2 font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
           Got it. I will email you within 24 hours.
         </h2>
@@ -105,7 +105,7 @@ export default function TeardownForm() {
             placeholder="you@company.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="h-12 w-full rounded-full border border-line-strong bg-mist px-5 text-[16px] text-ink placeholder-faint focus:border-green focus:outline-none focus:ring-0"
+            className="h-12 w-full rounded-full border border-line-strong bg-mist px-5 text-[16px] text-ink placeholder-faint transition-colors duration-150 ease-out focus:border-green focus:outline-none focus:ring-0"
           />
         </label>
         <button
@@ -126,7 +126,7 @@ export default function TeardownForm() {
           placeholder="Optional: link or 1-line note (AWS bill, repo, Flutter app...)"
           value={details}
           onChange={(e) => setDetails(e.target.value)}
-          className="h-11 w-full rounded-full border border-line-strong bg-mist px-5 text-[15px] text-ink placeholder-faint focus:border-green focus:outline-none focus:ring-0"
+          className="h-11 w-full rounded-full border border-line-strong bg-mist px-5 text-[15px] text-ink placeholder-faint transition-colors duration-150 ease-out focus:border-green focus:outline-none focus:ring-0"
         />
       </label>
 

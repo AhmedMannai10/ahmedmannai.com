@@ -1,3 +1,4 @@
+import { ArrowRight, ArrowUpRight } from '@/components/Icons'
 import Link from '@/components/Link'
 import CalEmbed from '@/components/CalEmbed'
 import siteMetadata from '@/data/siteMetadata'
@@ -7,87 +8,87 @@ import { BTN_CREAM, CARD, PageHead, TEXT_LINK, WRAP } from '@/components/ui'
 export const metadata = genPageMetadata({
   title: 'Book a call',
   description:
-    'Book a 20-minute intro call with Ahmed Mannai for a 0-to-1 Flutter + Supabase build, cloud and performance hardening, or a technical architecture check.',
+    'Book a 20-minute intro call with Ahmed Mannai for a 0-to-1 Flutter + Supabase build, cloud and performance hardening, or an architecture check.',
 })
 
 const TRACKS = [
   {
-    eyebrow: '0 → 1 product build',
-    title: 'Take a Flutter + Supabase app to the App Store',
-    body: 'Scope, architecture, server-verified paywalls, and shipping clean through App Review without burning months on rework.',
+    eyebrow: '0 → 1 build',
+    title: 'Flutter + Supabase to App Store',
   },
   {
-    eyebrow: 'Cloud & performance',
-    title: 'Harden AWS, GCP, Azure or a live mobile app',
-    body: 'Terraform IaC, keyless CI/CD, verified Postgres backups, load testing, and cutting production crashes before traffic spikes.',
+    eyebrow: 'Cloud & perf',
+    title: 'Terraform, load & crash fixes',
   },
   {
-    eyebrow: 'Compare notes',
-    title: 'Second pair of eyes on your stack or launch',
-    body: 'A candid technical conversation on Flutter, Supabase RLS, App Store rejections, or building products in public.',
+    eyebrow: 'Second pair of eyes',
+    title: 'Stack review or App Review',
   },
 ]
 
 const AGENDA = [
-  ['Minutes 0–5', 'You walk me through what you are building or what is breaking.'],
-  ['Minutes 5–15', 'I give you an honest technical diagnosis and the order I would tackle it.'],
-  [
-    'Minutes 15–20',
-    'If working together makes sense, we outline scope. If not, you leave with a clear plan.',
-  ],
+  ['0–5 min', 'What you are building or fixing.'],
+  ['5–15 min', 'Straight technical diagnosis.'],
+  ['15–20 min', 'Next steps — either way.'],
 ]
 
 export default function Book() {
   const calLink = siteMetadata.calLink
 
   return (
-    <div className={`${WRAP} pb-[72px] md:pb-[112px]`}>
+    <div className={`${WRAP} pb-[72px] md:pb-[104px]`}>
       <PageHead
-        title="Let's talk for 20 minutes."
-        sub="Tell me what you're building or trying to fix. You'll leave with a straight technical answer — whether we work together or not."
+        title="20-minute intro call."
+        sub="Tell me what you're building. Leave with a straight answer."
       />
 
-      {/* 3 clear engagement tracks */}
-      <div className="mb-10 grid grid-cols-1 gap-4 md:mb-12 md:grid-cols-3">
+      <div className="mb-8 grid grid-cols-1 gap-3.5 md:mb-10 md:grid-cols-3">
         {TRACKS.map((t) => (
-          <div key={t.eyebrow} className={`${CARD} p-5 md:p-6`}>
-            <p className="text-[14px] font-semibold text-green">{t.eyebrow}</p>
-            <h2 className="mt-1.5 font-display text-[20px] font-semibold leading-[1.2] tracking-[-0.015em] text-ink">
+          <div key={t.eyebrow} className={`${CARD} px-5 py-4`}>
+            <p className="text-[15px] font-medium text-green">{t.eyebrow}</p>
+            <h2 className="mt-1 font-display text-[19px] font-semibold leading-[1.2] tracking-[-0.015em] text-ink">
               {t.title}
             </h2>
-            <p className="mt-2 text-[15px] leading-[1.55] text-soft">{t.body}</p>
           </div>
         ))}
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-x-12 gap-y-10 lg:grid-cols-[340px_minmax(0,1fr)]">
-        <div className="space-y-8">
+      <div className="grid grid-cols-1 items-start gap-x-12 gap-y-8 lg:grid-cols-[320px_minmax(0,1fr)]">
+        <div className="space-y-7">
           <div>
-            <h2 className="text-[15px] font-semibold text-soft">How the 20 minutes go</h2>
-            <ul className="mt-3 border-t border-line">
+            <h2 className="text-[15px] font-semibold text-soft">The 20 minutes</h2>
+            <ul className="mt-2.5 border-t border-line">
               {AGENDA.map(([when, what]) => (
-                <li key={when} className="border-b border-line py-4">
-                  <b className="block font-display text-[17px] font-semibold tracking-[-0.01em] text-ink">
+                <li
+                  key={when}
+                  className="flex items-baseline justify-between gap-4 border-b border-line py-3.5 text-[15px]"
+                >
+                  <b className="shrink-0 font-display text-[16px] font-semibold tabular-nums text-ink">
                     {when}
                   </b>
-                  <span className="mt-1 block text-[15px] leading-[1.5] text-body">{what}</span>
+                  <span className="text-right text-body">{what}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Async low-friction bridge */}
-          <div className="stage rounded-card border border-cream/[0.08] bg-forest p-6 shadow-[0_24px_48px_-26px_rgba(20,32,27,.55)]">
-            <p className="font-hand text-[22px] leading-[1.05] text-note">not ready for a call?</p>
-            <h3 className="mt-1.5 font-display text-[22px] font-semibold leading-[1.15] tracking-[-0.015em] text-cream">
-              Start with a free 10-minute Loom teardown.
+          <div className="stage rounded-card border border-cream/[0.08] bg-forest p-6 shadow-[inset_0_1px_0_rgba(255,255,255,.08),0_24px_48px_-26px_rgba(20,32,27,.55)]">
+            <p className="font-hand text-[22px] leading-[1.05] text-note">skip the call?</p>
+            <h3 className="mt-1.5 font-display text-[21px] font-semibold leading-[1.15] tracking-[-0.015em] text-cream">
+              Free 10-min Loom teardown.
             </h3>
-            <p className="mt-2 text-[15px] leading-[1.5] text-cream-soft">
-              Five spots a month. Send your repo, cloud setup, or App Store rejection and I&rsquo;ll
-              send back a short video with the top three fixes.
+            <p className="mt-2 text-[15px] text-cream-soft">
+              5 spots/month. Top 3 fixes on video, no pitch.
             </p>
-            <Link href="/free/teardown" className={`${BTN_CREAM} mt-5 w-full text-[16px]`}>
-              Claim a free teardown
+            <Link
+              href="/free/teardown"
+              className={`${BTN_CREAM} group mt-5 w-full gap-1.5 text-[16px]`}
+            >
+              <span>Claim a free spot</span>
+              <ArrowRight
+                size={15}
+                className="transition-transform duration-150 ease-out group-hover:translate-x-0.5"
+              />
             </Link>
           </div>
 
@@ -95,8 +96,8 @@ export default function Book() {
             Rather write?{' '}
             <Link href={`mailto:${siteMetadata.email}`} className={`${TEXT_LINK} min-h-0`}>
               Email me
-            </Link>{' '}
-            and I&rsquo;ll answer within a day.
+            </Link>
+            .
           </p>
         </div>
 
@@ -104,18 +105,19 @@ export default function Book() {
           {calLink ? (
             <>
               <CalEmbed calLink={calLink} />
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-mist/60 px-6 py-4 text-[14px] text-soft">
-                <span>Calendar blocked or not loading?</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-mist/60 px-6 py-2.5 text-[15px] text-soft">
+                <span>Calendar not loading?</span>
                 <div className="flex flex-wrap items-center gap-4">
                   <Link
                     href={`https://cal.com/${calLink}`}
-                    className="focus-ring font-medium text-green underline decoration-green/35 underline-offset-[4px] hover:text-green-hover"
+                    className="focus-ring inline-flex min-h-[44px] items-center gap-1 font-medium text-green underline decoration-green/35 underline-offset-[4px] transition-[color,text-decoration-color] duration-150 ease-out hover:text-green-hover hover:decoration-green"
                   >
-                    Open Cal.com directly ↗
+                    <span>Open Cal.com</span>
+                    <ArrowUpRight size={14} />
                   </Link>
                   <Link
                     href={`mailto:${siteMetadata.email}?subject=20-minute%20intro%20call`}
-                    className="focus-ring font-medium text-green underline decoration-green/35 underline-offset-[4px] hover:text-green-hover"
+                    className="focus-ring inline-flex min-h-[44px] items-center font-medium text-green underline decoration-green/35 underline-offset-[4px] transition-[color,text-decoration-color] duration-150 ease-out hover:text-green-hover hover:decoration-green"
                   >
                     Email me
                   </Link>
@@ -124,17 +126,13 @@ export default function Book() {
             </>
           ) : (
             <div className="px-6 py-10 md:px-10 md:py-14">
-              <p className="text-[14px] font-semibold text-green">Direct booking</p>
-              <h2 className="mt-2 font-display text-[26px] font-semibold tracking-[-0.02em] text-ink">
-                The calendar embed isn&rsquo;t connected yet.
+              <h2 className="font-display text-[24px] font-semibold tracking-[-0.02em] text-ink">
+                Email me to book.
               </h2>
-              <p className="mt-3 max-w-[48ch] text-body">
-                Email me with two or three times that suit you and a line on what you&rsquo;re
-                building — I&rsquo;ll confirm a slot within a day.
-              </p>
+              <p className="mt-2 text-body">Send two times that work — I reply within a day.</p>
               <Link
                 href={`mailto:${siteMetadata.email}?subject=20-minute%20intro%20call`}
-                className={`${TEXT_LINK} mt-4`}
+                className={`${TEXT_LINK} mt-3`}
               >
                 {siteMetadata.email} →
               </Link>

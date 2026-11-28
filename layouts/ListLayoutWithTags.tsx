@@ -21,7 +21,7 @@ interface ListLayoutProps {
 const TOPICS_SHOWN = 8
 
 const CHIP =
-  'focus-ring inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full border px-4 text-[15px] font-medium'
+  'focus-ring inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full border px-4 text-[15px] font-medium transition-[transform,border-color,background-color,color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] motion-safe:active:scale-[0.97]'
 const CHIP_IDLE = 'border-line-strong bg-mist-hi text-ink hover:border-ink'
 const CHIP_ON = 'border-forest bg-forest text-cream hover:text-cream'
 
@@ -82,11 +82,14 @@ export default function ListLayout({ posts, title, description, activeTag }: Lis
             const minutes = Math.max(1, Math.round(post.readingTime?.minutes ?? 1))
             return (
               <li key={post.path} className="border-b border-line">
-                <Link href={`/${post.path}`} className="focus-ring group block py-7 md:py-8">
-                  <p className="text-[15px] text-soft">
-                    <time dateTime={post.date}>{fmtMonth(post.date)}</time>, {minutes} min read
+                <Link
+                  href={`/${post.path}`}
+                  className="focus-ring group -mx-3 block rounded-xl px-3 py-7 transition-colors duration-150 ease-out hover:bg-ink/[0.03] md:py-8"
+                >
+                  <p className="text-[15px] tabular-nums text-soft">
+                    <time dateTime={post.date}>{fmtMonth(post.date)}</time> · {minutes} min read
                   </p>
-                  <h2 className="mt-1.5 max-w-[30ch] font-display text-[24px] font-semibold leading-[1.18] tracking-[-0.02em] text-ink group-hover:text-green md:text-[30px]">
+                  <h2 className="mt-1.5 max-w-[30ch] font-display text-[24px] font-semibold leading-[1.18] tracking-[-0.02em] text-ink transition-colors duration-150 ease-out group-hover:text-green md:text-[30px]">
                     {post.title}
                   </h2>
                   {post.summary && (
@@ -100,7 +103,7 @@ export default function ListLayout({ posts, title, description, activeTag }: Lis
 
         {activeTag && (
           <Link href="/blog" className={`${TEXT_LINK} mt-7`}>
-            Back to all writing
+            ← Back to all writing
           </Link>
         )}
       </div>

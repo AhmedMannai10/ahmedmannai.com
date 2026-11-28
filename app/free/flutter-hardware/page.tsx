@@ -1,3 +1,4 @@
+import { ArrowRight, ArrowUpRight } from '@/components/Icons'
 import Link from '@/components/Link'
 import { genPageMetadata } from 'app/seo'
 import {
@@ -67,10 +68,10 @@ export default function FlutterHardwarePage() {
           />
 
           <div className="grid grid-cols-1 gap-[18px] md:grid-cols-2">
-            <article className={`${CARD} flex flex-col items-start p-6`}>
-              <p className="text-[14px] font-semibold text-green">
-                Open-source fork (Android 12–14)
-              </p>
+            <article
+              className={`${CARD} flex flex-col items-start p-6 transition-colors duration-150 ease-out hover:border-ink/[0.18]`}
+            >
+              <p className="text-[15px] font-medium text-green">Open-source fork (Android 12–14)</p>
               <h2 className="mt-1.5 font-display text-[22px] font-semibold leading-[1.2] tracking-[-0.015em] text-ink">
                 usb_serial_for_android
               </h2>
@@ -81,14 +82,20 @@ export default function FlutterHardwarePage() {
               </p>
               <Link
                 href="https://github.com/AhmedMannai10/usb_serial_for_android"
-                className={`${BTN_QUIET} mt-5`}
+                className={`${BTN_QUIET} group mt-5 gap-1.5`}
               >
-                Open on GitHub
+                <span>Open on GitHub</span>
+                <ArrowUpRight
+                  size={14}
+                  className="transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
               </Link>
             </article>
 
-            <article className={`${CARD} flex flex-col items-start p-6`}>
-              <p className="text-[14px] font-semibold text-green">MIT example repo (WiFi + BLE)</p>
+            <article
+              className={`${CARD} flex flex-col items-start p-6 transition-colors duration-150 ease-out hover:border-ink/[0.18]`}
+            >
+              <p className="text-[15px] font-medium text-green">MIT example repo (WiFi + BLE)</p>
               <h2 className="mt-1.5 font-display text-[22px] font-semibold leading-[1.2] tracking-[-0.015em] text-ink">
                 flutter_wireless_serial
               </h2>
@@ -99,9 +106,13 @@ export default function FlutterHardwarePage() {
               </p>
               <Link
                 href="https://github.com/AhmedMannai10/flutter_wireless_serial"
-                className={`${BTN_QUIET} mt-5`}
+                className={`${BTN_QUIET} group mt-5 gap-1.5`}
               >
-                Open on GitHub
+                <span>Open on GitHub</span>
+                <ArrowUpRight
+                  size={14}
+                  className="transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
               </Link>
             </article>
           </div>
@@ -118,11 +129,11 @@ export default function FlutterHardwarePage() {
             <h2 className={H2}>Android device_filter.xml Vendor IDs</h2>
             <p className="mt-2 max-w-[58ch] text-soft">
               Android’s{' '}
-              <code className="rounded bg-[#E6EBE5] px-1.5 py-0.5 font-mono text-[14px]">
+              <code className="rounded bg-panel-sub px-1.5 py-0.5 font-mono text-[14px]">
                 device_filter.xml
               </code>{' '}
               requires decimal vendor IDs, not hex. Put the decimal column in{' '}
-              <code className="rounded bg-[#E6EBE5] px-1.5 py-0.5 font-mono text-[14px]">
+              <code className="rounded bg-panel-sub px-1.5 py-0.5 font-mono text-[14px]">
                 vendor-id=&quot;...&quot;
               </code>
               .
@@ -175,11 +186,19 @@ export default function FlutterHardwarePage() {
               manifest, device_filter.xml, line framing, and the DTR trap.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-5">
-              <Link href="https://youtu.be/oKLAJb3WQrk" className={BTN_QUIET}>
-                Watch USB Serial Tutorial on YouTube
+              <Link href="https://youtu.be/oKLAJb3WQrk" className={`${BTN_QUIET} group gap-1.5`}>
+                <span>Watch USB Serial Tutorial on YouTube</span>
+                <ArrowUpRight
+                  size={14}
+                  className="transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
               </Link>
-              <Link href="/blog/flutter-serial-port" className={TEXT_LINK}>
-                Read the desktop serial-port post
+              <Link href="/blog/flutter-serial-port" className={`${TEXT_LINK} group gap-1.5`}>
+                <span>Read the desktop serial-port post</span>
+                <ArrowRight
+                  size={14}
+                  className="transition-transform duration-150 ease-out group-hover:translate-x-0.5"
+                />
               </Link>
             </div>
           </section>

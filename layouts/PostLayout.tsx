@@ -42,11 +42,11 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
 
         <article>
           <header className="max-w-[880px] pb-9 pt-7 md:pb-12 md:pt-10">
-            <p className="text-[15px] text-soft">
-              <time dateTime={date}>{fmtDay(date)}</time>, {minutes} min read
-              {updated && <>, updated {fmtDay(updated)}</>}
+            <p className="text-[15px] tabular-nums text-soft">
+              <time dateTime={date}>{fmtDay(date)}</time> · {minutes} min read
+              {updated && <> · updated {fmtDay(updated)}</>}
             </p>
-            <h1 className="mt-3 font-display text-[36px] font-semibold leading-[1.06] tracking-[-0.03em] text-ink md:text-[56px]">
+            <h1 className="mt-3 font-display text-[36px] font-semibold leading-[1.06] tracking-[-0.03em] text-ink [font-optical-sizing:auto] md:text-[56px]">
               {title}
             </h1>
             {summary && (
@@ -69,7 +69,7 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
                         <li key={h.url}>
                           <a
                             href={h.url}
-                            className="focus-ring -ml-px block border-l border-transparent py-1.5 pl-4 text-[15px] leading-[1.35] text-soft hover:border-green hover:text-ink"
+                            className="focus-ring -ml-px block border-l border-transparent py-1.5 pl-4 text-[15px] leading-[1.35] text-soft transition-colors duration-150 ease-out hover:border-green hover:text-ink"
                           >
                             {h.value}
                           </a>
@@ -86,7 +86,7 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
                   <p className="mb-4 mt-1.5 text-[15px] text-soft">
                     The new video and the numbers behind it.
                   </p>
-                  <NewsletterForm section={`post_${slug}`} />
+                  <NewsletterForm section={`post_${slug}`} layout="stack" />
                 </div>
               </div>
             </aside>
@@ -99,7 +99,7 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
                   <li key={t}>
                     <Link
                       href={`/tags/${slugify(t)}`}
-                      className="focus-ring inline-flex min-h-[44px] items-center rounded-full border border-line-strong bg-mist-hi px-4 text-[15px] font-medium text-ink hover:border-ink"
+                      className="focus-ring inline-flex min-h-[44px] items-center rounded-full border border-line-strong bg-mist-hi px-4 text-[15px] font-medium text-ink transition-[transform,border-color,color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] hover:border-ink motion-safe:active:scale-[0.97]"
                     >
                       {t}
                     </Link>
@@ -114,7 +114,7 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
                 alt=""
                 width={72}
                 height={72}
-                className="h-[72px] w-[72px] shrink-0 rounded-[22px] object-cover"
+                className="h-[72px] w-[72px] shrink-0 rounded-[22px] object-cover ring-1 ring-ink/[0.08]"
               />
               <div>
                 <p className="font-display text-[19px] font-semibold tracking-[-0.01em] text-ink">
@@ -122,7 +122,10 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
                 </p>
                 <p className="mt-0.5 text-[15px] text-soft">
                   Product engineer and founder. I build the app and the infrastructure behind it.{' '}
-                  <Link href="/about" className="focus-ring text-green hover:text-green-hover">
+                  <Link
+                    href="/about"
+                    className="focus-ring font-medium text-green underline decoration-green/35 underline-offset-[4px] transition-[color,text-decoration-color] duration-150 ease-out hover:text-green-hover hover:decoration-green"
+                  >
                     More about me
                   </Link>
                 </p>
@@ -145,10 +148,10 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
             {prev?.path ? (
               <Link
                 href={`/${prev.path}`}
-                className="focus-ring rounded-card border border-line-strong bg-mist-hi px-6 py-5 hover:border-ink"
+                className="focus-ring group rounded-card border border-line-strong bg-mist-hi px-6 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,.75),0_1px_2px_rgba(18,32,26,.04)] transition-[transform,border-color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] hover:border-ink motion-safe:active:scale-[0.99]"
               >
-                <small className="block text-[15px] text-soft">Older</small>
-                <b className="font-display text-[19px] font-semibold leading-[1.25] text-ink">
+                <small className="block text-[15px] text-soft">← Older</small>
+                <b className="font-display text-[19px] font-semibold leading-[1.25] text-ink transition-colors duration-150 ease-out group-hover:text-green">
                   {prev.title}
                 </b>
               </Link>
@@ -158,10 +161,10 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
             {next?.path && (
               <Link
                 href={`/${next.path}`}
-                className="focus-ring rounded-card border border-line-strong bg-mist-hi px-6 py-5 hover:border-ink sm:text-right"
+                className="focus-ring group rounded-card border border-line-strong bg-mist-hi px-6 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,.75),0_1px_2px_rgba(18,32,26,.04)] transition-[transform,border-color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] hover:border-ink motion-safe:active:scale-[0.99] sm:text-right"
               >
-                <small className="block text-[15px] text-soft">Newer</small>
-                <b className="font-display text-[19px] font-semibold leading-[1.25] text-ink">
+                <small className="block text-[15px] text-soft">Newer →</small>
+                <b className="font-display text-[19px] font-semibold leading-[1.25] text-ink transition-colors duration-150 ease-out group-hover:text-green">
                   {next.title}
                 </b>
               </Link>

@@ -16,8 +16,9 @@ export default function Comments({ slug }: { slug: string }) {
         <CommentsComponent commentsConfig={siteMetadata.comments} slug={slug} />
       ) : (
         <button
+          type="button"
           onClick={() => setLoadComments(true)}
-          className="focus-ring inline-flex min-h-[44px] items-center rounded-full border border-line-strong bg-mist-hi px-4 text-[15px] font-semibold text-green hover:border-ink"
+          className="focus-ring inline-flex min-h-[44px] items-center rounded-full border border-line-strong bg-mist-hi px-4 text-[15px] font-semibold text-green transition-[transform,border-color,color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] hover:border-ink hover:text-green-hover motion-safe:active:scale-[0.97]"
         >
           Load comments
         </button>

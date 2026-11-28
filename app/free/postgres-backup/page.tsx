@@ -108,7 +108,7 @@ export default function PostgresBackupPage() {
                 <strong className="font-semibold text-ink">Encryption note:</strong> this script
                 does not run client-side encryption by default. Enable bucket-level encryption
                 (SSE-S3 or SSE-KMS) on your backup bucket, or pipe through{' '}
-                <code className="rounded bg-[#E6EBE5] px-1.5 py-0.5 font-mono text-[14px]">
+                <code className="rounded bg-panel-sub px-1.5 py-0.5 font-mono text-[14px]">
                   age
                 </code>{' '}
                 if you want separate client-side keys.
